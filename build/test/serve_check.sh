@@ -28,14 +28,17 @@ curl -fsS "http://127.0.0.1:$PORT/$NAME.imap" -o /tmp/opencode/serve.imap
 curl -fsS "http://127.0.0.1:$PORT/$NAME.cmapx" -o /tmp/opencode/serve.cmapx
 curl -fsS "http://127.0.0.1:$PORT/$NAME.plain" -o /tmp/opencode/serve.plain
 curl -fsS "http://127.0.0.1:$PORT/sliderule.html" -o /tmp/opencode/serve_spa.html
+curl -fsS "http://127.0.0.1:$PORT/unicode_vm.bin" -o /tmp/opencode/serve_vm.bin
 
 grep -q '<img src="'"$NAME"'.gif" usemap="#' /tmp/opencode/serve.html
 grep -q 'state.svg' /tmp/opencode/serve_spa.html
 grep -q 'plainFile' /tmp/opencode/serve_spa.html
+grep -q 'vmFile' /tmp/opencode/serve_spa.html
 grep -q '<map id=' /tmp/opencode/serve.html
 AREAS=$(grep -c '<area' /tmp/opencode/serve.html)
 RECTS=$(grep -c '^rect ' /tmp/opencode/serve.imap)
 [[ "$AREAS" -eq "$RECTS" ]]
 [[ -s /tmp/opencode/serve.gif ]]
+[[ "$(wc -c </tmp/opencode/serve_vm.bin)" -eq 8192 ]]
 
 printf 'PASS: served %s (%s areas, %s imap rects)\n' "$NAME" "$AREAS" "$RECTS"

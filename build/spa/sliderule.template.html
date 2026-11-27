@@ -16,6 +16,12 @@
   .swatch { width: 26px; height: 26px; padding: 0; border: 2px solid #111; }
   .swatch.active { border-color: #fff; }
   a { color: #8bf; }
+  #vm-panel { margin-top: 12px; padding: 10px; border: 1px solid #444; display: none; }
+  #vm-panel h3 { margin: 0 0 8px; font-size: 13px; color: #8bf; }
+  .vm-meta { color: #aaa; font-size: 12px; line-height: 1.6; white-space: pre-wrap; }
+  .vm-grid { display: grid; grid-template-columns: repeat(16, 18px); gap: 2px; margin: 8px 0; width: max-content; }
+  .vm-cell { width: 18px; height: 18px; border: 1px solid #333; }
+  .vm-ok { color: #7f7; } .vm-bad { color: #f77; }
 </style>
 </head>
 <body>
@@ -26,6 +32,8 @@
   </label>
   <label>Load .plain: <input type="file" id="plainFile" accept=".plain,.txt"></label>
   <label>Custom image: <input type="file" id="bgFile" accept=".svg,.gif,.png,.jpg"></label>
+  <label>Load VM .bin: <input type="file" id="vmFile" accept=".bin"></label>
+  <button id="btnExportBin">Export .bin</button>
   <button id="btnUndo">← Undo</button>
   <button id="btnRedo">Redo →</button>
   <button id="btnRotateCW">Rotate CW (f)</button>
@@ -39,6 +47,13 @@
   <map name="plainMap" id="plainMap"></map>
 </div>
 <div id="status">Load a Graphviz -Tplain file. Keys: [1-6] color · [←/→] undo/redo · [f/F] rotate · click a node to paint.</div>
+
+<div id="vm-panel">
+  <h3>ELF64 Unicode VM — 8,192 bytes / 65,536 bits</h3>
+  <div class="vm-meta" id="vm-meta"></div>
+  <div class="vm-grid" id="vm-grid"></div>
+  <div class="vm-meta" id="vm-tables"></div>
+</div>
 
 <script>
 "use strict";
@@ -54,6 +69,7 @@ let history = [];
 let future = [];
 let viewScale = 1;
 let assetURL = null;
+let vmBytes = null;
 
 const el = (id) => document.getElementById(id);
 const status = (msg) => { el('status').textContent = msg; };
@@ -225,6 +241,88 @@ function exportDot() {
   status(`Exported sliderule_state.gv (${nodes.length} nodes, ${edges.length} edges)`);
 }
 
+// --- 5. ELF64 Unicode VM image loader (8,192 bytes / 65,536 bits) -----------
+// Segment map mirrors build/vm/build_vm.sh and build/vm/inspect_vm.py.
+const VM_RANGES = [
+  ['Phoenician',          0x0080, 0x10900, 0x1091F],
+  ['Meroitic Hieroglyphs',0x0100, 0x10980, 0x1099F],
+  ['Meroitic Cursive',    0x0180, 0x109A0, 0x109FF],
+  ['Egyptian Controls',   0x0300, 0x13430, 0x1345F],
+];
+const hex = (n, w = 4) => '0x' + n.toString(16).toUpperCase().padStart(w, '0');
+
+function loadVM(arrayBuffer) {
+  const b = new Uint8Array(arrayBuffer);
+  if (b.length !== 8192) { status(`VM image must be 8192 bytes (got ${b.length})`); return; }
+  if (b[0] !== 0x7f || b[1] !== 0x45 || b[2] !== 0x4c || b[3] !== 0x46) {
+    status('VM image is missing the ELF magic'); return;
+  }
+  vmBytes = b.slice();
+  const dv = new DataView(arrayBuffer);
+  const cls = b[4], enc = b[5];
+  const e_type = dv.getUint16(16, true);
+  const e_machine = dv.getUint16(18, true);
+  const e_entry = Number(dv.getBigUint64(24, true));
+  const e_phoff = Number(dv.getBigUint64(32, true));
+  const p_type = dv.getUint32(0x40, true);
+  const p_flags = dv.getUint32(0x44, true);
+  const p_filesz = Number(dv.getBigUint64(0x60, true));
+  const tri = Array.from(b.slice(0x78, 0x80));
+
+  const meta = [
+    `ELF class ${cls} · data ${enc} · type ${e_type} · machine ${hex(e_machine)}`,
+    `entry ${hex(e_entry)} · phoff ${hex(e_phoff)} · PT_LOAD type=${p_type} flags=${p_flags} size=${p_filesz}`,
+    `triangulation [Head|TailA,TailB] = ${tri[0]}|${tri[1]},${tri[2]} · ECC ${tri[3]}b · tap ${tri[4]}b · mod ${tri[5]}/${tri[6]}/${tri[7]}`
+  ];
+  el('vm-meta').textContent = meta.join('\n');
+
+  const tableLines = VM_RANGES.map(([name, off, first, last]) => {
+    let ok = true, gotFirst = 0, gotLast = 0;
+    for (let cp = first; cp <= last; cp++) {
+      const i = cp - first, o = off + i * 4;
+      const word = b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24);
+      if (i === 0) gotFirst = word;
+      if (i === last - first) gotLast = word;
+      if (word !== cp) ok = false;
+    }
+    const mark = ok ? '<span class="vm-ok">OK</span>' : '<span class="vm-bad">MISMATCH</span>';
+    return `${mark} ${name}: ${hex(gotFirst)}..${hex(gotLast)} (${last - first + 1} words @ ${hex(off)})`;
+  });
+  el('vm-tables').innerHTML = tableLines.join('\n');
+
+  // Render the 16x16 Thue-Morse / XOR parity frame from 0x3C0.
+  const grid = el('vm-grid');
+  grid.innerHTML = '';
+  let rowsMatch = true;
+  for (let r = 0; r < 16; r++) {
+    const word = b[0x3C0 + r * 2] | (b[0x3C1 + r * 2] << 8);
+    for (let c = 0; c < 16; c++) {
+      const bit = (word >>> c) & 1;
+      const want = ((r.toString(2).match(/1/g) || []).length ^
+                    (c.toString(2).match(/1/g) || []).length) & 1;
+      if (bit !== want) rowsMatch = false;
+      const cell = document.createElement('div');
+      cell.className = 'vm-cell';
+      cell.style.background = bit ? '#2e7d32' : '#c66928';
+      cell.title = `r=${r} c=${c} bit=${bit}`;
+      grid.appendChild(cell);
+    }
+  }
+  el('vm-panel').style.display = 'block';
+  status(`VM loaded: ${b.length} bytes · parity frame ${rowsMatch ? 'OK' : 'MISMATCH'} · Export .bin to save it`);
+}
+
+function exportBin() {
+  if (!vmBytes) { status('Load a VM .bin first'); return; }
+  const blob = new Blob([vmBytes], { type: 'application/octet-stream' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'unicode_vm.bin';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  status('Exported unicode_vm.bin');
+}
+
 // --- Asset + input wiring ---------------------------------------------------
 function setImage(url) {
   if (assetURL) URL.revokeObjectURL(assetURL);
@@ -269,6 +367,11 @@ el('bgFile').onchange = (e) => {
   const f = e.target.files[0];
   if (f) setImage(URL.createObjectURL(f));
 };
+el('vmFile').onchange = (e) => {
+  const f = e.target.files[0];
+  if (f) f.arrayBuffer().then(loadVM);
+};
+el('btnExportBin').onclick = exportBin;
 el('btnUndo').onclick = undo;
 el('btnRedo').onclick = redo;
 el('btnRotateCW').onclick = () => shiftRing(1);

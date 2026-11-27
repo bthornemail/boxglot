@@ -14,7 +14,8 @@ build/
   all.sh             builds all three into build/out/
   test/              render matrix, map/plain assertions, DEC/luit probes
   spa/               self-contained -Tplain SPA + embedded SVG builder
-  out/               generated .dot + .plain + .svg + .gif + .imap + .cmapx + .html
+  vm/                ELF64 Unicode VM generator + inspector + SPA loader test
+  out/               .dot + .plain + .svg + .gif + .imap + .cmapx + .html + .bin
 ```
 
 ## Run
@@ -124,6 +125,38 @@ recomputed as `(plain.x - graph.w/2)*72`, `(plain.y - graph.h/2)*72`.
 
 The generated `.html` links directly to `.plain`, `.svg` and the SPA.
 `serve_check.sh` now also fetches the SPA and the `.plain` file.
+
+## ELF64 Unicode VM image
+
+```bash
+cd /root/game/build
+bash vm/build_vm.sh                       # -> out/unicode_vm.bin + .map (also in all.sh)
+python3 vm/inspect_vm.py out/unicode_vm.bin --map out/unicode_vm.map --json
+node vm/test_spa_loader.js                # drive the SPA loader against the binary
+```
+
+The image is exactly **8,192 bytes (65,536 bits)** with a self-describing
+`\037`-delimited `.map` segment table and SHA256. radare2 is not installed, so
+`inspect_vm.py` is the headless replacement; its `--json` mode emits the same
+record a browser would decode.
+
+| Offset | Size | Segment |
+|---:|---:|---|
+| `0x0000` | 64 B | ELF64 header, `e_entry=0x0300`, `e_phoff=0x0040` |
+| `0x0040` | 56 B | `PT_LOAD` mapping all 8 KB RWX |
+| `0x0078` | 8 B | `[Head\|TailA,TailB]=8\|8,4`, ECC 3b, tap 5b, mod 63/127/60 |
+| `0x0080` | 128 B | Phoenician `U+10900..U+1091F` × 32 UTF-32LE |
+| `0x0100` | 128 B | Meroitic Hieroglyphs `U+10980..U+1099F` × 32 |
+| `0x0180` | 384 B | Meroitic Cursive `U+109A0..U+109FF` × 96 |
+| `0x0300` | 192 B | Egyptian format controls `U+13430..U+1345F` × 48 |
+| `0x03C0` | 32 B | 16×16 Thue–Morse XOR parity frame (256 bits) |
+| `0x03E0` | 7,136 B | deterministic 16-bit cross-section scratch field |
+
+The SPA's **Load VM .bin** input reads the image via `arrayBuffer()`, verifies
+the ELF magic / `PT_LOAD` / triangulation, decodes all four UTF-32LE ranges,
+renders the 256 parity cells in-page (green set, orange clear), and offers
+**Export .bin** to round-trip the exact bytes back to disk. `serve_check.sh`
+fetches `unicode_vm.bin` and asserts it is 8,192 bytes.
 
 ### Why `<<< EOF > (...)` fails
 

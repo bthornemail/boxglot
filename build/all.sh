@@ -18,4 +18,7 @@ if command -v neato >/dev/null 2>&1; then
     neato -n -Tsvg "$f" -o "${f%.dot}.svg" 2>/dev/null || true
   done
 fi
+
+# 8,192-byte (65,536-bit) ELF64 + Unicode VM image for the SPA loader.
+bash "$HERE/vm/build_vm.sh" "$OUT/unicode_vm.bin" >&2
 printf 'build complete: %s\n' "$OUT" >&2
