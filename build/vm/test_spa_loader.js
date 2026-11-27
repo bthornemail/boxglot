@@ -36,8 +36,10 @@ const tables = elements['vm-tables'].innerHTML;
 const checks = [
   [meta.includes('ELF class 2'), 'ELF class 2'],
   [meta.includes('entry 0x0300'), 'entry 0x0300'],
+  [meta.includes('machine 0x0 (EM_NONE, data-only)'), 'EM_NONE data-only'],
   [meta.includes('PT_LOAD type=1 flags=7 size=8192'), 'PT_LOAD RWX 8192'],
   [meta.includes('triangulation [Head|TailA,TailB] = 8|8,4'), 'triangulation descriptor'],
+  [meta.includes('gcd(60,63)=3 -> 21 slots') && meta.includes('gcd(60,127)=1 -> 127 slots'), 'mask/gcd docs'],
   [(tables.match(/vm-ok/g) || []).length === 4, 'four OK codepoint tables'],
   [!tables.includes('MISMATCH'), 'no table mismatch'],
   [elements['vm-grid'].cells === 256, '256 parity cells rendered'],

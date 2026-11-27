@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Generate the 65,536-bit (8,192-byte) ELF64 + Unicode VM image.
+# Generate the 65,536-bit (8,192-byte) data-only ELF64 + Unicode VM image.
 # Layout is self-describing via a \037-delimited .map record file.
+# EM_NONE / ET_REL: 0x0300 holds UTF-32LE VM opcodes, NOT x86-64 machine code.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -21,8 +22,8 @@ e_ident = b'\x7fELF\x02\x01\x01' + b'\x00' * 9
 buf[0x0000:0x0040] = struct.pack(
     '<16sHHIQQQIHHHHHH',
     e_ident,
-    2,        # e_type = ET_EXEC
-    0x3E,     # e_machine = EM_X86_64 (container for radare2-style analysis)
+    1,        # e_type = ET_REL (data-only container, not natively executable)
+    0,        # e_machine = EM_NONE (0x0300 = UTF-32 VM opcodes, not x86-64)
     1,        # e_version
     0x0300,   # e_entry = Egyptian Format Controls composition entry
     0x0040,   # e_phoff = PT_LOAD immediately follows
@@ -50,6 +51,10 @@ buf[0x0040:0x0078] = struct.pack(
 )
 
 # --- Triangulation [Head | TailA, TailB] + 3-bit ECC / 5-bit tap ------------
+# 63 and 127 are bitmasks (& 0x3F, & 0x7F), not coprimality claims:
+#   gcd(60, 63)  = 3 -> stepping by 60 visits 21 of 63 slots
+#   gcd(60, 127) = 1 -> stepping by 60 visits all 127 slots
+# The 60-step angular cycle (deg60) is a separate index.
 buf[0x0078:0x0080] = struct.pack('<BBBBBBBB', 8, 8, 4, 3, 5, 63, 127, 60)
 
 
@@ -59,7 +64,7 @@ def write_utf32_range(offset, start, end):
         buf[pos:pos + 4] = struct.pack('<I', cp)
 
 
-# --- Zero-basis inheritance chain + structural opcodes ---------------------
+# --- 160-slot register bank + structural opcodes ---------------------------
 write_utf32_range(0x0080, 0x10900, 0x1091F)   # 32 Phoenician
 write_utf32_range(0x0100, 0x10980, 0x1099F)   # 32 Meroitic Hieroglyphs
 write_utf32_range(0x0180, 0x109A0, 0x109FF)   # 96 Meroitic Cursive
@@ -83,9 +88,9 @@ with open(out_path, 'wb') as fh:
     fh.write(buf)
 
 segments = [
-    ('ELF64_HEADER',        0x0000, 0x0040, 'magic, entry=0x0300, phoff=0x0040'),
+    ('ELF64_HEADER',        0x0000, 0x0040, 'data-only ET_REL/EM_NONE, VM entry=0x0300, phoff=0x0040'),
     ('PT_LOAD',             0x0040, 0x0038, 'flat RWX 8192-byte field'),
-    ('TRIANGULATION',       0x0078, 0x0008, 'head=8 tailA=8 tailB=4 ecc=3 tap=5'),
+    ('TRIANGULATION',       0x0078, 0x0008, 'head=8 tailA=8 tailB=4 ecc=3 tap=5; masks 0x3F/0x7F, cycle 60'),
     ('PHOENICIAN',          0x0080, 0x0080, 'U+10900..U+1091F x32 UTF-32LE'),
     ('MEROITIC_HIEROGLYPHS',0x0100, 0x0080, 'U+10980..U+1099F x32 UTF-32LE'),
     ('MEROITIC_CURSIVE',    0x0180, 0x0180, 'U+109A0..U+109FF x96 UTF-32LE'),

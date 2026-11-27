@@ -59,7 +59,7 @@ charset_payload() {      # callback for emit_cube_grid
 
 emit_charset() {
   dot_open CharacterSetPolyglot
-  dot_legend "CHARACTERSETPOLYGOT | base=0x$(printf '%02X' "$BASE") | head=${HEAD}\\nNRCS/CP437/646/DMCS/DEC-Hebrew8(exact)/CP862/SI960/C0/C1/Unicode | DEC_ORDER=${DEC_ORDER}/5 (B,K,0,%5,\\\"4,>)\\nA:${BITS_A}b/${PAGES_A}p B:${BITS_B}b/${PAGES_B}p C:${BITS_C}b/${PAGES_C}p | IFS_METER=${IFS_METER} | INDEX_f=(COL_i<<4)|ROW_i | UTF8:1/2/3/4B"
+  dot_legend "CHARACTERSETPOLYGOT | base=0x$(printf '%02X' "$BASE") | head=${HEAD}\\nNRCS/CP437/646/DMCS/DEC-Hebrew8(exact)/CP862/SI960/C0/C1/Unicode | DEC_ORDER=${DEC_ORDER}/5 (B,K,0,%5,\\\"4,>)\\nA:${BITS_A}b/${PAGES_A}p B:${BITS_B}b/${PAGES_B}p C:${BITS_C}b/${PAGES_C}p | METER_VAL=${METER_VAL} | INDEX_f=(COL_i<<4)|ROW_i | UTF8:1/2/3/4B"
   dot_compass
   dot_frame
   emit_cube_grid "$N" "$BASE" charset_payload

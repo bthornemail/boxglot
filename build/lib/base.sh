@@ -11,10 +11,12 @@
 #
 # Shared pieces:
 #   * six-factor strict meter: MIN MAX LOW HIGH OPTIMAL CURRENT(value)
-#     IFS = (MIN * LOW) + (MAX * HIGH) / (CURRENT * OPTIMAL)
+#     METER_VAL (wire token "IFS=") = (MIN*LOW) + (MAX*HIGH)/(CURRENT*OPTIMAL)
+#     Zero-basis: MIN=0 zeroes the first term; OPTIMAL is clamped >= 1.
 #   * code-point boundary constraints 0x00..0xFFFFFFFF, cube extent 2..15
 #   * coordinate algebra COL_i/ROW_i/INDEX_f, zone, UTF-8 length
-#   * radix registers: deg60, digital root, XOR127/NXOR63, 2x8x4 routing
+#   * radix registers: deg60 cycle, 6-bit mask 0x3F (orbit 21, gcd(60,63)=3),
+#     7-bit mask 0x7F (orbit 127, gcd(60,127)=1), digital root, 2x8x4 routing
 #   * ISO A_i/B_i/C_i page geometry + 72-unit DOT cube-net emitters
 #   * Unicode block rows and charset rows, bridged by \037-delimited records
 # ===========================================================================
@@ -28,6 +30,10 @@ readonly CODE_MAX=$((0xFFFFFFFF))
 readonly BITS_A=7 BITS_B=8 BITS_C=16
 readonly PAGES_A=1 PAGES_B=2 PAGES_C=4   # B_i = 2 A-pages, C_i = 4 A-pages
 readonly US=$'\037'                       # Unit Separator: non-whitespace IFS
+# Masks, not moduli: & 0x3F keeps 6 bits (gcd(60,63)=3 -> 21-step orbit),
+# & 0x7F keeps 7 bits (gcd(60,127)=1 -> full 127-step orbit). The 60-step
+# angular cycle (deg60) is a separate index, stepped independently.
+readonly MASK6=$((0x3F)) MASK7=$((0x7F)) FRAME_MOD=60
 GRID_SCALE="${GRID_SCALE:-2}"             # cell pitch multiplier; override via env
 BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=dec_tables.sh
@@ -41,7 +47,7 @@ HIGH="${HIGH:-$((0x109A0))}"       # Meroitic Cursive base
 OPTIMAL="${OPTIMAL:-$((8#000001))}" # octal unit step (nonzero guard)
 CURRENT="${CURRENT:-1}"            # active step / $1..$9 nibble reader
 METER_FROM_ENV="${METER_FROM_ENV:-0}"
-IFS_METER=0
+METER_VAL=0
 
 constrain() {            # strict modal: clamp v into [lo,hi]
   local v="$1" lo="$2" hi="$3"
@@ -52,11 +58,11 @@ constrain() {            # strict modal: clamp v into [lo,hi]
 code_guard() { constrain "$1" "$CODE_MIN" "$CODE_MAX"; }
 cube_guard() { constrain "$1" 2 15; }
 
-meter_eval() {           # IFS = (MIN*LOW) + (MAX*HIGH)/(CURRENT*OPTIMAL)
+meter_eval() {           # METER_VAL (wire "IFS=") = (MIN*LOW)+(MAX*HIGH)/(CURRENT*OPTIMAL)
   local denom=$(( CURRENT * OPTIMAL ))
-  (( denom == 0 )) && denom=1
-  IFS_METER=$(( (MIN * LOW) + (MAX * HIGH) / denom ))
-  IFS_METER="$(code_guard "$IFS_METER")"
+  (( denom == 0 )) && denom=1               # keep OPTIMAL >= 1: no divide by zero
+  METER_VAL=$(( (MIN * LOW) + (MAX * HIGH) / denom ))
+  METER_VAL="$(code_guard "$METER_VAL")"   # clamp to [0x00, 0xFFFFFFFF]
 }
 meter_config() {         # meter_config min max low high optimal current
   [[ $# -eq 6 ]] || { echo "meter_config needs 6 factors" >&2; return 1; }
@@ -68,10 +74,10 @@ meter_apply() {          # target defaults, but an injected mêtron wins
 }
 meter_report() {         # human-readable radix view of the six factors
   printf 'meter: MIN=%d (0b0) MAX=0x%02X LOW=U+%04X HIGH=U+%04X OPT=0o%o CUR=%d IFS=%d\n' \
-    "$MIN" "$MAX" "$LOW" "$HIGH" "$OPTIMAL" "$CURRENT" "$IFS_METER" >&2
+    "$MIN" "$MAX" "$LOW" "$HIGH" "$OPTIMAL" "$CURRENT" "$METER_VAL" >&2
 }
 
-# --- 1b. DEC inheritance as a positional zero-polynomial --------------------
+# --- 1b. ISO 2022 ranked designation lattice (degree = max active order) ----
 # A character set is NOT an arithmetic sum here. Each positional term $1..$N
 # designates one ISO 2022 slot; the expression's degree is the highest active
 # designation order. The six-factor mêtron is evaluated only when the stream
@@ -270,7 +276,7 @@ dot_legend() {           # dot_legend "label text"
     page="${CW},${CH}"
     splines=true
     node [shape=box, style=filled, width=${GRID_SCALE}.0, height=${GRID_SCALE}.0, fixedsize=true, fontsize=8, fontname="DejaVu Sans Mono"]
-    "MODEL_Legend" [shape=note, width=12.0, height=2.2, fillcolor="#FFFBE6", pos="0,${LEGEND_Y}!", URL="#legend", tooltip="meter ${MIN} ${MAX} ${LOW} ${HIGH} ${CURRENT} ${OPTIMAL} IFS=${IFS_METER}", label="$1"]
+    "MODEL_Legend" [shape=note, width=12.0, height=2.2, fillcolor="#FFFBE6", pos="0,${LEGEND_Y}!", URL="#legend", tooltip="meter ${MIN} ${MAX} ${LOW} ${HIGH} ${CURRENT} ${OPTIMAL} IFS=${METER_VAL}", label="$1"]
 EOF
 }
 dot_compass() {

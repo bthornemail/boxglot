@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Inspect and validate the 8,192-byte ELF64 + Unicode VM image.
+"""Inspect and validate the 8,192-byte data-only ELF64 + Unicode VM image.
 
 This is the headless stand-in for radare2 (r2 -b 64). It checks the ELF64
-header, PT_LOAD segment, triangulation descriptor, UTF-32LE inheritance
-ranges, the 16x16 Thue-Morse parity frame, and the SHA256 in the .map file.
+header (ET_REL / EM_NONE: 0x0300 holds UTF-32 VM opcodes, not x86-64),
+PT_LOAD segment, triangulation descriptor, four 160-slot register-bank
+ranges as UTF-32LE, the 16x16 Thue-Morse parity frame, and the .map SHA256.
 With --json it emits a compact record suitable for the SPA or test harness.
+
+0x3F and 0x7F are bitmasks: gcd(60,63)=3 -> 21-slot orbit,
+gcd(60,127)=1 -> full 127-slot orbit. The 60-step cycle is a separate index.
 """
 import argparse
 import hashlib
@@ -49,8 +53,8 @@ def main():
         errors.append("missing ELF magic")
     if (ident[4], ident[5], ident[6]) != (2, 1, 1):
         errors.append("expected ELFCLASS64 / ELFDATA2LSB / EV_CURRENT")
-    if (e_type, e_machine, e_entry, e_phoff) != (2, 0x3E, 0x0300, 0x0040):
-        errors.append("unexpected e_type / e_machine / e_entry / e_phoff")
+    if (e_type, e_machine, e_entry, e_phoff) != (1, 0, 0x0300, 0x0040):
+        errors.append("expected ET_REL / EM_NONE / VM entry 0x0300 / phoff 0x0040")
     if (e_ehsize, e_phentsize, e_phnum) != (64, 56, 1):
         errors.append("bad header/program-header sizes")
 
@@ -73,7 +77,9 @@ def main():
     report["triangulation"] = {
         "head": tri[0], "tailA": tri[1], "tailB": tri[2],
         "ecc_bits": tri[3], "tap_bits": tri[4],
-        "low_mod": tri[5], "high_mod": tri[6], "frame_mod": tri[7],
+        "low_mask": hex(tri[5]), "high_mask": hex(tri[6]),
+        "frame_cycle": tri[7],
+        "orbit_60_over_63": tri[5] // 3, "orbit_60_over_127": tri[6],
     }
     if tri != (8, 8, 4, 3, 5, 63, 127, 60):
         errors.append("bad [Head | TailA, TailB] / 3+5 tap descriptor")
@@ -125,7 +131,8 @@ def main():
         print(json.dumps(report, indent=2))
     else:
         print(f"ELF64 {elf['class']=} {elf['data']=} magic={elf['magic']} "
-              f"entry={elf['e_entry']} phoff={elf['e_phoff']}")
+              f"type={elf['e_type']} machine={elf['e_machine']} (data-only) "
+              f"VM-entry={elf['e_entry']} phoff={elf['e_phoff']}")
         print(f"PT_LOAD type={phdr['p_type']} flags={phdr['p_flags']} "
               f"size={phdr['p_filesz']}")
         print(f"triangulation {report['triangulation']}")

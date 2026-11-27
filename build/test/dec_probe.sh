@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Hardware-accurate DEC family probe: drive ISO 2022 designation streams through
-# luit on a pty and assert the zero-polynomial degree + codepoint congregation.
+# luit on a pty and assert the ranked-lattice degree + codepoint congregation.
 source "$(dirname "$0")/../lib/base.sh"
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -46,4 +46,4 @@ grep -q '^FA 05EA ' <<< "$HEBREW_ROWS"
 grep -q '^FD 200E ' <<< "$HEBREW_ROWS"
 grep -q '^FE 200F ' <<< "$HEBREW_ROWS"
 
-printf 'PASS: DEC zero-polynomial degree 0..5 and luit codepoint probes\n'
+printf 'PASS: DEC ranked designation lattice degree 0..5 and luit codepoint probes\n'

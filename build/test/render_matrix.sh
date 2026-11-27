@@ -26,7 +26,7 @@ fi
 
 meter_config "$MIN" "$MAX" "$LOW" "$HIGH" "$OPTIMAL" "$CURRENT"
 meter_report
-export MIN MAX LOW HIGH OPTIMAL CURRENT IFS_METER METER_FROM_ENV=1 GRID_SCALE
+export MIN MAX LOW HIGH OPTIMAL CURRENT METER_VAL METER_FROM_ENV=1 GRID_SCALE
 
 case "$TARGET" in
   boardgame)  CMD=(bash "$ROOT/boardgame.sh" "$VARIANT" "$N" -) ;;
@@ -76,7 +76,7 @@ $(cat "$OUTDIR/$NAME.cmapx")
 <p><a href="$NAME.plain">$NAME.plain</a> ·
 <a href="$NAME.svg">$NAME.svg</a> ·
 <a href="sliderule.html">open -Tplain SPA</a></p>
-<pre>MIN=$MIN MAX=$MAX LOW=$LOW HIGH=$HIGH CURRENT=$CURRENT OPTIMAL=$OPTIMAL IFS=$IFS_METER</pre>
+<pre>MIN=$MIN MAX=$MAX LOW=$LOW HIGH=$HIGH CURRENT=$CURRENT OPTIMAL=$OPTIMAL IFS=$METER_VAL</pre>
 </body></html>
 EOF
 

@@ -44,7 +44,7 @@ story_payload() {        # callback for emit_cube_grid (BASE is 0)
       hex4 "$(( basev + k ))"
       PAYLOAD="\\nU+$HEX4:$g"
       ;;
-    B) PAYLOAD="\\nIFS=${IFS_METER}|CUR=${CURRENT}" ;;
+    B) PAYLOAD="\\nIFS=${METER_VAL}|CUR=${CURRENT}" ;;
     D) hex2 "$k"; PAYLOAD="\\nidx:$HEX2" ;;
   esac
 }
@@ -60,7 +60,7 @@ SPECS=(
 
 emit_storyboard() {
   dot_open StoryBoard
-  dot_legend "STORYBOARD | N=${N} | blocks: FmtCtl 13430..1345F (48), Gardiner 13000..1342F (1072), Ext-A 13460..143FF (4000), Anatolian 14400..1467F (640)\\nBoundary: 0x00000000..0xFFFFFFFF | MIN=${MIN} MAX=${MAX} LOW=$(printf '0x%X' "$LOW") HIGH=$(printf '0x%X' "$HIGH") OPT=${OPTIMAL} CUR=${CURRENT} IFS=${IFS_METER}\\nISO C_${ISO_I}(${CW}x${CH}) > B_${ISO_I}(${BW}x${BH}) > A_${ISO_I}(${AW}x${AH})"
+  dot_legend "STORYBOARD | N=${N} | blocks: FmtCtl 13430..1345F (48), Gardiner 13000..1342F (1072), Ext-A 13460..143FF (4000), Anatolian 14400..1467F (640)\\nBoundary: 0x00000000..0xFFFFFFFF | MIN=${MIN} MAX=${MAX} LOW=$(printf '0x%X' "$LOW") HIGH=$(printf '0x%X' "$HIGH") OPT=${OPTIMAL} CUR=${CURRENT} IFS=${METER_VAL}\\nISO C_${ISO_I}(${CW}x${CH}) > B_${ISO_I}(${BW}x${BH}) > A_${ISO_I}(${AW}x${AH})"
   dot_compass
   dot_frame
   emit_cube_grid "$N" 0 story_payload "${SPECS[@]}"

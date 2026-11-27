@@ -38,7 +38,7 @@ board_payload() {        # callback for emit_cube_grid
 
 emit_boardgame() {
   dot_open BoardGame
-  dot_legend "BOARDGAME | ${TITLE}\\nN=${N} (${N}x${N}x${N}) | MIN=0b0 MAX=0x7F LOW=U+10980 HIGH=U+109A0 OPT=0o1 CUR=${N} IFS=${IFS_METER}\\nISO C_${ISO_I}(${CW}x${CH}) > B_${ISO_I}(${BW}x${BH}) > A_${ISO_I}(${AW}x${AH})"
+  dot_legend "BOARDGAME | ${TITLE}\\nN=${N} (${N}x${N}x${N}) | MIN=0b0 MAX=0x7F LOW=U+10980 HIGH=U+109A0 OPT=0o1 CUR=${N} IFS=${METER_VAL}\\nISO C_${ISO_I}(${CW}x${CH}) > B_${ISO_I}(${BW}x${BH}) > A_${ISO_I}(${AW}x${AH})"
   dot_compass
   dot_frame
   emit_cube_grid "$N" "$LO" board_payload

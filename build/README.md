@@ -35,20 +35,26 @@ bash storyboard.sh 4 -
 
 ## What the core owns (shared by all three)
 
-- **Six-factor strict meter** — `MIN MAX LOW HIGH OPTIMAL CURRENT(value)`,
-  `IFS = (MIN*LOW) + (MAX*HIGH)/(CURRENT*OPTIMAL)` with zero-denominator guard.
-  `constrain`, `code_guard` (0x00..0xFFFFFFFF), `cube_guard` (2..15).
+- **Six-factor strict meter** — `MIN MAX LOW HIGH OPTIMAL CURRENT(value)`.
+  `METER_VAL = (MIN*LOW) + (MAX*HIGH)/(CURRENT*OPTIMAL)`; the wire token stays
+  `IFS=` for the map harness, but the Bash variable is `METER_VAL` so it never
+  shadows the built-in `$IFS`. Zero-basis: `MIN=0` zeroes the first term by
+  design; `OPTIMAL` is clamped to `>= 1` to prevent division by zero;
+  `code_guard` clamps the result to 0x00..0xFFFFFFFF. `cube_guard` (2..15).
 - **Coordinate algebra** — `coords` (COL_i/ROW_i/INDEX_f), `zone_of` (C0/GL/C1/GR),
   `utf8_len`, `hex2/4/8`, `glyph_of`, `fmt_half`, `esc_var`.
-- **Radix register machine** — `deg60` (mod 60), `digital_root` ($1..$9),
-  `xor127`, `nxor63`, `stack_route` (2 stacks x 8 rows x 4 chars).
+- **Radix register machine** — `deg60` (60-step angular cycle), `digital_root`
+  ($1..$9), `xor127`, `nxor63`, `stack_route` (2 stacks x 8 rows x 4 chars).
+  `0x3F` and `0x7F` are **bitmasks**: `gcd(60,63)=3` gives a 21-slot orbit,
+  `gcd(60,127)=1` gives the full 127 slots; they are not coprimality claims.
 - **Geometry** — `iso_preset` (A_i/B_i/C_i page sizes from N, 72-unit lattice),
   `dot_open/close/legend/compass/frame`, `cube_specs`, `emit_cube_grid`,
   `emit_seams`.
-- **DEC zero-polynomial** — designation terms `$1..$N` map to ISO 2022 orders
-  0..5 (`B`, `K`, `0`, `%5`, `"4`, `>`). `dec_degree` is the **max** order, not
-  a sum. `dec_eval` probes a designation stream through `luit` on a pty and
-  evaluates the six-factor congregation only at that instant.
+- **ISO 2022 ranked designation lattice** — terms `$1..$N` map to orders 0..5
+  (`B`, `K`, `0`, `%5`, `"4`, `>`). `dec_degree` is the **max** active order
+  (a join over ranks, not a polynomial sum). `dec_eval` probes a designation
+  stream through `luit` on a pty and evaluates the six-factor congregation
+  only at that instant.
 - **Data bridges** — `unicode_rows START END` and `charset_rows BASE COUNT`,
   both Python here-docs emitting `\037`-delimited records into Bash `read`.
   Unit Separator is used instead of tab because tab is IFS whitespace and
@@ -126,7 +132,7 @@ recomputed as `(plain.x - graph.w/2)*72`, `(plain.y - graph.h/2)*72`.
 The generated `.html` links directly to `.plain`, `.svg` and the SPA.
 `serve_check.sh` now also fetches the SPA and the `.plain` file.
 
-## ELF64 Unicode VM image
+## Data-only ELF64 Unicode VM image
 
 ```bash
 cd /root/game/build
@@ -136,15 +142,17 @@ node vm/test_spa_loader.js                # drive the SPA loader against the bin
 ```
 
 The image is exactly **8,192 bytes (65,536 bits)** with a self-describing
-`\037`-delimited `.map` segment table and SHA256. radare2 is not installed, so
-`inspect_vm.py` is the headless replacement; its `--json` mode emits the same
-record a browser would decode.
+`\037`-delimited `.map` segment table and SHA256. It is a **data-only ELF64
+container**: `e_type=ET_REL` and `e_machine=EM_NONE`, because `0x0300` holds
+UTF-32LE VM opcodes, not x86-64 instructions — the image is not natively
+executable. radare2 is not installed, so `inspect_vm.py` is the headless
+replacement; its `--json` mode emits the same record a browser would decode.
 
 | Offset | Size | Segment |
 |---:|---:|---|
-| `0x0000` | 64 B | ELF64 header, `e_entry=0x0300`, `e_phoff=0x0040` |
+| `0x0000` | 64 B | ELF64 header, ET_REL/EM_NONE, VM entry `0x0300`, `phoff=0x0040` |
 | `0x0040` | 56 B | `PT_LOAD` mapping all 8 KB RWX |
-| `0x0078` | 8 B | `[Head\|TailA,TailB]=8\|8,4`, ECC 3b, tap 5b, mod 63/127/60 |
+| `0x0078` | 8 B | `[Head\|TailA,TailB]=8\|8,4`, ECC 3b, tap 5b, masks `0x3F`/`0x7F`, cycle 60 |
 | `0x0080` | 128 B | Phoenician `U+10900..U+1091F` × 32 UTF-32LE |
 | `0x0100` | 128 B | Meroitic Hieroglyphs `U+10980..U+1099F` × 32 |
 | `0x0180` | 384 B | Meroitic Cursive `U+109A0..U+109FF` × 96 |
@@ -192,14 +200,29 @@ sequence is identical in DEC 8-bit (0xE0..0xFA), CP862 (0x80..0x9A) and SI 960
 slots where the scalar values diverge.
 
 `dec_probe.sh` drives real ISO 2022 streams (`ESC ( 0`, `ESC ) " 4`, SO/SI,
-`ESC ( >`) through luit on a pty and asserts the zero-polynomial degree and
+`ESC ( >`) through luit on a pty and asserts the ranked-lattice degree and
 codepoint congregation, e.g. `lqwqk -> U+250C,U+2500,U+252C,U+2500,U+2510`
 at order 2, or `0xE0..0xFA -> U+05D0..U+05EA` at order 4.
 
 ## Extending one target without touching the others
 
 Add a function or field to `lib/base.sh` only when all three need it; otherwise
-edit the target script. The Phoenician/Meroitic inheritance chain
-(U+10900..1091F / 10980..1099F / 109A0..109FF) already fits the core via
+edit the target script. The 160-slot register bank (32 Phoenician +
+32 Meroitic Hieroglyphs + 96 Meroitic Cursive, U+10900..109FF) already fits
+the core via
 `unicode_rows`, and the 160-glyph positional-parameter loader is the same
 `set --` + here-string pattern used by `cube_specs`.
+
+## Vocabulary (exact terms)
+
+| Avoid | Use |
+|---|---|
+| "zero polynomial" | ISO 2022 ranked designation lattice; degree = max active order |
+| `IFS` as a stored variable | `METER_VAL`; `IFS=` only as the map wire token |
+| "Phoenician → ASCII inheritance" | 160-slot register bank (32 + 32 + 96), chosen for block sizes |
+| "moduli 63/127" | 6-bit / 7-bit masks `& 0x3F` / `& 0x7F`; deg60 is a separate cycle |
+| "ELF64 executable" | data-only ELF64 container (ET_REL / EM_NONE) |
+
+The 5T/6T/8T/10T transistor ladder is a hardware *metaphor* for width
+thresholds, not a field name or encoding constant. The operative rule is:
+nibbles are the unit, bytes are the space, bits are the boolean substrate.
