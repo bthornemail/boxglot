@@ -1,0 +1,144 @@
+# Three targets, one base algorithm
+
+`ai.coding.instructions.md` defines three **separate projects** built over the
+same base algorithms. They are now three thin build scripts plus one shared
+library. Existing top-level scripts were left untouched.
+
+```
+build/
+  lib/base.sh        shared core (source this; enables strict mode)
+  lib/dec_tables.sh  GENERATED exact luit tables (quoted here-docs)
+  boardgame.sh       target 1: Dominoes | Rubik Cube | Playing Cards
+  charset.sh         target 2: CharacterSetPolyglot
+  storyboard.sh      target 3: Egyptian/Anatolian storyboard
+  all.sh             builds all three into build/out/
+  test/              render matrix, map assertions, DEC/luit probes
+  out/               generated .dot + .svg + .gif + .imap + .cmapx + .html
+```
+
+## Run
+
+```bash
+cd /root/game/build
+
+bash all.sh
+
+# individual targets, write to stdout with '-' or to a file
+bash boardgame.sh dominoes 3 -            | neato -n -Tsvg -o dominoes.svg
+bash boardgame.sh cards    3 -
+bash boardgame.sh cube     5 -
+bash charset.sh   4 96 U -               | neato -n -Tsvg -o charset.svg
+bash storyboard.sh 4 -
+```
+
+## What the core owns (shared by all three)
+
+- **Six-factor strict meter** — `MIN MAX LOW HIGH OPTIMAL CURRENT(value)`,
+  `IFS = (MIN*LOW) + (MAX*HIGH)/(CURRENT*OPTIMAL)` with zero-denominator guard.
+  `constrain`, `code_guard` (0x00..0xFFFFFFFF), `cube_guard` (2..15).
+- **Coordinate algebra** — `coords` (COL_i/ROW_i/INDEX_f), `zone_of` (C0/GL/C1/GR),
+  `utf8_len`, `hex2/4/8`, `glyph_of`, `fmt_half`, `esc_var`.
+- **Radix register machine** — `deg60` (mod 60), `digital_root` ($1..$9),
+  `xor127`, `nxor63`, `stack_route` (2 stacks x 8 rows x 4 chars).
+- **Geometry** — `iso_preset` (A_i/B_i/C_i page sizes from N, 72-unit lattice),
+  `dot_open/close/legend/compass/frame`, `cube_specs`, `emit_cube_grid`,
+  `emit_seams`.
+- **DEC zero-polynomial** — designation terms `$1..$N` map to ISO 2022 orders
+  0..5 (`B`, `K`, `0`, `%5`, `"4`, `>`). `dec_degree` is the **max** order, not
+  a sum. `dec_eval` probes a designation stream through `luit` on a pty and
+  evaluates the six-factor congregation only at that instant.
+- **Data bridges** — `unicode_rows START END` and `charset_rows BASE COUNT`,
+  both Python here-docs emitting `\037`-delimited records into Bash `read`.
+  Unit Separator is used instead of tab because tab is IFS whitespace and
+  collapses empty fields.
+
+Every project supplies only a **payload callback** (`board_payload`,
+`charset_payload`, `story_payload`) that sets `PAYLOAD` for a face; the grid,
+seams, compass, frame and legend come from the core.
+
+## Target specifics
+
+| Target | Input ranges | Meter role |
+|---|---|---|
+| BoardGame | U+1F030..U+1F093 dominoes, U+1F0A0..U+1F0FF cards, bare cube | `CURRENT` = cube extent N |
+| CharacterSetPolyglot | NRCS, CP437, ISO 646, DMCS/MCS, exact DEC Hebrew 8-bit, CP862, SI 960, C0/C1, Unicode | `CURRENT` = N; validates zone + UTF-8 against the algebra; `DEC_ORDER=5` |
+| StoryBoard | 13430..1345F, 13000..1342F, 13460..143FF, 14400..1467F | `LOW`/`HIGH` = format-control and Anatolian bases; `MAX` = 0xFFFFFFFF |
+
+`⌘` marks one of the 12 ISO 646 national slots; `◆` marks one of the 8 German
+NRCS overrides. `H8` is the **exact** DEC Hebrew 8-bit column generated from
+`luit -show-builtin iso8859-8` (0xE0..0xFA = ALEF..TAW, 0xFD/0xFE = LRM/RLM);
+CP862 is kept only as a diff column. `MCS` is the DMCS/MCS column.
+
+## Headless render matrix (GIF + IMAP + CMAPX)
+
+One DOT stream is emitted once and fanned out with `tee` and process
+substitution to three Graphviz renderers. The same six-factor mêtron is read
+from a quoted here-doc (or piped in with `-- stdin`) and injected into the
+target, so the legend tooltip, the layout assertions and the HTML harness all
+report identical factors.
+
+```bash
+cd /root/game/build
+bash test/render_matrix.sh charset 64 4 B out matrix_charset
+printf '0 4294967295 67968 68000 5 1\n' \
+  | bash test/render_matrix.sh charset 64 4 B out matrix_stdin stdin
+bash test/render_matrix.sh boardgame dominoes 3 - out matrix_dominoes
+bash test/render_matrix.sh storyboard ignored 4 - out matrix_storyboard
+```
+
+Outputs per run: `.dot`, `.gif`, `.imap` (server-side map), `.cmapx`
+(client-side map) and a self-contained `.html` page. `test/check_map.py` parses
+the IMAP rectangles and asserts:
+
+- one area per URL-bearing DOT node (every grid cell plus the legend),
+- zero overlapping rectangles,
+- all rectangles inside the page,
+- hrefs of the form `#U_0_0` / `#legend`,
+- a single uniform x-pitch (144 pt after the pin-coordinate fix),
+- a meter string embedded in the legend tooltip.
+
+### Why `<<< EOF > (...)` fails
+
+All Bash redirections are parsed left-to-right at the same precedence.
+`<<< EOF` passes the literal three-character word `EOF`, not a multi-line
+here-doc; use `<<'EOF'` for records. Multiple input redirections replace each
+other, so put the meter read in its own command. Inline `IFS=... read ...`
+scopes `IFS` to that one read and never mutates the script's global `IFS`.
+
+Pinned DOT positions are in **points**, not inches. `pos="-504,-360..."` with
+`node [width=2]` means 144 pt pitch at 72 DPI; using inches there produced
+140 px rectangles that overlapped. `GRID_SCALE` changes the lattice pitch and
+the ISO frame together; override it with `GRID_SCALE=3` for larger maps.
+
+## DEC family test bench
+
+`luit`, `xterm`, `vttest` and `xvfb` are installed. Two complementary paths:
+
+```bash
+# 1. Headless: generate exact tables + diff DEC Hebrew 8-bit vs CP862 / hebrew-7
+bash test/dec_diff.sh
+bash test/dec_probe.sh
+
+# 2. Interactive VT420: Menu 3 -> NRCS / Special Graphics / Technical / shifts
+bash test/vttest.sh          # uses xvfb-run -a when DISPLAY is unset
+```
+
+`dec_diff.sh` writes `lib/dec_tables.sh` from `luit -show-builtin iso8859-8`,
+`dec-special`, `dec-technical` and `luit -show-iconv CP862`. The generated file
+is checked in, so normal builds need no luit. It proves the Hebrew letter
+sequence is identical in DEC 8-bit (0xE0..0xFA), CP862 (0x80..0x9A) and SI 960
+7-bit (0x60..0x7A), with a +0x60 byte offset, and flags the 32 overlapping
+slots where the scalar values diverge.
+
+`dec_probe.sh` drives real ISO 2022 streams (`ESC ( 0`, `ESC ) " 4`, SO/SI,
+`ESC ( >`) through luit on a pty and asserts the zero-polynomial degree and
+codepoint congregation, e.g. `lqwqk -> U+250C,U+2500,U+252C,U+2500,U+2510`
+at order 2, or `0xE0..0xFA -> U+05D0..U+05EA` at order 4.
+
+## Extending one target without touching the others
+
+Add a function or field to `lib/base.sh` only when all three need it; otherwise
+edit the target script. The Phoenician/Meroitic inheritance chain
+(U+10900..1091F / 10980..1099F / 109A0..109FF) already fits the core via
+`unicode_rows`, and the 160-glyph positional-parameter loader is the same
+`set --` + here-string pattern used by `cube_specs`.
