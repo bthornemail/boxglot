@@ -40,22 +40,24 @@ esac
 FLAGS="$(mktemp -d "${TMPDIR:-/tmp}/polyglot-test.XXXXXX")"
 trap 'rm -rf "$FLAGS"' EXIT
 mkdir -p "$OUTDIR"
-rm -f "$FLAGS"/*.done "$OUTDIR/$NAME".{dot,gif,imap,cmapx,html}
+rm -f "$FLAGS"/*.done "$OUTDIR/$NAME".{dot,gif,imap,cmapx,html,plain,svg}
 
 "${CMD[@]}" | tee \
   >(neato -n -Tgif   -o "$OUTDIR/$NAME.gif"   2>>"$FLAGS/neato.err" && touch "$FLAGS/gif.done") \
   >(neato -n -Timap  -o "$OUTDIR/$NAME.imap"  2>>"$FLAGS/neato.err" && touch "$FLAGS/imap.done") \
   >(neato -n -Tcmapx -o "$OUTDIR/$NAME.cmapx" 2>>"$FLAGS/neato.err" && touch "$FLAGS/cmapx.done") \
+  >(neato -n -Tplain -o "$OUTDIR/$NAME.plain" 2>>"$FLAGS/neato.err" && touch "$FLAGS/plain.done") \
+  >(neato -n -Tsvg   -o "$OUTDIR/$NAME.svg"   2>>"$FLAGS/neato.err" && touch "$FLAGS/svg.done") \
   > "$OUTDIR/$NAME.dot"
 
-for kind in gif imap cmapx; do
+for kind in gif imap cmapx plain svg; do
   for ((i = 0; i < 200; i++)); do
     [[ -f "$FLAGS/$kind.done" ]] && break
     sleep 0.05
   done
   [[ -f "$FLAGS/$kind.done" ]] || { echo "neato -T$kind did not finish" >&2; exit 1; }
 done
-for ext in dot gif imap cmapx; do
+for ext in dot gif imap cmapx plain svg; do
   [[ -s "$OUTDIR/$NAME.$ext" ]] || { echo "empty output: $NAME.$ext" >&2; exit 1; }
 done
 if [[ -s "$FLAGS/neato.err" ]]; then
@@ -71,10 +73,19 @@ cat > "$OUTDIR/$NAME.html" <<EOF
 <h1>$NAME</h1>
 <img src="$NAME.gif" usemap="#$MAPNAME" alt="$NAME">
 $(cat "$OUTDIR/$NAME.cmapx")
+<p><a href="$NAME.plain">$NAME.plain</a> ·
+<a href="$NAME.svg">$NAME.svg</a> ·
+<a href="sliderule.html">open -Tplain SPA</a></p>
 <pre>MIN=$MIN MAX=$MAX LOW=$LOW HIGH=$HIGH CURRENT=$CURRENT OPTIMAL=$OPTIMAL IFS=$IFS_METER</pre>
 </body></html>
 EOF
 
-# 4. Pixel-geometry assertion from the emitted imap.
+# 4. Pixel-geometry assertions from the emitted imap and -Tplain protocol.
 python3 "$HERE/check_map.py" "$OUTDIR/$NAME.imap" "$OUTDIR/$NAME.dot"
+python3 "$HERE/check_plain.py" "$OUTDIR/$NAME.plain" "$OUTDIR/$NAME.imap"
+
+# 5. Bundle the self-contained SPA next to the generated assets.
+if [[ -f "$ROOT/spa/sliderule.html" ]]; then
+  cp "$ROOT/spa/sliderule.html" "$OUTDIR/sliderule.html"
+fi
 printf 'serve: cd %s && python3 -m http.server 8080\n' "$OUTDIR" >&2

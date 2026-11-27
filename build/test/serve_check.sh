@@ -26,8 +26,12 @@ done
 curl -fsS "http://127.0.0.1:$PORT/$NAME.gif"  -o /tmp/opencode/serve.gif
 curl -fsS "http://127.0.0.1:$PORT/$NAME.imap" -o /tmp/opencode/serve.imap
 curl -fsS "http://127.0.0.1:$PORT/$NAME.cmapx" -o /tmp/opencode/serve.cmapx
+curl -fsS "http://127.0.0.1:$PORT/$NAME.plain" -o /tmp/opencode/serve.plain
+curl -fsS "http://127.0.0.1:$PORT/sliderule.html" -o /tmp/opencode/serve_spa.html
 
 grep -q '<img src="'"$NAME"'.gif" usemap="#' /tmp/opencode/serve.html
+grep -q 'state.svg' /tmp/opencode/serve_spa.html
+grep -q 'plainFile' /tmp/opencode/serve_spa.html
 grep -q '<map id=' /tmp/opencode/serve.html
 AREAS=$(grep -c '<area' /tmp/opencode/serve.html)
 RECTS=$(grep -c '^rect ' /tmp/opencode/serve.imap)

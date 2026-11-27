@@ -12,8 +12,9 @@ build/
   charset.sh         target 2: CharacterSetPolyglot
   storyboard.sh      target 3: Egyptian/Anatolian storyboard
   all.sh             builds all three into build/out/
-  test/              render matrix, map assertions, DEC/luit probes
-  out/               generated .dot + .svg + .gif + .imap + .cmapx + .html
+  test/              render matrix, map/plain assertions, DEC/luit probes
+  spa/               self-contained -Tplain SPA + embedded SVG builder
+  out/               generated .dot + .plain + .svg + .gif + .imap + .cmapx + .html
 ```
 
 ## Run
@@ -86,9 +87,10 @@ bash test/render_matrix.sh boardgame dominoes 3 - out matrix_dominoes
 bash test/render_matrix.sh storyboard ignored 4 - out matrix_storyboard
 ```
 
-Outputs per run: `.dot`, `.gif`, `.imap` (server-side map), `.cmapx`
-(client-side map) and a self-contained `.html` page. `test/check_map.py` parses
-the IMAP rectangles and asserts:
+Outputs per run: `.dot`, `.plain` (Graphviz positional line protocol), `.svg`,
+`.gif`, `.imap` (server-side map), `.cmapx` (client-side map), a static `.html`
+page and a copied `sliderule.html`. `test/check_map.py` parses the IMAP
+rectangles and asserts:
 
 - one area per URL-bearing DOT node (every grid cell plus the legend),
 - zero overlapping rectangles,
@@ -96,6 +98,32 @@ the IMAP rectangles and asserts:
 - hrefs of the form `#U_0_0` / `#legend`,
 - a single uniform x-pitch (144 pt after the pin-coordinate fix),
 - a meter string embedded in the legend tooltip.
+
+`test/check_plain.py` also parses `-Tplain` and asserts every IMAP-linked node
+exists in the positional stream, with a nonzero 2.0-inch (144 pt) x/y pitch.
+
+## Serverless `-Tplain` SPA
+
+```bash
+cd /root/game/build
+bash spa/make_spa.sh          # embed images/*.svg into spa/sliderule.html
+bash test/render_matrix.sh charset 224 4 B out matrix_charset
+# open out/matrix_charset.html, then click "open -Tplain SPA"
+# or: cd out && python3 -m http.server 8080 -> /sliderule.html
+```
+
+`spa/sliderule.html` is a single file with no external JS, CSS or `fetch()`.
+It embeds `state.svg`, `frames.svg`, `coxeter-plane.svg` and `step.svg`, parses
+`neato -n -Tplain`, converts inches to points with `UPT=72`, flips Graphviz's
+bottom-left Y origin for screen coordinates, and builds a `<map>` overlay.
+
+Controls: click a node to paint it, `[1-6]` pick a color, `[f/F]` permute all
+node fills CW/CCW (lossless swap-style rotation), `[←/→]` undo/redo, and
+`Export .gv` downloads a new DOT file with pinned `pos="X,Y!"` coordinates
+recomputed as `(plain.x - graph.w/2)*72`, `(plain.y - graph.h/2)*72`.
+
+The generated `.html` links directly to `.plain`, `.svg` and the SPA.
+`serve_check.sh` now also fetches the SPA and the `.plain` file.
 
 ### Why `<<< EOF > (...)` fails
 

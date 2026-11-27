@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta-Circular Slide Rule — Graphviz -Tplain SPA</title>
+<style>
+  body { font-family: ui-monospace, monospace; background: #111; color: #eee; margin: 16px; }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+  button, select, input { background: #222; color: #eee; border: 1px solid #555; padding: 6px 10px; font-family: inherit; cursor: pointer; }
+  button:hover { background: #333; }
+  label { display: inline-flex; gap: 6px; align-items: center; }
+  #stage-wrap { position: relative; display: inline-block; border: 1px solid #444; background: #fff; }
+  #baseImg { display: block; width: 100%; height: 100%; }
+  #status { margin-top: 8px; color: #9f9; white-space: pre-wrap; }
+  .swatch { width: 26px; height: 26px; padding: 0; border: 2px solid #111; }
+  .swatch.active { border-color: #fff; }
+  a { color: #8bf; }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <label>Base SVG:
+    <select id="assetSelect"></select>
+  </label>
+  <label>Load .plain: <input type="file" id="plainFile" accept=".plain,.txt"></label>
+  <label>Custom image: <input type="file" id="bgFile" accept=".svg,.gif,.png,.jpg"></label>
+  <button id="btnUndo">← Undo</button>
+  <button id="btnRedo">Redo →</button>
+  <button id="btnRotateCW">Rotate CW (f)</button>
+  <button id="btnRotateCCW">Rotate CCW (F)</button>
+  <button id="btnExport">Export .gv</button>
+  <span id="swatches"></span>
+</div>
+
+<div id="stage-wrap">
+  <img id="baseImg" usemap="#plainMap" alt="Base diagram">
+  <map name="plainMap" id="plainMap"></map>
+</div>
+<div id="status">Load a Graphviz -Tplain file. Keys: [1-6] color · [←/→] undo/redo · [f/F] rotate · click a node to paint.</div>
+
+<script>
+"use strict";
+const UPT = 72;
+const PALETTE = ['#FFFFFF', '#FF5800', '#009B48', '#B71234', '#0046AD', '#FFD500'];
+const EMBEDDED = __EMBEDDED_SVGS__;
+
+let activeColor = PALETTE[4];
+let graphMeta = { scale: 1, w: 10, h: 10 };
+let nodes = [];
+let edges = [];
+let history = [];
+let future = [];
+let viewScale = 1;
+let assetURL = null;
+
+const el = (id) => document.getElementById(id);
+const status = (msg) => { el('status').textContent = msg; };
+
+// --- -Tplain tokenizer: respects quoted labels and backslash escapes --------
+function tokenize(line) {
+  const out = [];
+  let cur = '', quoted = false, escaped = false;
+  for (const ch of line) {
+    if (escaped) { cur += ch; escaped = false; continue; }
+    if (ch === '\\') { cur += ch; escaped = true; continue; }
+    if (ch === '"') { quoted = !quoted; cur += ch; continue; }
+    if (/\s/.test(ch) && !quoted) {
+      if (cur) { out.push(cur); cur = ''; }
+      continue;
+    }
+    cur += ch;
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+function unquote(token) {
+  if (!token) return '';
+  let s = token;
+  if (s.startsWith('"') && s.endsWith('"')) s = s.slice(1, -1);
+  return s.replace(/\\n/g, '\n').replace(/\\"/g, '"');
+}
+
+function quoteDot(text) {
+  return '"' + String(text).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n') + '"';
+}
+
+// --- 1. Parse the serialized positional protocol ---------------------------
+function parsePlain(text) {
+  nodes = []; edges = []; history = []; future = [];
+  for (const raw of text.split(/\r?\n/)) {
+    const parts = tokenize(raw.trim());
+    if (!parts.length) continue;
+    if (parts[0] === 'graph' && parts.length >= 4) {
+      graphMeta = { scale: +parts[1], w: +parts[2], h: +parts[3] };
+    } else if (parts[0] === 'node' && parts.length >= 6) {
+      nodes.push({
+        name: unquote(parts[1]),
+        x: +parts[2], y: +parts[3], w: +parts[4], h: +parts[5],
+        label: unquote(parts[6] || ''),
+        style: parts[7] || 'filled',
+        shape: parts[8] || 'box',
+        color: parts[9] || '#000000',
+        fill: parts[10] || '#ffffff'
+      });
+    } else if (parts[0] === 'edge') {
+      edges.push(parts);
+    }
+  }
+  setStageSize();
+  rebuildImageMap();
+  status(`Loaded ${nodes.length} nodes, ${edges.length} edges · ` +
+         `${Math.round(graphMeta.w * UPT)}x${Math.round(graphMeta.h * UPT)} pt · scale=${graphMeta.scale}`);
+}
+
+function setStageSize() {
+  const pw = graphMeta.w * UPT;
+  const ph = graphMeta.h * UPT;
+  viewScale = Math.min(1, 900 / Math.max(pw, 1));
+  el('stage-wrap').style.width = Math.round(pw * viewScale) + 'px';
+  el('stage-wrap').style.height = Math.round(ph * viewScale) + 'px';
+}
+
+// --- 2. Client-side image map from -Tplain coordinates ---------------------
+function rebuildImageMap() {
+  const map = el('plainMap');
+  map.innerHTML = '';
+  const H = graphMeta.h;
+  nodes.forEach((n) => {
+    const cx = Math.round(n.x * UPT * viewScale);
+    const cy = Math.round((H - n.y) * UPT * viewScale);
+    const rx = Math.max(3, Math.round(n.w * UPT * viewScale / 2));
+    const ry = Math.max(3, Math.round(n.h * UPT * viewScale / 2));
+    const area = document.createElement('area');
+    area.shape = 'rect';
+    area.coords = `${cx - rx},${cy - ry},${cx + rx},${cy + ry}`;
+    area.href = '#' + n.name;
+    area.title = `${n.name} (${n.label.replace(/\n/g, ' | ')}) [${n.fill}]`;
+    area.addEventListener('click', (e) => {
+      e.preventDefault();
+      pushHistory();
+      n.fill = n.fill.toLowerCase() === activeColor.toLowerCase() ? '#ffffff' : activeColor;
+      rebuildImageMap();
+      status(`Node ${n.name} -> fillcolor=${n.fill}`);
+    });
+    map.appendChild(area);
+  });
+}
+
+el('baseImg').addEventListener('mousemove', (e) => {
+  const x = Math.round(e.offsetX / Math.max(viewScale, 0.001));
+  const y = Math.round(e.offsetY / Math.max(viewScale, 0.001));
+  status(`ismap coords: ${x},${y}pt · click areas use usemap · [1-6] color`);
+});
+
+// --- 3. State transitions: cycle/paint, rotate, undo/redo ------------------
+function pushHistory() {
+  history.push(JSON.stringify(nodes));
+  if (history.length > 200) history.shift();
+  future = [];
+}
+
+function restore(snapshot, msg) {
+  nodes = JSON.parse(snapshot);
+  rebuildImageMap();
+  status(msg);
+}
+
+function undo() {
+  if (!history.length) return;
+  future.push(JSON.stringify(nodes));
+  restore(history.pop(), 'Undo applied');
+}
+
+function redo() {
+  if (!future.length) return;
+  history.push(JSON.stringify(nodes));
+  restore(future.pop(), 'Redo applied');
+}
+
+function shiftRing(dir) {
+  if (nodes.length < 2) return;
+  pushHistory();
+  const fills = nodes.map((n) => n.fill);
+  if (dir > 0) fills.unshift(fills.pop());
+  else fills.push(fills.shift());
+  nodes.forEach((n, i) => { n.fill = fills[i]; });
+  rebuildImageMap();
+  status(`Permuted ${nodes.length} node fills ${dir > 0 ? 'CW' : 'CCW'} (swap-style, lossless)`);
+}
+
+// --- 4. Serialize the live state back to Graphviz DOT ----------------------
+function exportDot() {
+  const w = graphMeta.w.toFixed(2);
+  const h = graphMeta.h.toFixed(2);
+  const out = [
+    'graph SlideRuleState {',
+    '    layout=neato',
+    '    dpi=72',
+    `    size="${w},${h}"`,
+    '    node [shape=box, style=filled, fixedsize=true, fontsize=8]'
+  ];
+  for (const n of nodes) {
+    // -Tplain reports inches from the bbox origin; DOT pinned pos uses points
+    // relative to the graph centre, so invert Y and convert with UPT.
+    const px = ((n.x - graphMeta.w / 2) * UPT).toFixed(1);
+    const py = ((n.y - graphMeta.h / 2) * UPT).toFixed(1);
+    out.push(`    ${quoteDot(n.name)} [label=${quoteDot(n.label)}, shape=${n.shape}, ` +
+             `style="${n.style}", color="${n.color}", fillcolor="${n.fill}", ` +
+             `pos="${px},${py}!"]`);
+  }
+  for (const e of edges) {
+    if (e.length < 3) continue;
+    out.push(`    ${quoteDot(unquote(e[1]))} -- ${quoteDot(unquote(e[2]))}`);
+  }
+  out.push('}');
+  const blob = new Blob([out.join('\n') + '\n'], { type: 'text/vnd.graphviz' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'sliderule_state.gv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  status(`Exported sliderule_state.gv (${nodes.length} nodes, ${edges.length} edges)`);
+}
+
+// --- Asset + input wiring ---------------------------------------------------
+function setImage(url) {
+  if (assetURL) URL.revokeObjectURL(assetURL);
+  assetURL = url;
+  el('baseImg').src = url;
+}
+
+function loadEmbedded(name) {
+  const svg = EMBEDDED[name];
+  if (!svg) return;
+  setImage(URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })));
+  status(`Embedded ${name} — load a .plain file to overlay its -Tplain map`);
+}
+
+for (const name of Object.keys(EMBEDDED)) {
+  const opt = document.createElement('option');
+  opt.value = name; opt.textContent = name;
+  el('assetSelect').appendChild(opt);
+}
+el('assetSelect').onchange = () => loadEmbedded(el('assetSelect').value);
+
+const swatches = el('swatches');
+PALETTE.forEach((color, i) => {
+  const b = document.createElement('button');
+  b.className = 'swatch' + (color === activeColor ? ' active' : '');
+  b.style.background = color;
+  b.title = `${i + 1}: ${color}`;
+  b.onclick = () => {
+    activeColor = color;
+    swatches.querySelectorAll('button').forEach((x) => x.classList.remove('active'));
+    b.classList.add('active');
+    status(`Selected color ${i + 1}: ${color}`);
+  };
+  swatches.appendChild(b);
+});
+
+el('plainFile').onchange = (e) => {
+  const f = e.target.files[0];
+  if (f) f.text().then(parsePlain);
+};
+el('bgFile').onchange = (e) => {
+  const f = e.target.files[0];
+  if (f) setImage(URL.createObjectURL(f));
+};
+el('btnUndo').onclick = undo;
+el('btnRedo').onclick = redo;
+el('btnRotateCW').onclick = () => shiftRing(1);
+el('btnRotateCCW').onclick = () => shiftRing(-1);
+el('btnExport').onclick = exportDot;
+
+window.addEventListener('keydown', (e) => {
+  if (e.key >= '1' && e.key <= '6') {
+    swatches.children[+e.key - 1].click();
+  } else if (e.key === 'ArrowLeft') { undo(); }
+  else if (e.key === 'ArrowRight') { redo(); }
+  else if (e.key === 'f') { shiftRing(1); }
+  else if (e.key === 'F') { shiftRing(-1); }
+});
+
+if (Object.keys(EMBEDDED).length) loadEmbedded(Object.keys(EMBEDDED)[0]);
+</script>
+</body>
+</html>
