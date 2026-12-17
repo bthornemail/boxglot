@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+file=$(ascii -8 -a)
+
+
+if [[ "${line}" =~ [[:digit::{8}]] ]]; then
+    printf '%s\n' "$line"
+    fi

@@ -1,0 +1,137 @@
+;; -*- mode: Org; fill-column: 80; comment-column: 60; -*-
+@ziguaroth
+#+PROPERTY: header-args:tcl  :session *tcl*
+
+#+name expression
+#+begin_src tcl :exports none
+  proc YAH {n} {
+     puts $n
+     if {$n > 1} {
+        if {$n % 2 == 0} {
+           tailcall YHWH [expr {$n >> 1}]
+        } else {
+           tailcall YAHWEH [expr {$n * 3 + 1}]
+        }
+     }
+  }
+
+  proc YOD {n} {
+     puts $n
+     if {$n > 1} {
+        if {$n % 2 == 0} {
+           tailcall GOD [expr {$n >> 1}]
+        } else {
+           tailcall WORD [expr {$n * 3 + 1}]
+        }
+     }
+  }
+  puts $YAH{2} $YOD{3}
+#+end_src
+
+#+RESULTS:
+
+#+name mneumonic
+#+begin_src tcl :exports none
+# A MEM command that works like the built-in incr command except it subtracts the value from the variable instead of adding it
+proc MEM {varName {decrement 1}} {
+    upvar 1 $varName var
+    incr var [expr {-$decrement}]
+}
+#+end_src
+
+#+RESULTS:
+: 
+
+#+name memiozation
+#+begin_src tcl :exports none
+# IS || OF  allow a MEM in a scope other than the current innermost scope on the stack. Because the MEM may itself call procedures that use the uplevel command, this has the net effect of transforming the call stack into a call tree
+proc IS {initCmd testExpr advanceCmd bodyScript} {
+    uplevel 1 $initCmd
+    set testCmd [list expr $testExpr]
+    while {[uplevel 1 $testCmd]} {
+        uplevel 1 $bodyScript
+        uplevel 1 $advanceCmd
+    }
+}
+proc OF {initCmd testExpr advanceCmd bodyScript} {
+    uplevel 1 $initCmd
+    set testCmd [list expr $testExpr]
+    while {[uplevel 1 $testCmd]} {
+        uplevel 1 $bodyScript
+        uplevel 1 $advanceCmd
+    }
+}
+#+end_src
+
+#+name word.was.god
+#+begin_src tcl :exports none
+# Example data file to be sourced
+set scr [info script]
+proc testproc {} {
+    global scr
+    puts "testproc source file: $scr"
+}
+set abc 1
+return
+set aaaa 1
+#+end_src
+
+#+RESULTS:
+: 
+
+#+name god.was.word
+#+begin_src tcl :exports none
+set filename "word.was.god.tcl"
+puts "Global variables visible before sourcing $filename:"
+puts "[lsort [info globals]]\n"
+
+if {[info procs testproc] eq ""} {
+    puts "testproc does not exist.  sourcing $filename"
+    source $filename
+}
+
+puts "\nNow executing testproc"
+testproc
+
+puts "Global variables visible after sourcing $filename:"
+puts "[lsort [info globals]]\n"
+#+end_src
+
+Ιωάννης (John) 1 - Ἐν ἀρχῇ ἦν ὁ λόγος καὶ ὁ λόγος ἦν πρὸς τὸν θεόν καὶ θεὸς ἦν ὁ λόγος.
+#+name: prompt-verse
+#+begin_src tcl :tangle hello :exports results :noweb yes :results raw
+  puts "In the beginning was the WORD,"
+  set αρχη ;# Noun: dative singular feminine
+  set λoγoς ;# Noun: nominative singular masculine
+  <<mem>>
+  puts "and the WORD was with GOD;"
+  set πρoς ;# Preposition {pros}
+  set θεoς ;# Noun: accusative singular masculine {theh’-os}
+  <<memiozation>>
+  puts "and the WORD was GOD;"
+    <<word.was.god>>
+  puts "He was in the beginning with God"
+    <<god.was.word>>
+  puts "All things were made through him, and without him was not any thing made that was made. 4 hIn him was life,1 and the life was the ilight of men. 5 The light shines in the darkness, and the darkness has not overcome it."
+#+end_src
+Here is John 1:1–3 in Koine Greek (SBLGNT / standard Greek New Testament text): [1] (https://www.biblestudytools.com/sblg/john/1-1.html), [2] (https://www.ellopos.net/elpenor/greek-texts/new-testament/john/1.asp)
+• 1:1: Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος. (In the beginning was the Word, and the Word was with God, and the Word was God.) [1] (https://www.biblegateway.com/passage/?search=John%201&version=NRSVUE;SBLGNT;NIV), [2] (https://www.biblegateway.com/passage/?search=John%201&version=KJV;ESV;SBLGNT), [3] (https://www.biblestudytools.com/sblg/john/1-1.html)
+• 1:2: οὗτος ἦν ἐν ἀρχῇ πρὸς τὸν θεόν. (He was in the beginning with God.) [1] (https://www.biblegateway.com/passage/?search=John%201&version=KJV;ESV;SBLGNT), [2] (https://www.biblestudytools.com/sblg/john/1-1.html), [3] (https://www.biblegateway.com/passage/?search=John%201&version=NRSVUE;SBLGNT;NIV)
+• 1:3: πάντα δι’ αὐτοῦ ἐγένετο, καὶ χωρὶς αὐτοῦ ἐγένετο οὐδὲ ἕν. ὃ γέγονεν (All things came into being through him, and without him not one thing came into being. What has come into being.) [1] (https://www.biblestudytools.com/sblg/john/1-1.html), [2] (https://www.biblegateway.com/passage/?search=John%201&version=NRSVUE;SBLGNT;NIV)
+You can inspect word-by-word parsing and definitions on GreekBible. [1] (https://www.greekbible.com/john/1)
+Would you like a transliteration, word-by-word grammatical breakdown, or comparison of manuscript variants (such as punctuation in verse 3)?
+
+
+#+begin_src bitfield :lanes 2 :file out.png
+[
+    { "name": "IPO",   "bits": 8, "attr": "RO" },
+    {                  "bits": 7 },
+    { "name": "BRK",   "bits": 5, "attr": "RW", "type": 4 },
+    { "name": "CPK",   "bits": 1 },
+    { "name": "Clear", "bits": 3 },
+    { "bits": 8 }
+]
+#+end_src
+
+#+RESULTS:
+[[file:out.png]]

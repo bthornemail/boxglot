@@ -1,0 +1,4 @@
+for f in "$@"
+  do
+    /usr/local/bin/emacsclient -n -s $HOME/.emacs.d/server/server -- "$f"
+    donex

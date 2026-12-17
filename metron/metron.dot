@@ -1,0 +1,41 @@
+digraph Board{
+    alef [color=red];
+    page=<8.5 11>
+    viewport=<50 50 .5 alef>;
+}
+digraph CardBuild {
+    alef [color=red];
+    page=<6 4>
+    viewport=<640 480 2 480 320>
+    <&spades;> 
+    <&clubs;> 
+    <&hearts;>
+    <&diams;>
+    subgraph cluster_spades {
+	node [label=<&spades;\N>]
+	K;
+	Q;
+	J;
+	10;
+	9;
+	8;
+	7;
+	6;
+	5;
+	4;
+	3;
+	2;
+	A;
+    }
+
+}
+graph DominioBuild {
+    alef [color=red];
+    page=<8.5 11>
+    viewport=<100 100 2 450 300>
+}
+graph CubeBuild {
+    alef [color=red];
+    page=<8.5 11>
+    viewport=<100 100 2 450 300>
+}

@@ -1,0 +1,90 @@
+;; -*- mode: Org; fill-column: 75; comment-column: 50; -*-
+@ziguaroth
+
+This is the first try at an org-mode file.
+
+#+NAME: simulation
+#+BEGIN_SRC python <switches> <header arguments>
+def car(env):
+    while True:
+        print('Start parking at %d' % env.now)
+        parking_duration = 5
+        yield env.timeout(parking_duration)
+
+        print('Start driving at %d' % env.now)
+        trip_duration = 2
+        yield env.timeout(trip_duration)
+#+END_SRC
+
+
++NAME: author
++BEGIN_SRC sh <switches> <header arguments>
+#!/usr/bin/env bash
+emacsclient -c +12 file1 +4:3 file2 --alternate-editor --reuse-frame
+#+END_SRC
+
+#+NAME: environment
+#+BEGIN_SRC sh <switches> <header arguments>
+  #!/usr/bin/env emacs -x 
+  #!/usr/bin/emacs --script ‘FILE’
+#+END_SRC
+
+#+NAME: proxy
+#+BEGIN_SRC sh <switches> <header arguments>
+  #!/usr/bin/env emacs -x 
+  #!/usr/bin/emacs --script ‘FILE’
+#+END_SRC
+
+#+NAME prompt
+#+BEGIN_SRC sh <switches> <header arguments>
+  #!/usr/bin/env emacs --script ‘FILE’
+  ‘--file=FILE’
+  ‘--find-file=FILE’
+  ‘--visit=FILE’
+  ‘+LINENUM FILE’
+  # Visit the specified FILE, then go to line number LINENUM in it.
+  ‘+LINENUM:COLUMNNUM FILE’
+  ‘--daemon'
+  ‘--chdir=directory'
+  '--no-window-system'
+  --no-splash
+  ‘--no-x-resources
+  ‘--daemon[=name]’
+‘--bg-daemon[=name]’
+‘--fg-daemon[=name]’
+#+END_SRC
+
+#+NAME navigate
+#+BEGIN_SRC sh <switches> <header arguments>
+  #!/usr/bin/env emacs --script ‘FILE’ 
+  ‘--file=FILE’
+  ‘--find-file=FILE’
+  ‘--visit=FILE’
+  ‘+LINENUM FILE’
+  # Visit the specified FILE, then go to line number LINENUM in it.
+  ‘+LINENUM:COLUMNNUM FILE’
+  ‘--daemon'
+  ‘--chdir=directory'
+  '--no-window-system'
+  --no-build-details
+  --no-init-file
+  --init-directory=${dir}
+  ‘--daemon[=name]’
+‘--bg-daemon[=name]’
+‘--fg-daemon[=name]’
+#+END_SRC
+
+y
+#+NAME navigate
+#+BEGIN_SRC sh <switches> <header arguments>
+  #!/usr/bin/env emacs --script ‘FILE’ 
+(add-to-list 'default-frame-alist '(width  . 90))
+(add-to-list 'default-frame-alist '(height . 40))
+(add-to-list 'default-frame-alist '(font . "Monospace-10"))
+y
+
+
+/* Local Variables:  */
+/* mode: c           */
+/* comment-column: 0 */
+/* End:              */

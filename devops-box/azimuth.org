@@ -1,0 +1,25 @@
+Zenith
+Azimuth
+Horizon
+Observer
+Earth
+Nadir
+
+N
+S
+A
+B
+0
+45⁰
+
+Zenith --> Earth --> Observer --> Nadir
+Nadir --> Observer --> Earth --> Zenith
+
+
+Observer --> A --> B --> Zenith --> Observer
+
+N --> Observer --> S
+S --> Observer --> N
+
+Earth -- Observer
+

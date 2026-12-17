@@ -1,0 +1,2 @@
+tmate -F -n web new-session vi  console
+This command opens up new-session in Vi, and the -F option ensures that the session re-spawns even when closed.

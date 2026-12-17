@@ -1,0 +1,38 @@
+Tange, O. (2026, October 22). GNU Parallel 20261022 ('Lycée').
+  Zenodo. https://doi.org/10.5281/zenodo.23745544
+
+@software{tange_2026_23745544,
+      author       = {Tange, Ole},
+      title        = {GNU Parallel 20261022 ('Lycée')},
+      month        = Oct,
+      year         = 2026,
+      note         = {{GNU Parallel is a general parallelizer to run
+                       multiple serial command line programs in parallel
+                       without changing them.}},
+      publisher    = {Zenodo},
+      doi          = {10.5281/zenodo.23745544},
+      url          = {https://doi.org/10.5281/zenodo.23745544}
+}
+
+
+(Feel free to use \nocite{tange_2026_23745544})
+
+This helps funding further development; AND IT WON'T COST YOU A CENT.
+If you pay 10000 EUR you should feel free to use GNU Parallel without citing.
+
+More about funding GNU Parallel and the citation notice:
+https://lists.gnu.org/archive/html/parallel/2013-11/msg00006.html
+https://www.gnu.org/software/parallel/parallel_design.html#citation-notice
+https://git.savannah.gnu.org/cgit/parallel.git/tree/doc/citation-notice-faq.txt
+
+
+Type: 'will cite' and press enter.
+> will cite
+
+Thank you for your support: You are the reason why there is funding to
+continue maintaining GNU Parallel. On behalf of future versions of
+GNU Parallel, which would not exist without your support:
+
+  THANK YOU SO MUCH
+
+It is really appreciated. The citation notice is now silenced.

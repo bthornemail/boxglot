@@ -1,0 +1,3 @@
+#+begin_src sh :dir /ssh:server-user@example.com:
+whoami
+#+end_src

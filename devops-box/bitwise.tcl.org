@@ -1,0 +1,196 @@
+set header [binary format "A4 i" "RIFF" 1024]
+puts "header length: [string length $header] bytes"
+
+foreach spec {c s i W d} {
+    puts "$spec -> [string length [binary format $spec 1]] bytes"
+}
+
+
+set record [binary format "A6 i s c" "sensor" 25 -3 7]
+
+binary scan $record "A6 i s c" name temp offset flag
+puts "name:   <$name>"
+puts "temp:   $temp"
+puts "offset: $offset"
+puts "flag:   $flag"
+
+binary scan $record H* hex
+puts "hex:    $hex"
+
+
+set value 16909060
+set little [binary format i $value]
+set big [binary format I $value]
+
+binary scan $little H* lh
+binary scan $big H* bh
+puts "i: $lh"
+puts "I: $bh"
+
+binary scan $big i v
+puts "big-endian bytes read as i: $v"
+binary scan $little I v
+puts "little-endian bytes read as I: $v"
+
+
+set data [binary decode hex 89504e470d0a1a0a]
+
+puts "hex:    [binary encode hex $data]"
+puts "base64: [binary encode base64 $data]"
+
+set back [binary decode base64 [binary encode base64 $data]]
+puts "round trip ok: [expr {$back eq $data}]"
+puts "decoded text: [binary decode hex 48656c6c6f]"
+
+# _----
+
+set path [file join [pwd] sample.bin]
+
+set ch [open $path w]
+fconfigure $ch -translation binary
+puts -nonewline $ch [binary format "A4 i" "DATA" 42]
+close $ch
+
+set ch [open $path r]
+fconfigure $ch -translation binary
+set content [read $ch]
+close $ch
+
+binary scan $content "A4 i" tag size
+puts "tag:  $tag"
+puts "size: $size"
+puts "read [string length $content] bytes"
+
+
+
+*** The scan reads sixteen hex digits for the signature, skips the four-byte length with x4, then reads the type, the width, the height and the five single-byte fields. The real format continues with a CRC after the data; the example stops before it, but the technique of skipping and reading fields in order is the same.
+
+$ tclsh header_demo.tcl
+header bytes: 29
+signature: 89504e470d0a1a0a
+chunk:     IHDR 800x600
+depth 8, color type 2, interlace 0
+#+begin_src tcl
+  set signature [binary format H* 89504e470d0a1a0a]
+set chunk [binary format "I A4 I I c c c c c" 13 "IHDR" 800 600 8 2 0 0 0]
+set header $signature$chunk
+puts "header bytes: [string length $header]"
+
+binary scan $header "H16 x4 A4 I I c c c c c" magic type w h depth color comp filt inter
+puts "signature: $magic"
+puts "chunk:     $type ${w}x${h}"
+puts "depth $depth, color type $color, interlace $inter"
+
+#+end_src
+
+
+*** Writing binary data to a file
+A file of fixed-size records is the natural next step. Each record is written with the same format string, so its length never changes and a reader can jump from one to the next. The writer below stores a name padded to eight bytes and a 32-bit score. The reader loads the whole file, then scans record after record and shortens the buffer until nothing is left.
+#+name: records_demo.tcl
+#+begin_src tcl
+set path [file join [pwd] scores.bin]
+
+set ch [open $path w]
+fconfigure $ch -translation binary
+foreach {name score} {Jane 91 Ravi 78 Ola 85} {
+    puts -nonewline $ch [binary format "A8 i" $name $score]
+}
+close $ch
+
+set ch [open $path r]
+fconfigure $ch -translation binary
+set content [read $ch]
+close $ch
+
+set count 0
+while {[binary scan $content "A8 i" name score] == 2} {
+    puts "[string trim $name]: $score"
+    incr count
+    set content [string range $content 12 end]
+}
+puts "$count records, [file size $path] bytes"
+
+  
+#+end_src
+
+The writer uses A8, which pads short names with spaces; that is why the reader can strip them with string trim and get the original name back. Each record is twelve bytes, so the loop cuts twelve bytes off the front after every successful scan, and binary scan returns 0 when the buffer is empty and the loop ends. file size confirms the total of thirty-six bytes. The same pattern scales to thousands of records, with seek used instead of reading the whole file when only one record is needed.
+
+$ tclsh records_demo.tcl
+Jane: 91
+Ravi: 78
+Ola: 85
+3 records, 36 bytes
+
+
+*** 
+#+name: background_job.tcl
+#+begin_src tcl
+  puts "main: starting the job"
+  exec sh -c {sleep 0.2; echo "job: report is ready"} &
+  puts "main: did not wait for the job"
+
+  after 600 {set finished 1}
+  vwait finished
+  puts "main: event loop finished"
+  return   puts "main: event loop finished"
+#+end_src
+
+#+RESULTS:
+: 
+
+*** records_demo.tcl
+#+name: records_demo.tcl
+#+begin_src tcl
+
+  
+#+end_src
+
+
+Combining Tcl with shell tools safely
+The fact that exec does not pass the line through a shell is a safety feature. A filename containing spaces, quotes, a semicolon or an ampersand stays one argument, because Tcl already split the command into words and the child receives them as a list. Trouble starts when a script builds a shell command string and hands it to sh -c, because the shell then interprets the value a second time. LearnScripting
+
+shell_safe.tcl
+set title {Report on "sales" & costs}
+
+puts "as one argument:"
+puts [exec printf "title=<%s>\n" $title]
+
+set rc [catch {exec sh -c "echo $title"} out]
+puts "through a shell string: code $rc"
+puts "output: $out"
+
+puts "through sh -c with a parameter:"
+puts [exec sh -c {printf "title=<%s>\n" "$1"} sh $title]
+The direct call prints the title exactly as it was stored, including the quotes and the ampersand. The middle block interpolates the title into a shell command: the shell ends the echo at the ampersand, runs it in the background and then tries to execute a program called costs, which fails. The last call keeps the shell script constant and passes the value as $1, so the shell never parses the title as syntax. Build command lists with list rather than strings, and prefer a direct exec whenever a shell is not required. LearnScripting
+
+$ tclsh shell_safe.tcl
+as one argument:
+title=<Report on "sales" & costs>
+through a shell string: code 1
+output: Report on sales
+sh: 1: costs: not found
+through sh -c with a parameter:
+title=<Report on "sales" & costs
+
+Scheduling a script with after
+The two-argument form after ms script puts the script into the queue and returns an identifier. The delay is in milliseconds. When the delay has passed and the loop is running, the script is evaluated at global level, exactly as if it had been typed at the prompt. The single-argument form after ms is different: it sleeps and stops everything, including the loop, and is not used here.
+
+after_script.tcl
+proc report {what} {
+    puts "reminder: $what"
+}
+
+puts "main: scheduling"
+after 200 [list report "tea is ready"]
+after 400 [list report "call Jane"]
+after 700 {set finished 1}
+
+vwait finished
+puts "main: loop finished"
+Each call to after receives a script built with list, so the procedure name and its argument stay separate words when the callback is evaluated. The callbacks run in the order of their delays, not in the order in which they were registered. The last one writes the variable finished, and vwait is waiting for exactly that; when the variable changes, the loop returns and the final line runs. Delays are minimums: a callback that runs late pushes the ones behind it.
+
+$ tclsh after_script.tcl
+main: scheduling
+reminder: tea is ready
+reminder: call Jane
+main: loop finished

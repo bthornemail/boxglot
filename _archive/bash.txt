@@ -1,0 +1,500 @@
+dir -x 101
+ls
+df -ih
+df -ih ./
+la
+df -ih .
+cf ..
+cd ..
+nano img.md
+node
+nano img.md
+emacs img.md 
+cd dot/
+dot -Tsvg -o ../ziggurat.svg ziggurat.dot
+echo {0..9};
+echo {0..9}\;
+dot -Tsvg -o ../ziggurat.svg ziggurat.dot
+dot -Tsvg -o ziggurat.svg ziggurat.dot
+echo {A..Z}\;
+echo {AA..ZZ}\;
+echo {A..Z}{A..Z};
+rc {A..Z}{A..Z};
+rc (A-Z)^(A-Z);
+rc (A..Z)^(A..Z);
+rc (A..Z}^{A..Z};
+rc echo (A..Z}^{A..Z};
+rc echo A^A;
+dot -Tsvg -o ziggurat.svg ziggurat.dot
+echo {0..2}{0..4}{0..8}
+echo {0..2}{0..4}{0..8}\
+echo {0..2}{0..4}{0..8}/
+echo {0..2}{0..4}{0..8}\n
+echo $`{0..2}{0..4}{0..8}`
+echo $'{0..2}{0..4}{0..8}'
+echo $"{0..2}{0..4}{0..8}"
+echo {0..2}{0..4}{0..8}
+echo subgraph cluster_aegean {\n{0..2}{0..4}{0..8}\n}
+echo subgraph cluster_aegean {\ {0..2}{0..4}{0..8}\ }
+echo "subgraph cluster_aegean {\n {0..2}{0..4}{0..8}\n }"
+echo "subgraph cluster_aegean {\n ${0..2}{0..4}{0..8}\n }"
+echo subgraph cluster_aegean { {0..2}{0..4}{0..8} }
+echo subgraph cluster_aegean { {0..2}{0..4}{0..8}\; }
+echo subgraph cluster_aegean { {0..2}{0..4}{0..8}\; } >> ziggurat.dot
+dot -Tsvg -o ziggurat.svg ziggurat.dot
+echo subgraph cluster_blips { rank=same\; {0..1}{0..5}{0..7}\; } >> ziggurat.dot
+echo subgraph cluster_aegean { {0..2}{0..4}{0..8}\--{3,5,9}; }
+echo subgraph cluster_aegean { {0..2}{0..4}{0..8}\-\-{3,5,9}; }
+echo subgraph cluster_aegean { {0..2}{0..4}{0..8}\-\-{3,5,9}\; }
+echo subgraph cluster_aegean { {0..2}{0..4}{0..8} \-\- {3,5,9}\; }
+echo subgraph cluster_aegean { {0..2}{0..4}{0..8} -- {3,5,9}\; }
+echo subgraph cluster_aegean { {0..2}{0..4}{0..8} \-\- {3,5,9}\; }
+echo subgraph cluster_aegean { {0..2}{0..4}{0..8}\s\-\-\s{3,5,9}\; }
+echo subgraph cluster_aegean { {0..2}{0..4}{0..8}\\-\-\\{3,5,9}\; }
+echo subgraph cluster_aegean { {0..2}{0..4}{0..8}\ \-\-\\ {3,5,9}\; }
+echo subgraph cluster_aegean { {0..2}{0..4}{0..8}\ \-\-\ {3,5,9}\; }
+echo subgraph cluster_aegean { rank=same\; {0..2}{0..4}{0..8}\ \-\-\ {3,5,9}\; } >> ziggurat.dot
+dot -Tsvg -o ziggurat.svg ziggurat.dot
+echo subgraph cluster_aegean { rank=same\; {0..2}{0..4}{0..8}\ \-\>\ {3,5,9}\; }
+echo subgraph cluster_aegean { rank=same\; {0..2}{0..4}{0..8}\ \-\>\ {3,5,9}\; } } >> ziggurat.dot
+dot -Tsvg -o ziggurat.svg ziggurat.dot
+echo subgraph cluster_aegean { rank=same\; {0..2}{0..4}{0..8}\ \-\>\ {3,5,9}\; } } >> ziggurat.dot
+dot -Tsvg -o ziggurat.svg ziggurat.dot
+echo subgraph cluster_braille_blips { rank=same\; {0..1}{0..5}{0..7}\ \-\>\ {2,6,8}\; } } >> ziggurat.dot
+dot -Tsvg -o ziggurat.svg ziggurat.dot
+echo subgraph cluster_braille_blips { rank=same\; blips \-\> {0..1}{0..3}{0..5}{0..7}\ \-\>\ braille {2,6,8}\; } }
+echo subgraph cluster_braille_blips { rank=same\; blips \-\> {0..1}{0..3}{0..5}{0..7}\ \-\>\ braille \-\> {2,6,8}\; } }
+echo subgraph cluster_braille_blips { rank=same\; blips \-\> {0..1}{0..3}{0..5}{0..7}\ \-\>\ braille \-\> { {2,6,8} }\; } }
+echo subgraph cluster_braille_blips { rank=same\; blips \-\> {0..1}{0..3}{0..5}{0..7}\ \-\>\ braille \-\> { {2\; 6\; 8\;} }\; } }
+echo subgraph cluster_braille_blips { rank=same\; blips \-\> {0..1}{0..3}{0..5}{0..7}\ \-\>\ braille \-\> {2\; 6\; 8\;}\; } }
+echo subgraph cluster_braille_blips { rank=same\; blips \-\> {0..1}{0..3}{0..5}{0..7}\ \-\>\ braille \-\> { 2\; 6\; 8\; }\; } }
+echo subgraph cluster_braille_blips { rank=same\; blips \-\> {0..1}{0..3}{0..5}{0..7} \-\>\ braille \-\> { 2\; 6\; 8\; }\; } }
+echo subgraph cluster_braille_blips { rank=same\; {0..1}{0..5}{0..7}\ \-\>\ {2,6,8}\; } }
+echo subgraph cluster_braille_blips { rank=same\; blips \-\> { {0..1}{0..5}{0..7}\; } \-\>\ braille {2\; 6\; 8\; }\; } }
+echo graph zig { blips \-\> { {0..1}{0..5}{0..7}\; } \-\>\ braille {2\; 6\; 8\; }\ }
+cho graph zig { blips \-\> { {0..1}{0..5}{0..7}\; } \-\>\ braille { 2\; 6\; 8\; } }
+echo graph zig { blips \-\> { {0..1}{0..5}{0..7}\; } \-\>\ braille { 2\; 6\; 8\; } }
+echo graph zig { blips \-\> { {0..1}{0..5}{0..7}\; } \-\>\ braille { 2\; 6\; 8\; } } | dot Tpng -o zig.png
+echo graph zig { blips \-\> { {0..1}{0..5}{0..7}\; } \-\>\ braille { 2\; 6\; 8\; } } | dot -Tpng -o zig.png
+echo digraph zig { blips \-\> { {0..1}{0..5}{0..7}\; } \-\>\ braille { 2\; 6\; 8\; } } | dot -Tpng -o zig.png
+echo digraph zig { blips \-\> { {0..1}{0..5}{0..7}\; } \-\>\ braille { 2\; 6\; 8\; } } | dot -Tsvg -o zig.svg
+echo digraph zig { blips \-\> { {0..1}{0..5}{0..7}\; } \-\>\ braille \-\> { 2\; 6\; 8\; } } | dot -Tsvg -o zig.svg
+echo digraph zig { blips \-\> { {0..1}{0..5}{0..7}\; } \-\>\ braille \-\> { 2\; 6\; 8\; } pips \-\> {0..2}{0..4}{0..8} \-\> aegean \-\> { 3\; 5\; 9\; } } | dot -Tsvg -o zig.svg
+echo digraph zig { blips \-\> { {0..1}{0..5}{0..7}\; } \-\>\ braille \-\> { 2\; 6\; 8\; } pips \-\> { {0..2}{0..4}{0..8}\; }\-\> aegean \-\> { 3\; 5\; 9\; } } | dot -Tsvg -o zig.svg
+clear
+cho digraph zig { blips \-\> { {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { 2\; 4\; 6\; 8\; } pips \-\> { {0..2}{0..4}{0..8}\; }\-\> aegean \-\> { 3\; 5\; 9\; } } | dot -Tsvg -o zig.svg
+echo digraph zig { blips \-\> { {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { 2\; 4\; 6\; 8\; } pips \-\> { {0..2}{0..4}{0..8}\; }\-\> aegean \-\> { 3\; 5\; 9\; } } | dot -Tsvg -o zig.svg
+cho digraph zig { blips \-\> { {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { 2\; 4\; 6\; 8\; } pips \-\> { {0..2}{0..4}{0..8}\; }\-\> aegean \-\> { 3\; 5\; 9\; } domino \-\> {0..5} } | dot -Tsvg -o zig.svg
+echo digraph zig { blips \-\> { {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { 2\; 4\; 6\; 8\; } pips \-\> { {0..2}{0..4}{0..8}\; }\-\> aegean \-\> { 3\; 5\; 9\; } domino \-\> {0..5} } | dot -Tsvg -o zig.svg
+echo digraph zig { blips \-\> { {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { 2\; 4\; 6\; 8\; } pips \-\> { {0..2}{0..4}{0..8}\; }\-\> aegean \-\> { 3\; 5\; 9\; } domino \-\> { blips\; pips\; } } | dot -Tsvg -o zig.svg
+echo digraph zig { blips \-\> { {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { 2\; 4\; 6\; 8\; } pips \-\> { {0..2}{0..4}{0..8}\; }\-\> aegean \-\> { 3\; 5\; 9\; } domino \-\> { kind=same\; blips\; pips\; } } | dot -Tsvg -o zig.svg
+echo digraph zig { blips \-\> { {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { 2\; 4\; 6\; 8\; } pips \-\> { {0..2}{0..4}{0..8}\; }\-\> aegean \-\> { 3\; 5\; 9\; } domino \-\> { rank=same\; blips\; pips\; } } | dot -Tsvg -o zig.svg
+echo digraph zig { blips \-\> { rank=same\; {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { rank=same; 2\; 4\; 6\; 8\; } pips \-\> { rank=same; {0..2}{0..4}{0..8}\; }\-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } domino \-\> { rank=same\; blips\; pips\; } } | dot -Tsvg -o zig.svg
+echo digraph zig { blips \-\> { rank=same\; {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { rank=same; 2\; 4\; 6\; 8\; } pips \-\> { rank=same\; {0..2}{0..4}{0..8}\; }\-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } domino \-\> { rank=same\; blips\; pips\; } } | dot -Tsvg -o zig.svg
+echo digraph zig { blips \-\> { rank=same\; {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { rank=same\; 2\; 4\; 6\; 8\; } pips \-\> { rank=same\; {0..2}{0..4}{0..8}\; }\-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } domino \-\> { rank=same\; blips\; pips\; } } | dot -Tsvg -o zig.svg
+echo digraph zig { blips \-\> { rank=same\; {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { rank=same\; 2\; 4\; 6\; 8\; } pips \-\> { rank=same\; {0..2}{0..4}{0..8}\; }\-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } { rank=same\; blips\; pips\; } \-\> dominoes; } | dot -Tsvg -o zig.svg
+echo digraph zig { blips \-\> { rank=same\; {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { rank=same\; 2\; 4\; 6\; 8\; } pips \-\> { rank=same\; {0..2}{0..4}{0..8}\; }\-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } { rank=same\; blips\; pips\; } \-\> dominoes\; } | dot -Tsvg -o zig.svg
+echo digraph zig { blips \-\> { rank=same\; {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { rank=same\; 2\; 4\; 6\; 8\; } pips \-\> { rank=same\; {0..2}{0..4}{0..8}\; }\-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } { rank=same\; blips\; aegean\; } \-\> dominoes\; \-\> path\; { rank=same\; braille\; pips\; }   | dot -Tsvg -o zig.svg
+echo digraph zig { blips \-\> { rank=same\; {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { rank=same\; 2\; 4\; 6\; 8\; } pips \-\> { rank=same\; {0..2}{0..4}{0..8}\; }\-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } { rank=same\; blips\; aegean\; } \-\> dominoes\; \-\> path\; { rank=same\; braille\; pips\; } \-\> cubes\;}   | dot -Tsvg -o zig.svg
+echo digraph zig { blips \-\> { rank=same\; {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { rank=same\; 2\; 4\; 6\; 8\; } pips \-\> { rank=same\; {0..2}{0..4}{0..8}\; }\-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } { rank=same\; blips\; aegean\; } \-\> dominoes\; \-\> path\; { rank=same\; braille\; pips\; } \-\> cubes\; }   | dot -Tsvg -o zig.svg
+echo digraph zig { blips \-\> { rank=same\; {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { rank=same\; 2\; 4\; 6\; 8\; } pips \-\> { rank=same\; {0..2}{0..4}{0..8}\; }\-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } { rank=same\; blips\; aegean\; } \-\> dominoes\; { rank=same\; braille\; pips\; } \-\> cubes\; }   | dot -Tsvg -o zig.svg
+sh ./run.sh
+echo digraph zig { blips \-\> { rank=same\; {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { rank=same\; 2\; 4\; 6\; 8\; } pips \-\> { rank=same\; {0..2}{0..4}{0..8}\; } \-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } { rank=same\; blips\; aegean\; } \-\> dominoes\; { rank=same\; braille\; pips\; } \-\> cubes\; }   | dot -Tsvg -o zig.svg
+echo digraph zig { blips \-\> { rank=same\; {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { rank=same\; 2\; 4\; 6\; 8\; } pips \-\> { rank=same\; {0..2}{0..4}{0..8}\; } \-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } { rank=same\; blips\; aegean\; } \-\> dominoes\; { rank=same\; braille\; pips\; } \-\> cubes\; 1/17\;}   | dot -Tsvg -o zig.svg
+echo digraph zig { blips \-\> { rank=same\; {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { rank=same\; 2\; 4\; 6\; 8\; } pips \-\> { rank=same\; {0..2}{0..4}{0..8}\; } \-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } { rank=same\; blips\; aegean\; } \-\> dominoes\; { rank=same\; braille\; pips\; } \-\> cubes\; 1\/17\;}   | dot -Tsvg -o zig.svg
+echo digraph zig { blips \-\> { rank=same\; {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { rank=same\; 2\; 4\; 6\; 8\; } pips \-\> { rank=same\; {0..2}{0..4}{0..8}\; } \-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } { rank=same\; blips\; aegean\; } \-\> dominoes\; { rank=same\; braille\; pips\; } \-\> cubes\; "1/17"\;}   | dot -Tsvg -o zig.svg
+echo digraph zig { blips \-\> { rank=same\; {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { rank=same\; 2\; 4\; 6\; 8\; } pips \-\> { rank=same\; {0..2}{0..4}{0..8}\; } \-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } { rank=same\; blips\; aegean\; } \-\> dominoes\; { rank=same\; braille\; pips\; } \-\> cubes\; }   | dot -Tsvg -o zig.svg
+sh ./run.sh
+echo digraph zig { blips \-\> { rank=same\; {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { rank=same\; 2\; 4\; 6\; 8\; } pips \-\> { rank=same\; {0..2}{0..4}{0..8}\; } \-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } { rank=same\; blips\; aegean\; } \-\> dominoes\; { rank=same\; braille\; pips\; } \-\> cubes\; }   | dot -Tsvg -o zig.svg
+echo digraph zig { rankdir=LR\; blips \-\> { rank=same\; {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { rank=same\; 2\; 4\; 6\; 8\; } pips \-\> { rank=same\; {0..2}{0..4}{0..8}\; } \-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } { rank=same\; blips\; aegean\; } \-\> dominoes\; { rank=same\; braille\; pips\; } \-\> cubes\; }   | dot -Tsvg -o zig.svg
+echo digraph zig { rankdir=LR\; blips \-\> { rank=same\; {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { rank=same\; 2\; 4\; 6\; 8\; } pips \-\> { rank=same\; {0..2}{0..4}{0..8}\; } \-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } { rank=same\; blips\; aegean\; } \-\> dominoes\; { rank=same\; braille\; pips\; } \-\> cubes\; } | tee zig.dot  | dot -Tsvg -o zig.svg
+echo digraph zig { rankdir=LR\; blips \-\> { rank=same\; {0..1} \-\> {0..3} \-\> {0..5} \-\> {0..7}\; } \-\>\ braille \-\> { rank=same\; 2\; 4\; 6\; 8\; } pips \-\> { rank=same\; {0..2}{0..4}{0..8}\; } \-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } { rank=same\; blips\; aegean\; } \-\> dominoes\; { rank=same\; braille\; pips\; } \-\> cubes\; } | tee zig.dot  | dot -Tsvg -o zig.svg
+echo digraph zig { rankdir=LR\; blips \-\> { rank=same\; {0..1} \-\> {0..3} \-\> {0..5} \-\> {0..7}\; } \-\>\ braille \-\> { rank=same\; 2 \-\>  4 \-\>  6 \-\> 8\; } pips \-\> { rank=same\; {0..2} \-\> {0..4}{0..8}\; } \-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } { rank=same\; blips\; aegean\; } \-\> dominoes\; { rank=same\; braille\; pips\; } \-\> cubes\; } | tee zig.dot  | dot -Tsvg -o zig.svg
+echo digraph zig { rankdir=LR\; blips \-\> { rank=same\; {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { rank=same\; 2\; 4\; 6\; 8\; } pips \-\> { rank=same\; {0..2}{0..4}{0..8}\; } \-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } { rank=same\; blips\; aegean\; } \-\> dominoes\; { rank=same\; braille\; pips\; } \-\> cubes\; } | tee zig.dot  | dot -Tsvg -o zig.svg
+dot -Tsvg -o zig.svg zig.dot
+echo braille -> { rank=same\; 28{00..99} 28{A..F}{A..F}
+echo braille -> { rank=same\; 28{00..99} 28{A..F}{A..F} }
+echo braille \-\> { rank=same\; 28{00..99} 28{A..F}{A..F} }
+echo braille \-\> { rank=same\; 28{00..99}\; 28{A..F}{A..F}\; }
+echo braille \-\> { rank=same\; 28{00..99}\; 28{A..F}{A..F}\; 28{0..9}{A..F}\; 28{A..F}{0..9}}
+echo braille \-\> { rank=same\; 28{00..99}\; 28{A..F}{A..F}\; 28{0..9}{A..F}\; 28{A..F}{0..9} }
+echo braille \-\> { rank=same\; 28{00..99}\; 28{A..F}{A..F}\; 28{0..9}{A..F}\; 28{A..F}{0..9}\; }
+echo braille \-\> { rank=same\; 28{00..99}\; 28{A..F}{A..F}\; 28{0..9}{A..F}\; 28{A..F}{0..9}\; } >> zig.dot
+dot -Tsvg -o zig.svg zig.dot
+echo <(bc 1/7)
+echo <(echo "scale=72; 1/7;" | bc)
+echo {$`\x00`..$`\xFF`}
+echo {\x00..\xFF}
+echo {0x00..0xFF}
+[[ $line =~ [[:space:]]*(a)?b ]]
+line=hello
+[[ $line =~ [[:space:]]*(a)?b ]]
+line="hello";[[ $line =~ [[:space:]]*(a)?b ]]
+[[ "hello worls"  =~ [[:space:]]*(a)?b ]]
+[[ "hello worldaaads"  =~ [[:space:]]*(a)?b ]]
+[[ "hello worldda a adsnjsds"  =~ [[:space:]]*(a)?b ]]
+[[ "hello worldda a adsnjsds"  == [[:space:]]*(a)?b ]]
+echo [[ "hello worldda a adsnjsds"  == [[:space:]]*(a)?b ]]
+echo [[ "hello worldda a adsnjsds"  =~ [[:space:]]*(a)?b ]]
+echo {0..9}{A..Z}
+echo {0..9,A..Z}{0..9,A..Z}
+echo {0..9 A..Z}{0..9 A..Z}
+echo {0..9;A..Z}{0..9;A..Z}
+echo {A..Z}{A..Z}
+echo "scale=6; 1/7;" | bc
+echo "scale=5040; 1/7;1/73;123456789/999999999" | bc
+echo "scale=5040; 1/7;1/73;123456789/999999999" | bc > scalar.txt
+cat scalar.txt 
+sshd
+echo "scale=5040; 1/7; | bc > scalar.txt
+echo "scale=5040; 1/7;" | bc > scalar.txt
+bc --help
+bc
+bc scale=72; 1/7;
+bc scale=72; 1/7
+bc "scale=72; 1/7;"
+bc 'scale=72; 1/7;'
+bc -i "scale=72; 1/7;"
+bc --help
+man bc
+ls
+cd Digital/
+java -jar Digital.jar
+cd ..
+mkdir box
+cs bo
+cd box
+emacs waklthrough.md
+printf '\x02\xc5\xe2\xc4' > raw.img
+dd if=/dev/zero of=raw.img bs=1 count=1024
+printf '\x49\x00' | dd of=raw.img bs=1 seek=16 conv=notrunc
+od raw.img 
+printf '\x02\xc5\xe2\xc4' > raw.img
+od raw.img 
+dd if=/dev/zero of=raw.img bs=1 count=1024
+od raw.img 
+dd if=/dev/zero of=raw.img bs=1 count=1024
+od raw.img 
+printf '\x49\x00' | dd of=raw.img bs=1 seek=16 conv=notrunc
+od raw.img 
+qemu-system-riscv64 -machine virt -bios none -nographic -S -monitor stdio   -device loader,file=raw.img,addr=0x80000000,cpu-num=0
+pkg search qemu
+termux-change-repo
+pkg search qemu
+pkg i qemu-system-aarch64-headless
+ascii
+qemu-system-riscv64 -machine virt,dumpdtb=virt.dtb
+dtc -I dtb -O dts virt.dtb -o virt.dts
+ls
+cat virt.dt
+cat virt.dts
+cat virt.dtb
+nano virt.dtb
+emacs virt.dtb
+cat virt.dtb
+cat virt.dts
+sshd
+cd
+qemu-system-riscv64 -machine virt -bios none -display none -serial none -monitor stdio -S -s   -device loader,file=raw.img,addr=0x80000000,cpu-num=0
+qemu-system-aarch64 -machine virt -cpu cortex-a57 -display none -serial mon:stdio -S -s   -device loader,file=raw.img,addr=0x40000000,cpu-num=0
+qemu-system-aarch64 -machine virt -cpu cortex-a57 -display none -serial mon:stdio -S -s   -device loader,file=raw.img,addr=0x40000000,cpu-num=0
+gdb-multiarch -ex "target remote :1234"
+pkg search gdb
+pkg i gdb
+gdb-multiarch -ex "target remote :1234"
+gdb -ex "target remote :1234"
+tail trace.log 
+qemu-system-riscv64 -machine virt -bios none -display none -serial none -monitor stdio -S -s   -device loader,file=raw.img,addr=0x80000000,cpu-num=0
+qemu-system-aarch64 -machine virt -cpu cortex-a57 -display none -serial mon:stdio -S -s   -device loader,file=raw.img,addr=0x40000000,cpu-num=0
+qemu-system-aarch64 -machine virt -cpu cortex-a57 -display none -serial mon:stdio -S -s   -device loader,file=raw.img,addr=0x40100000,cpu-num=0
+qemu-system-aarch64 -machine virt -cpu cortex-a57 -display none -serial none -monitor stdio -S -s   -device loader,file=raw.img,addr=0x40100000,cpu-num=0
+cd box
+qemu-system-riscv64 -machine virt -bios none -display none -serial none -monitor stdio   -d in_asm,cpu,exec -D trace.log   -device loader,file=raw.img,addr=0x80000000,cpu-num=0
+cd box
+qemu-system-aarch64 -machine virt -cpu cortex-a57 -display none -serial none -monitor stdio -S -s   -device loader,file=raw.img,addr=0x40100000,cpu-num=0
+printf '\x49\x00' | dd of=raw.img bs=1 seek=16 conv=notrunc
+qemu-system-aarch64 -machine virt -cpu cortex-a57 -display none -serial none -monitor stdio -S -s   -device loader,file=raw.img,addr=0x40100000,cpu-num=0
+htop
+qemu-system-aarch64 -machine virt -cpu cortex-a57 -display none -serial none -monitor stdio -S -s   -device loader,file=raw.img,addr=0x40100000,cpu-num=0
+gdb -ex "target remote :1234" -ex "set \$pc = 0x40100000"
+htop
+printf '\x01\x00\x80\xd2\x01\x20\xa1\xf2\x22\x18\x40\xb9\xe2\xff\x27\x37\x23\x00\x40\xb9\x23\x00\x00\xb9\xfc\xff\xff\x17' > arm64_echo.img
+qemu-system-aarch64 -machine virt -cpu cortex-a57 -display none -serial mon:stdio -S -s   -device loader,file=arm64_echo.img,addr=0x40100000,cpu-num=0
+pkg search qemu
+ls
+cat raw.img 
+od raw.img 
+printf '\x02\xc5\xe2\xc4' >> raw.img
+gdb -ex "target remote :1234" -ex "set \$pc = 0x40100000"
+pkg search qemu
+pkg i qemu-system-m68k-headless
+pkg i qemu-user-m68k
+python lt.3.bases.py 
+erl
+pkg i erlang
+erl
+ls
+cd bo
+cd box
+ls
+mkdir -p lib
+cd lib/
+emacs person.hrl
+termux-fix-shebang 
+termux-fix-shebang  rcplan.rc 
+bash ./rcplan.rc 
+rc
+./rcplan.rc
+rc ./rcplan.rc
+pkg i rfork
+rc
+ls
+ls ..
+ls ../*/.vtt
+ls ../*/*.vtt
+cp ../emacs/captions.vtt production.vtt
+rc ./rcplan.rc
+ls
+mkdir -p zigguart
+mv production.vtt zigguart/
+mv zigguart ../
+rc ./rcplan.rc
+rc
+emacs lt.3.bases.py
+erl
+mv main.erl person.erl
+erl
+ls
+c(person).
+ert
+erl
+erl person.erl
+srl
+erl
+ls
+cd zigguart/
+ls
+cd ..
+cd box
+ls
+cd lib/
+ls
+erl
+ls
+cd ..
+py lt.3.bases.py
+python lt.3.bases.py
+python
+erl
+emacs person.hrl 
+htop
+live-server
+ls
+dot -O -Tpng ./pentagram.dot
+echo digraph zig { rankdir=LR\; blips[label="&beta;"] \-\> { rank=same\; {0..1}{0..3}{0..5}{0..7}\; } \-\>\ braille \-\> { rank=same\; 2\; 4\; 6\; 8\; } pips \-\> { rank=same\; {0..2}{0..4}{0..8}\; } \-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } { rank=same\; blips\; aegean\; } \-\> dominoes\; { rank=same\; braille\; pips\; } \-\> cubes\; } | tee zig.dot  | dot -Tsvg -o zig.svg
+dot -O -Tpng beta.dot 
+node time.complexity.js 
+dot -O -Tpng quad.dot 
+echo {d..w}` -->`
+echo {d..w}" -->"
+echo {d..w}" ->"
+dot -O -Tpng quad.dot 
+echo {A..F}" -> "{0..9}" -> "{a..z}
+echo {A..F}" -> "{0..9}" -> "{a..z}"\n"
+echo {A..F}" -> "{0..9}" -> "{a..z}'\n'
+echo {A..F}" -> "{0..9}" -> "{a..z}\n
+echo {d..w}" -> z" | fold -w 6
+echo {d..w}" -> z" | fold -w 7
+dot -O -Tpng quad.dot 
+echo {A..Z}" -> "{a,e,i,o,u,y} | fold -w 7
+echo {a..z}" -> "{A,E,I,O,U,Y} | fold -w 7
+echo {a..z}" -> "{A,E,I,O,U,Y} | fold -w 7 >> quad.dot
+dot -O -Tpng quad.dot 
+dot -O -Tpng polybuis.dot
+echo {1.5}" -> "{11..55..11}" -> "{111..555..111}
+echo {1..5}" -> "{11..55..11}" -> "{111..555..111}
+dot -O -Tpng polybuis.dot
+echo {000000..5}" -> "{000000..000055..000011}" -> "{000..555..111}
+echo {00000000..00000009}" -> "{00000000..00000099..00000011}" -> "{00000000..00000999..00000111}
+echo {00000000..00000009}" -> "{00000000..00000099..00000011}" -> "{00000000..00000999..00000111}" -> "{00000000..00009999..00001111}" -> "{00000000..00099999..00011111}
+echo {00000000..00000009}" -> "{00000000..00000099..00000011}" -> "{00000000..00000999..00000111}" -> "{00000000..00009999..00001111}" -> "{00000000..00099999..00011111} | fold -w 61
+echo {00000000..00000009}" -> "{00000000..00000099..00000011}" -> "{00000000..00000999..00000111}" -> "{00000000..00009999..00001111}" -> "{00000000..00099999..00011111} > pentagram.txt
+fold -w 60 pentagram.txt 
+fold -w 80 pentagram.txt 
+tail pentagram.txt 
+fold -w 45 pentagram.txt 
+fold -w 48 pentagram.txt 
+fold -w 42 pentagram.txt 
+fold -w 56 pentagram.txt 
+fold -w 57 pentagram.txt 
+fold -w 57 pentagram.txt > pentagram.dot
+dot -O -Tpng pentagram.dot
+echo {0..9..1}" -> "{00..99..11}" -> "{000..999..111}" -> "{0000..9999..1111}" -> "{00000..99999..11111} > pentagram.txt
+echo {0..9..1}" -> "{00..99..11}" -> "{000..999..111}" -> "{0000..9999..1111}" -> "{00000..99999..11111}
+dot -O -Tpng pentagram.dot
+cd storage/shared/Documents/Ziggurat/
+mkdir -p 8200
+cd 8200/
+echo digraph zig { rankdir=LR\; blips[label="&beta;"] \-\> { rank=same\; {0..1}{0..3
+}{0..5}{0..7}\; } \-\>\ braille \-\> { rank=same\; 2\; 4\; 6\; 8\; } pips \-\> { rank=s
+ame\; {0..2}{0..4}{0..8}\; } \-\> aegean \-\> { rank=same\; 3\; 5\; 9\; } { rank=same\;
+ee zig.dot  | dot -Tsvg -o zig.svg
+emacs
+sshd
+live-server
+pkill -f node
+live-server
+pkill -f node
+pkill -f live-server
+live-server
+fuser -k 8080/
+dot -O -Tpng loops.dot
+erl
+cd storage/shared/Documents/Ziggurat/8200/pentagram.dot
+cd storage/shared/Documents/Ziggurat/8200/
+emacs pentagram.dot
+ls
+emacs loops.dot
+pkg search vt
+pkg i vtm screen dvtm
+vtm
+cd storage/shared/Documents/Ziggurat/8200/
+dot -Tvt loops.dot | vtm
+ls
+pwd
+emacs ~/.emacs
+pkg search dot-language-server
+man dot
+ssh
+sshd
+ifconfog
+ifconfig
+sshd
+ssh root@matroid-garden.com
+live-server
+ls
+vtm loops.dot
+vtm
+vtm loops.dot.vt-24bit 
+vtm -h
+vtm loops.dot.vt-24bit 
+vtm loops.dot.vt
+vtm <loops.dot.vt-24bit>
+vtm loops.dot.vt-24bit
+dot -Tv loops.dot 
+dot -Tsvg loops.dot 
+dot -Tsvg loops.dot -O
+dot -Tsvg: loops.dot -O
+dot -Tsvg:cairo:cairo loops.dot -O
+dot -Tdot: loops.dot
+dot -Txdot: loops.dot
+dot -Txdot loops.dot
+dot -Tdot loops.dot
+dot -Tsvg loops.dot 
+dot -Tsvg loops.dot -O
+dot -Tsvg -L-1 loops.dot -O
+dot -Tsvg -Ln-1 loops.dot -O
+dot -Tsvg -Ln0 loops.dot -O
+dot -Tsvg -Ln1 loops.dot -O
+dot -Tsvg -Ln0 loops.dot -O
+dot -Tpng -Ln0 loops.dot -O
+dot -0 -Tsvg -Ln0 loops.dot
+dot -0 -Tsvg -x loops.dot
+dot -0 -Tsvg loops.dot
+dot -O -Tsvg -Ln0 loops.dot
+time dot -O -Tsvg -Ln0 loops.dot
+time dot -O -Tsvg loops.dot
+time dot -O -Tsvg -Tpng loops.dot
+time dot -O -Tsvg -Tpng loops.dot -s
+time dot -O -Tsvg -Tpng loops.dot --help
+time dot -O -Tsvg -Tpng loops.dot -x
+time dot -O -Tsvg -Tpng loops.dot
+time dot -O -Tsvg loops.dot && time dot -O -Tpng loops.dot
+ls
+pwd
+ping :4000
+ping 127.0.0.1:4000
+ping 127.0.0.1 -p 4000
+ping 127.0.0.1 --port= 4000
+ping 127.0.0.1 --port 4000
+ping 127.0.0.1 --help
+ping --help
+ping 127.0.0.1
+dnsd
+busybox dnsd
+ssh u0_a178@192.168.8.176 -p 8022
+emacs ~/.emacs
+vtm -s <dot -Tvt loops.dot>
+vtm -s "dot -Tvt loops.dot"
+cd storage/shared/Documents/Ziggurat/8200/
+vtm -s "dot -Tvt st loops.dot"
+dot -Tvt loops.dot | screen
+vtm & dot -Tvt loops.dot | /dev/pts/0
+vtm & dot -Tvt loops.dot > /dev/pts/0
+vtm & dot -Tvt100 loops.dot > /dev/pts/0
+vtm & dot -Tvt-24bit loops.dot > /dev/pts/0
+dot -Tvt-24bit loops.dot
+dot -Tvt loops.dot
+dot -Tv loops.dot
+dot -Tvt-4up loops.dot
+dot -Tv loops.dot
+dot -Tcanon loops.dot
+dot -O -Tvt-24bit loops.dot
+ls
+cay loops.dot.vt-24bit 
+cat loops.dot.vt-24bit 
+emacs loops.dot
+emacs /ssh:root@matroid-garden.com:~/box/zigguart/build.sh
+ssh root@matroid-garden:~/box/zigguart/images "time dot -O -Tsvg ziggurat.dot && time dot -O -Tsvg ziggurat.dot"
+ssh root@matroid-garden "cwd ~/box/zigguart/images & time dot -O -Tsvg ziggurat.dot && time dot -O -Tsvg ziggurat.dot"
+ssh root@matroid-garden.com "cwd ~/box/zigguart/images & time dot -O -Tsvg ziggurat.dot && time dot -O -Tsvg ziggurat.dot"
+ssh root@matroid-garden.com "cd ~/box/zigguart/images & time dot -O -Tsvg ziggurat.dot && time dot -O -Tsvg ziggurat.dot"
+ssh root@matroid-garden.com "time dot -O -Tsvg /box/zigguart/image/ziggurat.dot && time dot -O -Tsvg /box/zigguart/image/ziggurat.dot"
+ssh root@matroid-garden.com "time dot -O -Tsvg ~/box/zigguart/image/ziggurat.dot && time dot -O -Tsvg ~/box/zigguart/image/ziggurat.dot"
+ssh root@matroid-garden.com "time dot -O -Tsvg ~/box/zigguart/images/ziggurat.dot && time dot -O -Tsvg ~/box/zigguart/images/ziggurat.dot"
+ssh root@matroid-garden.com "time dot -O -Tsvg ~/box/zigguart/build.sh"
+ls
+pwd
+cat beta.dot
+dot --help
+dot -T
+dot -Tg
+echo "<"{0,1}"> -> <"{00,01,10,11}"> -- <"{000,001,010,011,100,101,110,111}">
+echo "<"{0,1}"> -> <"{00,01,10,11}"> -- <"{000,001,010,011,100,101,110,111}">"
+echo "<"{0,1}"> -> <"{00,01,10,11}"> -- <"{000,001,010,011,100,101,110,111}"> -- <"{0000,0001,0010,0011,0100,0101,0110,0111,1000,1001,1010,1011,1100,1101,1110,1111}">"
+echo "<"{0,1}"> -> <"{00,01,10,11}"> -- <"{000,001,010,011,100,101,110,111}"> -- <"{0000,0001,0010,0011,0100,0101,0110,0111,1000,1001,1010,1011,1100,1101,1110,1111}">;"
+echo "<"{0,1}"> -> <"{00,01,10,11}"> -- <"{000,001,010,011,100,101,110,111}"> -- <"{0000,0001,0010,0011,0100,0101,0110,0111,1000,1001,1010,1011,1100,1101,1110,1111}">"
+echo "<"{0,1}"> -> <"{00,01,10,11}"> -- <"{000,001,010,011,100,101,110,111}"> -- <"{0000,0001,0010,0011,0100,0101,0110,0111,1000,1001,1010,1011,1100,1101,1110,1111}">;"
+echo "<"{0,1}"> -> <"{00,01,10,11}"> -- <"{000,001,010,011,100,101,110,111}"> -- <"{0000,0001,0010,0011,0100,0101,0110,0111,1000,1001,1010,1011,1100,1101,1110,1111}">;" | fold -w 14
+echo "<"{0,1}"> -> <"{00,01,10,11}"> -- <"{000,001,010,011,100,101,110,111}"> -- <"{0000,0001,0010,0011,0100,0101,0110,0111,1000,1001,1010,1011,1100,1101,1110,1111}">;" | fold -w 27
+echo "<"{0,1}"> -> <"{00,01,10,11}"> -- <"{000,001,010,011,100,101,110,111}"> -- <"{0000,0001,0010,0011,0100,0101,0110,0111,1000,1001,1010,1011,1100,1101,1110,1111}">;" | fold -w 39
+echo "<"{0,1}"> -> <"{00,01,10,11}"> -- <"{000,001,010,011,100,101,110,111}"> -- <"{0000,0001,0010,0011,0100,0101,0110,0111,1000,1001,1010,1011,1100,1101,1110,1111}">;" | fold -w 47
+echo "<"{0,1}"> -> <"{00,01,10,11}"> -- <"{000,001,010,011,100,101,110,111}"> -- <"{0000,0001,0010,0011,0100,0101,0110,0111,1000,1001,1010,1011,1100,1101,1110,1111}">;" | fold -w 24
+echo "<"{0,1}"> -> <"{00,01,10,11}"> -- <"{000,001,010,011,100,101,110,111}"> -- <"{0000,0001,0010,0011,0100,0101,0110,0111,1000,1001,1010,1011,1100,1101,1110,1111}">;" | fold -w 31
+echo "<"{0,1}"> -> <"{00,01,10,11}"> -- <"{000,001,010,011,100,101,110,111}"> -- <"{0000,0001,0010,0011,0100,0101,0110,0111,1000,1001,1010,1011,1100,1101,1110,1111}">;" | fold -w 27
+echo "<"{0,1}"> -> <"{00,01,10,11}"> -- <"{000,001,010,011,100,101,110,111}"> -- <"{0000,0001,0010,0011,0100,0101,0110,0111,1000,1001,1010,1011,1100,1101,1110,1111}">;" > bytes.list
+fold -w 31 bytes.list 
+fold -w 14
+fold -w 32 bytes.list 
+fold -w 32 bytes.list >> loops.dot
+echo "<"{0,1}"> -> <"{00,01,10,11}"> -> <"{000,001,010,011,100,101,110,111}"> -> <"{0000,0001,0010,0011,0100,0101,0110,0111,1000,1001,1010,1011,1100,1101,1110,1111}">;" > bytes.list 
+fold -w 32 bytes.list >> loops.dot
+dot -O -Tsvg loops.dot
+dot -O -Tpng loops.dot
+ls
+dot -O -Tsvg loops.dot
+dot -O -Tpng loops.dot
+dot -O -Tsvg loops.dot
+dot -O -Tpng loops.dot
+dot -O -Tpng -L0 loops.dot
+dot -O -Tpng -Ln0 loops.dot
+time dot -O -Tpng -Ln1 loops.dot
+time dot -O -Tpng -Ln7 loops.dot
+time dot -O -Tsvg loops.dot
+time dot -O -Tpng loops.dot
+time dot -O -Tsvg loops.dot
+time dot -O -Thtml: loops.dot
+time dot -O -Tsvg loops.dot
+time dot -O -Tsvg 
+time dot -Tsvg loops.dot
+time dot -O -Tsvg loops.dot

@@ -1,0 +1,81 @@
+#+name: terminating-fractions-list
+#+begin_src
+1⁄2 = 0;30
+1⁄3 = 0;20
+1⁄4 = 0;15
+1⁄5 = 0;12
+1⁄6 = 0;10
+1⁄8 = 0;7,30
+1⁄9 = 0;6,40
+1⁄10 = 0;6
+1⁄12 = 0;5
+1⁄15 = 0;4
+1⁄16 = 0;3,45
+1⁄18 = 0;3,20
+1⁄20 = 0;3
+1⁄24 = 0;2,30
+1⁄25 = 0;2,24
+1⁄27 = 0;2,13,20
+1⁄30 = 0;2
+1⁄32 = 0;1,52,30
+1⁄36 = 0;1,40
+1⁄40 = 0;1,30
+1⁄45 = 0;1,20
+1⁄48 = 0;1,15
+1⁄50 = 0;1,12
+1⁄54 = 0;1,6,40
+1⁄60 = 0;1
+#+end_src
+
+#+name: repeating-fractions-list
+#+begin_src
+1⁄7 = 0;8,34,17 (the bar indicates the sequence of sexagesimal digits 8,34,17 repeats infinitely many times)
+1⁄11 = 0;5,27,16,21,49
+1⁄13 = 0;4,36,55,23
+1⁄14 = 0;4,17,8,34
+1⁄17 = 0;3,31,45,52,56,28,14,7
+1⁄19 = 0;3,9,28,25,15,47,22,6,18,56,50,31,34,44,12,37,53,41
+1⁄59 = 0;1
+1⁄61 = 0;0,59
+#+end_src
+
+#+name: cas
+#+begin_src tcl
+  proc cas {of,word,is,was){
+      if {$x != 1} {
+  	puts "$x is != 1"
+      } else {
+  	puts "$x is 1"
+      }
+      if(*addr != old)
+      return 0;
+      ,*addr = new;
+      return 1;
+  }
+  In one atomic operation, cas checks whether the value *addr is equal to old and, if so,
+  changes it to new. It returns a flag telling whether it changed *addr.
+  Of course, cas is not implemented in C. Instead, we must implement it using spe-
+  cial hardware instructions. All modern processors provide a way to implement compare
+  and swap. The x86 architecture (since the 486) provides a direct compare and swap
+  instruction, CMPXCHG. Other processorsincluding the Alpha, ARM, MIPS, and
+  PowerPCprovide a pair of instructions called load linked (LL) and store conditional (SC).
+  The LL instruction reads from a memory location, and SC writes to a memory location
+  only if (1) it was the memory location used in the last LL instruction, and (2) that location
+  has not been changed since the LL. On those systems, compare and swap can be imple-
+  mented in terms of LL and SC.
+  The implementations also use an atomic addition operation xadd that atomically
+  adds to a value in memory, returning the new value. We dont need additional hardware
+  support for xadd, since it can be implemented using cas:
+  long
+  xadd(long *addr, long delta)
+  {
+      long v;
+      for(;;){
+  	    v = *addr;
+  	    if(cas(addr, v, v+delta))
+  	    return v+delta;
+  	}
+  }
+  3. User−space semaphores
+  We implemented semacquire and
+#+end_src
