@@ -1,0 +1,33 @@
+#! /data/data/com.termux/files/usr/bin/rc
+# ZIGUAROTH Theatrical Refraction Pipeline (Plan 9 rc)
+# Streams raw periodic bytes -> ASCII Gauge -> Gardiner 720 -> Anatolian -
+# rfork e
+DIR=$home/zigguart
+VTT=$DIR/production.vtt
+{
+    echo 'WEBVTT'
+    echo 'Kind: metadata'
+    echo 'Language: en'
+    echo ''
+} > $VTT
+# Stream 30 Coxeter / Sexagesimal frames from delta.law.img through the fu
+frame=0
+while(~ $frame 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 
+      # 1. Extract 1 byte at frame offset and project onto 0x30..0x3F litera
+      lit_out=`{dd -if $DIR/delta.law.img -bs 1 -skip $frame -count 1 >[2]/d
+ # 2. Project frame onto Gardiner 720 (point = Position - 1) & Anatolia
+ g_line=`{$DIR/zgardiner `{echo $frame + 1 | hoc}}
+ a_line=`{$DIR/zanatolian 1 $frame}
+	  # 3. Emit 1-second ordered WebVTT cue (per global.vtt cue-length rule)
+	  t0=`{printf '%02d' $frame}
+ t1=`{printf '%02d' `{echo $frame + 1 | hoc}}
+ {
+ echo 'cue-'^$t0
+ echo '00:00:'^$t0^'.000 --> 00:00:'^$t1^'.000'
+ echo 'GAUGE['^$lit_out^'] | '^$"g_line^' | '^$"a_line
+ echo ''
+ } >> $VTT
+ frame=`{echo $frame + 1 | hoc}
+}
+# echo 'Production WebVTT track compiled to '^$VTT
+echo $VTT      

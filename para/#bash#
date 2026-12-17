@@ -1,0 +1,19 @@
+export ALTERNATE_EDITOR=""
+export EDITOR="emacsclient -t"                  # $EDITOR opens in terminal
+export VISUAL="emacsclient -c -a emacs"         # $VISUAL opens in GUI mode
+
+Simply replace every place you’d run emacs with this command instead.
+
+emacsclient --create-frame --alternate-editor=""
+
+Starting Interactively
+To enable the Emacs server, add the command
+
+   (server-start) 
+to your init.el. This is a requirement for using the Emacs client! When the server is running, closing the last Emacs frame will leave the server running. To shut Emacs down completely, call the command `(kill-emacs)’.
+
+Emacs Daemon
+The command
+
+ emacs --daemon
+will launch an emacs in daemon mode, starting the server, running the init files and then detaching into the background. This is handy for automatically running at launch. This can save you a few seconds since Emacs will already be running by the

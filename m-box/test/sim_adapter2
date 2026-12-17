@@ -1,0 +1,71 @@
+#! /data/data/com.termux/files/usr/bin/vvp
+:ivl_version "13.0 (stable)" "(v13_0)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "/data/data/com.termux/files/usr/lib/ivl/system.vpi";
+:vpi_module "/data/data/com.termux/files/usr/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/data/data/com.termux/files/usr/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/data/data/com.termux/files/usr/lib/ivl/v2005_math.vpi";
+:vpi_module "/data/data/com.termux/files/usr/lib/ivl/va_math.vpi";
+:vpi_module "/data/data/com.termux/files/usr/lib/ivl/v2009.vpi";
+S_0xb40000760bc4b000 .scope package, "$unit" "$unit" 2 1;
+ .timescale 0 0;
+S_0xb40000760bc4b180 .scope module, "gnomon_core" "gnomon_core" 3 1;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "rst";
+    .port_info 2 /OUTPUT 16 "state";
+    .port_info 3 /OUTPUT 16 "sid";
+L_0xb40000760bc6e540 .functor XOR 16, L_0xb40000760bc23720, L_0xb40000760bc23900, C4<0000000000000000>, C4<0000000000000000>;
+L_0xb40000760bc6e5b0 .functor XOR 16, L_0xb40000760bc6e540, L_0xb40000760bc23ae0, C4<0000000000000000>, C4<0000000000000000>;
+L_0xb40000760bcb2188 .functor BUFT 1, C4<0000000000011101>, C4<0>, C4<0>, C4<0>;
+L_0xb40000760bc6e620 .functor XOR 16, L_0xb40000760bc6e5b0, L_0xb40000760bcb2188, C4<0000000000000000>, C4<0000000000000000>;
+v0xb40000760bc22be0_0 .net *"_ivl_1", 14 0, L_0xb40000760bc235e0;  1 drivers
+v0xb40000760bc22c80_0 .net *"_ivl_13", 1 0, L_0xb40000760bc239a0;  1 drivers
+v0xb40000760bc22d20_0 .net *"_ivl_15", 13 0, L_0xb40000760bc23a40;  1 drivers
+v0xb40000760bc22dc0_0 .net *"_ivl_18", 15 0, L_0xb40000760bc6e540;  1 drivers
+v0xb40000760bc22e60_0 .net *"_ivl_20", 15 0, L_0xb40000760bc6e5b0;  1 drivers
+v0xb40000760bc22f00_0 .net/2u *"_ivl_22", 15 0, L_0xb40000760bcb2188;  1 drivers
+v0xb40000760bc22fa0_0 .net *"_ivl_3", 0 0, L_0xb40000760bc23680;  1 drivers
+v0xb40000760bc23040_0 .net *"_ivl_7", 12 0, L_0xb40000760bc237c0;  1 drivers
+v0xb40000760bc230e0_0 .net *"_ivl_9", 2 0, L_0xb40000760bc23860;  1 drivers
+o0xb40000760bc79d38 .functor BUFZ 1, c4<z>; HiZ drive
+v0xb40000760bc23180_0 .net "clk", 0 0, o0xb40000760bc79d38;  0 drivers
+v0xb40000760bc23220_0 .net "rotl1", 15 0, L_0xb40000760bc23720;  1 drivers
+v0xb40000760bc232c0_0 .net "rotl3", 15 0, L_0xb40000760bc23900;  1 drivers
+v0xb40000760bc23360_0 .net "rotr2", 15 0, L_0xb40000760bc23ae0;  1 drivers
+o0xb40000760bc79df8 .functor BUFZ 1, c4<z>; HiZ drive
+v0xb40000760bc23400_0 .net "rst", 0 0, o0xb40000760bc79df8;  0 drivers
+v0xb40000760bc234a0_0 .net "sid", 15 0, L_0xb40000760bc6e620;  1 drivers
+v0xb40000760bc23540_0 .var "state", 15 0;
+E_0xb40000760bc09e40 .event posedge, v0xb40000760bc23180_0;
+L_0xb40000760bc235e0 .part v0xb40000760bc23540_0, 0, 15;
+L_0xb40000760bc23680 .part v0xb40000760bc23540_0, 15, 1;
+L_0xb40000760bc23720 .concat [ 1 15 0 0], L_0xb40000760bc23680, L_0xb40000760bc235e0;
+L_0xb40000760bc237c0 .part v0xb40000760bc23540_0, 0, 13;
+L_0xb40000760bc23860 .part v0xb40000760bc23540_0, 13, 3;
+L_0xb40000760bc23900 .concat [ 3 13 0 0], L_0xb40000760bc23860, L_0xb40000760bc237c0;
+L_0xb40000760bc239a0 .part v0xb40000760bc23540_0, 0, 2;
+L_0xb40000760bc23a40 .part v0xb40000760bc23540_0, 2, 14;
+L_0xb40000760bc23ae0 .concat [ 14 2 0 0], L_0xb40000760bc23a40, L_0xb40000760bc239a0;
+    .scope S_0xb40000760bc4b180;
+T_0 ;
+    %wait E_0xb40000760bc09e40;
+    %load/vec4 v0xb40000760bc23400_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_0.0, 8;
+    %pushi/vec4 16962, 0, 16;
+    %assign/vec4 v0xb40000760bc23540_0, 0;
+    %jmp T_0.1;
+T_0.0 ;
+    %load/vec4 v0xb40000760bc234a0_0;
+    %assign/vec4 v0xb40000760bc23540_0, 0;
+T_0.1 ;
+    %jmp T_0;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "-";
+    "gnomon_core.sv";

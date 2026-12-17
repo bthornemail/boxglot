@@ -1,0 +1,81 @@
+<!doctype html>
+<html prefix="og:https://localhost/#" lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta property="og:title" content="Ziggurat of Ziguaroth" />
+    <meta property="og:type" content="video.movie" />
+    <meta property="og:url" content="https://localhost/" />
+    <meta property="og:image" content="https://localhost/images/alef.gif" />
+    <link rel="stylesheet" href="reset.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&display=swap"
+      rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <script src="//cdn.jsdelivr.net/npm/eruda"></script>
+    <script>
+      eruda.init();
+    </script> 
+    <title>Ziggurat of Ziguaroth</title>
+    <style>
+      a:link,
+      a:visited {
+          color: (internal value);
+          text-decoration: underline;
+          cursor: auto;
+      }
+
+      a:link:active,
+      a:visited:active {
+          color: (internal value);
+      }
+      article::before {
+	  content: attr(data-parent);
+      }
+      article[data-columns="3"] {
+	  width: 400px;
+      }
+      article[data-columns="4"] {
+	  width: 600px;
+      }
+    </style>
+  </head>
+
+  <body class="dot-grid-24" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+    <a href="/map"><img ismap></a>
+    <script>
+      window.navigation.addEventListener("navigate", (event) => {
+	  if (!event.canIntercept || event.downloadRequest !== null) return;
+
+	  const url = new URL(event.destination.url);
+	  event.intercept({
+	      async handler() {
+		  // Case 1: <a href="/map"><img ismap></a>
+		  // url.search is formatted as "?x,y" (e.g., "?120,85")
+		  if (event.sourceElement?.querySelector("img[ismap]")) {
+		      const [x, y] = url.search.slice(1).split(",").map(Number);
+		      console.log("ismap hit at:", { x, y, href: url.pathname });
+		      return;
+		  }
+
+		  // Case 2: <form> submitted via <input type="image" name="map">
+		  // Coordinates are in formData (POST) or url.searchParams (GET)
+		  const params = event.formData ?? url.searchParams;
+		  const xKey = [...params.keys()].find((k) => k === "x" || k.endsWith(".x"));
+		  const yKey = [...params.keys()].find((k) => k === "y" || k.endsWith(".y"));
+
+		  if (xKey && yKey) {
+		      const x = Number(params.get(xKey));
+		      const y = Number(params.get(yKey));
+		      console.log("input[type=image] hit at:", { x, y, prefix: xKey.replace(/\.?x$/, "") });
+		      return;
+		  }
+	      },
+	  });
+      });
+    </script>
+    <!--    <script type="module" src="meter.js"></script> -->
+  </body>

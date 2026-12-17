@@ -1,0 +1,4 @@
+#+name: hello-world-prefix
+#+begin_src shell :exports none
+  echo "/-----------------------------------------------------------\\"
+#+end_src

@@ -1,0 +1,5 @@
+#!/data/data/com.termux/files/usr/bin/sh
+export DISPLAY=:0
+dbus-run-session xfce4-session &
+aterm &
+firefox &

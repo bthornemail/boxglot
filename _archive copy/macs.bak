@@ -1,0 +1,86 @@
+;;; -*- lexical-binding: t -*-
+(custom-set-variables
+ ;; custom-set-variables was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ '(package-selected-packages
+   '(company eglot-typescript-preset js2-mode ob-compile ob-prolog
+	     ob-ts-node slime tide tree-sitter tree-sitter-langs
+	     typescript-mode)))
+(custom-set-faces
+ ;; custom-set-faces was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ )
+(unless (fboundp 'package-activate-all) (package-initialize))
+(require 'package)
+(add-to-list 'package-archives '("gnu" . "https://elpa.gnu.org/packages/") t)
+(add-to-list 'package-archives '("melpa-stable" . "https://stable.melpa.org/packages/") t)
+(package-initialize)
+;; Run/highlight code using babel in org-mode
+(org-babel-do-load-languages
+ 'org-babel-load-languages
+ '(
+   (python . t)
+   (js . t)
+;;   (c . t)
+   (lisp . t)
+   (dot . t)
+;;   (sh . t)
+   (shell . t)
+   ;; Include other languages here...
+   ))
+;; Syntax highlight in #+BEGIN_SRC blocks
+(setq org-src-fontify-natively t)
+;; Don't prompt before running code in org
+(setq org-confirm-babel-evaluate nil)
+;; Fix an incompatibility between the ob-async and ob-ipython packages
+(setq ob-async-no-async-languages-alist '("ipython"))
+
+;; --- 1. TREE-SITTER FOR SYNTAX & INDENTATION ---
+(use-package treesit
+  :ensure nil ; Built-in
+  :config
+  ;; Tell Emacs where to download tree-sitter grammars if missing
+  (setq treesit-language-source-alist
+        '((typescript "https://github.com/tree-sitter/tree-sitter" "master" "typescript/src")
+          (tsx "https://github.com/tree-sitter/tree-sitter" "master" "tsx/src")))
+  
+  ;; Remap standard modes to modern tree-sitter modes
+  (setq major-mode-remap-alist
+        '((typescript-mode . typescript-ts-mode)
+          (tsx-mode . tsx-ts-mode))))
+
+;; --- 2. LSP CODE INTELLIGENCE ---
+(use-package eglot
+  :ensure nil ; Built-in
+  :hook
+  ((typescript-ts-mode . eglot-ensure)
+   (tsx-ts-mode . eglot-ensure)))
+
+;; --- 3. AUTO-COMPLETION ---
+(use-package company
+  :ensure t
+  :init (global-company-mode))
+
+
+(use-package tide
+  :ensure t
+  :after (typescript-mode company flycheck)
+  :hook ((typescript-mode . tide-setup)
+         (typescript-mode . tide-manage-mode)
+         (typescript-ts-mode . tide-setup) ;; For Emacs 29+ built-in tree-sitter mode
+         (typescript-mode . flycheck-mode)
+         (company-mode . tide-setup))
+  :config
+  ;; Align company backends for clean auto-completion
+  (advice-add 'company-backends :around
+              (lambda (orig-fun &rest args)
+                (if (derived-mode-p 'typescript-mode 'typescript-ts-mode)
+                    '(company-tide :with company-capf)
+                  (apply orig-fun args))))
+  
+  ;; Optional: Format files automatically on save
+  (setq tide-format-before-save t))

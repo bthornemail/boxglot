@@ -1,0 +1,116 @@
+;; -*- mode: Org; fill-column: 75; comment-column: 50; -*-
+@ziguaroth
+
+This is the first try at an org-mode file.
+
+#+NAME: simulation
+#+BEGIN_SRC python <switches> <header arguments>
+def car(env):
+    while True:
+        print('Start parking at %d' % env.now)
+        parking_duration = 5
+        yield env.timeout(parking_duration)
+
+        print('Start driving at %d' % env.now)
+        trip_duration = 2
+        yield env.timeout(trip_duration)
+#+END_SRC
+
+#+name: matroid-garden.com
+#+begin_src shell :dir ~/
+whoami
+#+end_src
+
+#+RESULTS: matroid-garden.com
+: u0_a246
+
+
+#+NAME: author
+#+BEGIN_SRC sh <switches> <header arguments>
+#!/usr/bin/env bash
+emacsclient -c +12 file1 +4:3 file2 --alternate-editor --reuse-frame
+#+END_SRC
+
+#+NAME: environment
+#+BEGIN_SRC sh <switches> <header arguments>
+  #!/usr/bin/env emacs -x 
+  #!/usr/bin/emacs --script ‘FILE’
+#+END_SRC
+
+#+NAME: proxy
+#+BEGIN_SRC sh <switches> <header arguments>
+  #!/usr/bin/env emacs -x 
+  #!/usr/bin/emacs --script ‘FILE’
+#+END_SRC
+
+#+NAME prompt
+#+BEGIN_SRC sh <switches> <header arguments>
+  #!/usr/bin/env emacs --script ‘FILE’
+  ‘--file=FILE’
+  ‘--find-file=FILE’
+  ‘--visit=FILE’
+  ‘+LINENUM FILE’
+  # Visit the specified FILE, then go to line number LINENUM in it.
+  ‘+LINENUM:COLUMNNUM FILE’
+  ‘--daemon'
+  ‘--chdir=directory'
+  '--no-window-system'
+  --no-splash
+  ‘--no-x-resources
+  ‘--daemon[=name]’
+‘--bg-daemon[=name]’
+‘--fg-daemon[=name]’
+#+END_SRC
+
+#+NAME navigate
+#+BEGIN_SRC sh <switches> <header arguments>
+  #!/usr/bin/env emacs --script ‘FILE’ 
+  ‘--file=FILE’
+  ‘--find-file=FILE’
+  ‘--visit=FILE’
+  ‘+LINENUM FILE’
+  # Visit the specified FILE, then go to line number LINENUM in it.
+  ‘+LINENUM:COLUMNNUM FILE’
+  ‘--daemon'
+  ‘--chdir=directory'
+  '--no-window-system'
+  --no-build-details
+  --no-init-file
+  --init-directory=${dir}
+  ‘--daemon[=name]’
+‘--bg-daemon[=name]’
+‘--fg-daemon[=name]’
+#+END_SRC
+
+
+#+NAME navigate
+#+BEGIN_SRC sh <switches> <header arguments>
+  #!/usr/bin/env emacs --script ‘FILE’ 
+(add-to-list 'default-frame-alist '(width  . 90))
+(add-to-list 'default-frame-alist '(height . 40))
+(add-to-list 'default-frame-alist '(font . "Monospace-10"))
+#+END_SRC
+
+#+NAME: byte-code-silly-loop
+#+BEGIN_SRC elisp 
+(defun silly-locop (n)
+"Return the time, in seconds, to run N iterations of a loop."
+(let ((t1 (float-time)))
+(while (> (setq n (1- n)) 0))
+(- (float-time) t1)))
+;; ⇒ silly-loop
+
+(silly-loop 50)
+;; ⇒ 5.200886011123657
+
+(byte-compile 'silly-loop)
+;;⇒ [Compiled code not shown]
+
+(silly-loop 50)
+;; ⇒ 0.6239290237426758
+#+END_SRC
+
+/* Local Variables:  */
+/* mode: c           */
+/* comment-column: 0 */
+/* End:              */

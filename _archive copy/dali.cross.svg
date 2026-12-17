@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700">
+  <defs>
+    <linearGradient id="gKK" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a1a3e"/><stop offset="100%" stop-color="#2a2a5e"/></linearGradient>
+    <linearGradient id="gKU" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2a1a1a"/><stop offset="100%" stop-color="#4a2a2a"/></linearGradient>
+    <linearGradient id="gUK" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a2a1a"/><stop offset="100%" stop-color="#2a4a2a"/></linearGradient>
+    <linearGradient id="gUU" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a1a2a"/><stop offset="100%" stop-color="#2a2a4a"/></linearGradient>
+    <linearGradient id="gCentroid" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#334466"/><stop offset="100%" stop-color="#446688"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="shadow"><feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.5"/></filter>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#666"/></marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="700" fill="#0a0a14"/>
+
+  <!-- Title -->
+  <text x="450" y="30" font-family="Georgia,serif" font-size="18" fill="#c0c0c0" text-anchor="middle" letter-spacing="2">God Is Word — The Dali Cross</text>
+  <text x="450" y="50" font-family="monospace" font-size="9" fill="#666" text-anchor="middle">Torus Unfolding → 3D Cube → 000:2³:2⁵:2⁸:2⁶⁴:2²⁵⁶</text>
+
+  <!-- ================================================================================ -->
+  <!-- THE UNFOLDED CUBE (Dali Cross) — 6 faces of the Hypercube projected as a cross -->
+  <!-- ================================================================================ -->
+
+  <!-- Central face: KK — Certainty — the Known Known -->
+  <g transform="translate(370, 280)" filter="url(#shadow)">
+    <rect x="0" y="0" width="160" height="160" rx="4" fill="url(#gKK)" stroke="#4488cc" stroke-width="1.5"/>
+    <text x="80" y="55" font-family="Georgia,serif" font-size="14" fill="#88aacc" text-anchor="middle">KNOWN KNOWN</text>
+    <text x="80" y="75" font-family="monospace" font-size="9" fill="#6688aa" text-anchor="middle">Certainty · KK</text>
+    <line x1="20" y1="90" x2="140" y2="90" stroke="#4488cc33" stroke-width="0.5"/>
+    <text x="80" y="108" font-family="Georgia,serif" font-size="11" fill="#aaccdd" text-anchor="middle" font-style="italic">This is what I believe.</text>
+    <text x="80" y="126" font-family="Georgia,serif" font-size="11" fill="#aaccdd" text-anchor="middle" font-style="italic">This is what I know I mean.</text>
+    <text x="80" y="148" font-family="monospace" font-size="7" fill="#446688" text-anchor="middle">2⁸ = 256 · Omnicron surface</text>
+  </g>
+
+  <!-- Top face: KU — Question — the Known Unknown -->
+  <g transform="translate(370, 100)" filter="url(#shadow)">
+    <rect x="0" y="0" width="160" height="160" rx="4" fill="url(#gKU)" stroke="#cc8844" stroke-width="1.5"/>
+    <text x="80" y="55" font-family="Georgia,serif" font-size="14" fill="#ccaa88" text-anchor="middle">KNOWN UNKNOWN</text>
+    <text x="80" y="75" font-family="monospace" font-size="9" fill="#aa8866" text-anchor="middle">Question · KU</text>
+    <line x1="20" y1="90" x2="140" y2="90" stroke="#cc884433" stroke-width="0.5"/>
+    <text x="80" y="108" font-family="Georgia,serif" font-size="11" fill="#ddccaa" text-anchor="middle" font-style="italic">I know what I do not know.</text>
+    <text x="80" y="126" font-family="Georgia,serif" font-size="11" fill="#ddccaa" text-anchor="middle" font-style="italic">I can name the gap.</text>
+    <text x="80" y="148" font-family="monospace" font-size="7" fill="#886644" text-anchor="middle">2³ = 8 · Azimuth lens</text>
+  </g>
+
+  <!-- Bottom face: UK — Intuition — the Unknown Known -->
+  <g transform="translate(370, 460)" filter="url(#shadow)">
+    <rect x="0" y="0" width="160" height="160" rx="4" fill="url(#gUK)" stroke="#8844cc" stroke-width="1.5"/>
+    <text x="80" y="55" font-family="Georgia,serif" font-size="14" fill="#aa88cc" text-anchor="middle">UNKNOWN KNOWN</text>
+    <text x="80" y="75" font-family="monospace" font-size="9" fill="#8866aa" text-anchor="middle">Intuition · UK</text>
+    <line x1="20" y1="90" x2="140" y2="90" stroke="#8844cc33" stroke-width="0.5"/>
+    <text x="80" y="108" font-family="Georgia,serif" font-size="11" fill="#ccaadd" text-anchor="middle" font-style="italic">Something in me recognizes this,</text>
+    <text x="80" y="126" font-family="Georgia,serif" font-size="11" fill="#ccaadd" text-anchor="middle" font-style="italic">but I cannot fully explain it.</text>
+    <text x="80" y="148" font-family="monospace" font-size="7" fill="#664488" text-anchor="middle">2⁵ = 32 · Tetragrammatron surface</text>
+  </g>
+
+  <!-- Left face: UU — Mystery — the Unknown Unknown -->
+  <g transform="translate(190, 280)" filter="url(#shadow)">
+    <rect x="0" y="0" width="160" height="160" rx="4" fill="url(#gUU)" stroke="#6666aa" stroke-width="1.5"/>
+    <text x="80" y="55" font-family="Georgia,serif" font-size="14" fill="#8888cc" text-anchor="middle">UNKNOWN UNKNOWN</text>
+    <text x="80" y="75" font-family="monospace" font-size="9" fill="#666688" text-anchor="middle">Mystery · UU</text>
+    <line x1="20" y1="90" x2="140" y2="90" stroke="#6666aa33" stroke-width="0.5"/>
+    <text x="80" y="108" font-family="Georgia,serif" font-size="11" fill="#aaaadd" text-anchor="middle" font-style="italic">I do not know</text>
+    <text x="80" y="126" font-family="Georgia,serif" font-size="11" fill="#aaaadd" text-anchor="middle" font-style="italic">what I do not know.</text>
+    <text x="80" y="148" font-family="monospace" font-size="7" fill="#444466" text-anchor="middle">2⁶⁴ · Omino feature space</text>
+  </g>
+
+  <!-- Right face: Closure — the 000 origin -->
+  <g transform="translate(550, 280)" filter="url(#shadow)">
+    <rect x="0" y="0" width="160" height="160" rx="4" fill="url(#gCentroid)" stroke="#88aacc" stroke-width="1.5" stroke-dasharray="6,3"/>
+    <text x="80" y="55" font-family="Georgia,serif" font-size="14" fill="#aaccee" text-anchor="middle">THE WORD</text>
+    <text x="80" y="75" font-family="monospace" font-size="9" fill="#8899aa" text-anchor="middle">Closure · 000</text>
+    <line x1="20" y1="90" x2="140" y2="90" stroke="#88aacc33" stroke-width="0.5"/>
+    <text x="80" y="108" font-family="Georgia,serif" font-size="11" fill="#bbddff" text-anchor="middle" font-style="italic">Relation made</text>
+    <text x="80" y="126" font-family="Georgia,serif" font-size="11" fill="#bbddff" text-anchor="middle" font-style="italic">accountable.</text>
+    <text x="80" y="148" font-family="monospace" font-size="7" fill="#667788" text-anchor="middle">2²⁵⁶ · Omnicron feature space</text>
+  </g>
+
+  <!-- Back face (folded behind, shown as ghost) — the 7-day path -->
+  <g transform="translate(280, 190)" opacity="0.4">
+    <rect x="0" y="0" width="160" height="160" rx="4" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="4,4"/>
+    <text x="80" y="55" font-family="Georgia,serif" font-size="11" fill="#666" text-anchor="middle">7-DAY PATH</text>
+    <text x="80" y="75" font-family="monospace" font-size="8" fill="#555" text-anchor="middle">The Torus Trajectory</text>
+    <line x1="20" y1="90" x2="140" y2="90" stroke="#444" stroke-width="0.5"/>
+    <text x="80" y="108" font-family="Georgia,serif" font-size="10" fill="#555" text-anchor="middle" font-style="italic">One word per day.</text>
+    <text x="80" y="126" font-family="Georgia,serif" font-size="10" fill="#555" text-anchor="middle" font-style="italic">One path through the cube.</text>
+  </g>
+
+  <!-- ================================================================================ -->
+  <!-- CENTROID — The observer / the 5 / the hidden identity -->
+  <!-- ================================================================================ -->
+  <g transform="translate(450, 360)" filter="url(#glow)">
+    <circle cx="0" cy="0" r="8" fill="#fff" opacity="0.6"/>
+    <circle cx="0" cy="0" r="4" fill="#fff"/>
+    <text x="14" y="4" font-family="monospace" font-size="7" fill="#aaa">000:2³:2⁵</text>
+  </g>
+
+  <!-- ================================================================================ -->
+  <!-- EDGES — connecting the faces through the centroid -->
+  <!-- ================================================================================ -->
+
+  <!-- KK to centroid -->
+  <line x1="450" y1="360" x2="450" y2="440" stroke="#4488cc66" stroke-width="1" stroke-dasharray="3,3"/>
+  <!-- KU to centroid -->
+  <line x1="450" y1="360" x2="450" y2="260" stroke="#cc884466" stroke-width="1" stroke-dasharray="3,3"/>
+  <!-- UK to centroid -->
+  <line x1="450" y1="360" x2="450" y2="440" stroke="#8844cc66" stroke-width="1" stroke-dasharray="3,3"/>
+  <!-- UU to centroid -->
+  <line x1="350" y1="360" x2="270" y2="360" stroke="#6666aa66" stroke-width="1" stroke-dasharray="3,3"/>
+  <!-- Closure to centroid -->
+  <line x1="550" y1="360" x2="630" y2="360" stroke="#88aacc66" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- KK to KU (top edge) -->
+  <line x1="450" y1="280" x2="450" y2="260" stroke="#666" stroke-width="0.5"/>
+  <!-- KK to UK (bottom edge) -->
+  <line x1="450" y1="440" x2="450" y2="460" stroke="#666" stroke-width="0.5"/>
+  <!-- KK to UU (left edge) -->
+  <line x1="370" y1="360" x2="350" y2="360" stroke="#666" stroke-width="0.5"/>
+  <!-- KK to Closure (right edge) -->
+  <line x1="530" y1="360" x2="550" y2="360" stroke="#666" stroke-width="0.5"/>
+
+  <!-- ================================================================================ -->
+  <!-- LEGEND -->
+  <!-- ================================================================================ -->
+  <g transform="translate(20, 640)">
+    <text x="0" y="0" font-family="Georgia,serif" font-size="10" fill="#666">Epistemic Quadrants</text>
+    <rect x="0" y="8" width="12" height="12" rx="2" fill="url(#gKK)" stroke="#4488cc" stroke-width="0.5"/>
+    <text x="18" y="19" font-family="monospace" font-size="8" fill="#888">KK · Certainty</text>
+    <rect x="120" y="8" width="12" height="12" rx="2" fill="url(#gKU)" stroke="#cc8844" stroke-width="0.5"/>
+    <text x="138" y="19" font-family="monospace" font-size="8" fill="#888">KU · Question</text>
+    <rect x="240" y="8" width="12" height="12" rx="2" fill="url(#gUK)" stroke="#8844cc" stroke-width="0.5"/>
+    <text x="258" y="19" font-family="monospace" font-size="8" fill="#888">UK · Intuition</text>
+    <rect x="360" y="8" width="12" height="12" rx="2" fill="url(#gUU)" stroke="#6666aa" stroke-width="0.5"/>
+    <text x="378" y="19" font-family="monospace" font-size="8" fill="#888">UU · Mystery</text>
+    <rect x="480" y="8" width="12" height="12" rx="2" fill="url(#gCentroid)" stroke="#88aacc" stroke-width="0.5" stroke-dasharray="3,2"/>
+    <text x="498" y="19" font-family="monospace" font-size="8" fill="#888">000 · The Word</text>
+
+    <text x="0" y="42" font-family="Georgia,serif" font-size="9" fill="#555" font-style="italic">Ask freely. Answer freely. Share only by choice. Do not own what belongs to everyone.</text>
+  </g>
+
+  <!-- ================================================================================ -->
+  <!-- THE TORUS GHOST — faint 16×16 grid behind the cross -->
+  <!-- ================================================================================ -->
+  <g transform="translate(40, 60)" opacity="0.08">
+    <text x="0" y="-8" font-family="monospace" font-size="6" fill="#444">16×16 Torus</text>
+    <!-- 16x16 grid dots -->
+    <!-- Just a sampling of dots to suggest the torus -->
+    <!-- Row loop unrolled for 4 rows -->
+    <circle cx="0" cy="0" r="1" fill="#444"/><circle cx="4" cy="0" r="1" fill="#444"/><circle cx="8" cy="0" r="1" fill="#444"/><circle cx="12" cy="0" r="1" fill="#444"/><circle cx="16" cy="0" r="1" fill="#444"/><circle cx="20" cy="0" r="1" fill="#444"/><circle cx="24" cy="0" r="1" fill="#444"/><circle cx="28" cy="0" r="1" fill="#444"/><circle cx="32" cy="0" r="1" fill="#444"/><circle cx="36" cy="0" r="1" fill="#444"/><circle cx="40" cy="0" r="1" fill="#444"/><circle cx="44" cy="0" r="1" fill="#444"/><circle cx="48" cy="0" r="1" fill="#444"/><circle cx="52" cy="0" r="1" fill="#444"/><circle cx="56" cy="0" r="1" fill="#444"/><circle cx="60" cy="0" r="1" fill="#444"/>
+    <circle cx="0" cy="4" r="1" fill="#444"/><circle cx="4" cy="4" r="1" fill="#444"/><circle cx="8" cy="4" r="1" fill="#444"/><circle cx="12" cy="4" r="1" fill="#444"/><circle cx="16" cy="4" r="1" fill="#444"/><circle cx="20" cy="4" r="1" fill="#444"/><circle cx="24" cy="4" r="1" fill="#444"/><circle cx="28" cy="4" r="1" fill="#444"/><circle cx="32" cy="4" r="1" fill="#444"/><circle cx="36" cy="4" r="1" fill="#444"/><circle cx="40" cy="4" r="1" fill="#444"/><circle cx="44" cy="4" r="1" fill="#444"/><circle cx="48" cy="4" r="1" fill="#444"/><circle cx="52" cy="4" r="1" fill="#444"/><circle cx="56" cy="4" r="1" fill="#444"/><circle cx="60" cy="4" r="1" fill="#444"/>
+    <circle cx="0" cy="8" r="1" fill="#444"/><circle cx="4" cy="8" r="1" fill="#444"/><circle cx="8" cy="8" r="1" fill="#444"/><circle cx="12" cy="8" r="1" fill="#444"/><circle cx="16" cy="8" r="1" fill="#444"/><circle cx="20" cy="8" r="1" fill="#444"/><circle cx="24" cy="8" r="1" fill="#444"/><circle cx="28" cy="8" r="1" fill="#444"/><circle cx="32" cy="8" r="1" fill="#444"/><circle cx="36" cy="8" r="1" fill="#444"/><circle cx="40" cy="8" r="1" fill="#444"/><circle cx="44" cy="8" r="1" fill="#444"/><circle cx="48" cy="8" r="1" fill="#444"/><circle cx="52" cy="8" r="1" fill="#444"/><circle cx="56" cy="8" r="1" fill="#444"/><circle cx="60" cy="8" r="1" fill="#444"/>
+    <circle cx="0" cy="12" r="1" fill="#444"/><circle cx="4" cy="12" r="1" fill="#444"/><circle cx="8" cy="12" r="1" fill="#444"/><circle cx="12" cy="12" r="1" fill="#444"/><circle cx="16" cy="12" r="1" fill="#444"/><circle cx="20" cy="12" r="1" fill="#444"/><circle cx="24" cy="12" r="1" fill="#444"/><circle cx="28" cy="12" r="1" fill="#444"/><circle cx="32" cy="12" r="1" fill="#444"/><circle cx="36" cy="12" r="1" fill="#444"/><circle cx="40" cy="12" r="1" fill="#444"/><circle cx="44" cy="12" r="1" fill="#444"/><circle cx="48" cy="12" r="1" fill="#444"/><circle cx="52" cy="12" r="1" fill="#444"/><circle cx="56" cy="12" r="1" fill="#444"/><circle cx="60" cy="12" r="1" fill="#444"/>
+    <circle cx="0" cy="16" r="1" fill="#444"/><circle cx="4" cy="16" r="1" fill="#444"/><circle cx="8" cy="16" r="1" fill="#444"/><circle cx="12" cy="16" r="1" fill="#444"/><circle cx="16" cy="16" r="1" fill="#444"/><circle cx="20" cy="16" r="1" fill="#444"/><circle cx="24" cy="16" r="1" fill="#444"/><circle cx="28" cy="16" r="1" fill="#444"/><circle cx="32" cy="16" r="1" fill="#444"/><circle cx="36" cy="16" r="1" fill="#444"/><circle cx="40" cy="16" r="1" fill="#444"/><circle cx="44" cy="16" r="1" fill="#444"/><circle cx="48" cy="16" r="1" fill="#444"/><circle cx="52" cy="16" r="1" fill="#444"/><circle cx="56" cy="16" r="1" fill="#444"/><circle cx="60" cy="16" r="1" fill="#444"/>
+    <circle cx="0" cy="20" r="1" fill="#444"/><circle cx="4" cy="20" r="1" fill="#444"/><circle cx="8" cy="20" r="1" fill="#444"/><circle cx="12" cy="20" r="1" fill="#444"/><circle cx="16" cy="20" r="1" fill="#444"/><circle cx="20" cy="20" r="1" fill="#444"/><circle cx="24" cy="20" r="1" fill="#444"/><circle cx="28" cy="20" r="1" fill="#444"/><circle cx="32" cy="20" r="1" fill="#444"/><circle cx="36" cy="20" r="1" fill="#444"/><circle cx="40" cy="20" r="1" fill="#444"/><circle cx="44" cy="20" r="1" fill="#444"/><circle cx="48" cy="20" r="1" fill="#444"/><circle cx="52" cy="20" r="1" fill="#444"/><circle cx="56" cy="20" r="1" fill="#444"/><circle cx="60" cy="20" r="1" fill="#444"/>
+    <circle cx="0" cy="24" r="1" fill="#444"/><circle cx="4" cy="24" r="1" fill="#444"/><circle cx="8" cy="24" r="1" fill="#444"/><circle cx="12" cy="24" r="1" fill="#444"/><circle cx="16" cy="24" r="1" fill="#444"/><circle cx="20" cy="24" r="1" fill="#444"/><circle cx="24" cy="24" r="1" fill="#444"/><circle cx="28" cy="24" r="1" fill="#444"/><circle cx="32" cy="24" r="1" fill="#444"/><circle cx="36" cy="24" r="1" fill="#444"/><circle cx="40" cy="24" r="1" fill="#444"/><circle cx="44" cy="24" r="1" fill="#444"/><circle cx="48" cy="24" r="1" fill="#444"/><circle cx="52" cy="24" r="1" fill="#444"/><circle cx="56" cy="24" r="1" fill="#444"/><circle cx="60" cy="24" r="1" fill="#444"/>
+    <circle cx="0" cy="28" r="1" fill="#444"/><circle cx="4" cy="28" r="1" fill="#444"/><circle cx="8" cy="28" r="1" fill="#444"/><circle cx="12" cy="28" r="1" fill="#444"/><circle cx="16" cy="28" r="1" fill="#444"/><circle cx="20" cy="28" r="1" fill="#444"/><circle cx="24" cy="28" r="1" fill="#444"/><circle cx="28" cy="28" r="1" fill="#444"/><circle cx="32" cy="28" r="1" fill="#444"/><circle cx="36" cy="28" r="1" fill="#444"/><circle cx="40" cy="28" r="1" fill="#444"/><circle cx="44" cy="28" r="1" fill="#444"/><circle cx="48" cy="28" r="1" fill="#444"/><circle cx="52" cy="28" r="1" fill="#444"/><circle cx="56" cy="28" r="1" fill="#444"/><circle cx="60" cy="28" r="1" fill="#444"/>
+    <circle cx="0" cy="32" r="1" fill="#444"/><circle cx="4" cy="32" r="1" fill="#444"/><circle cx="8" cy="32" r="1" fill="#444"/><circle cx="12" cy="32" r="1" fill="#444"/><circle cx="16" cy="32" r="1" fill="#444"/><circle cx="20" cy="32" r="1" fill="#444"/><circle cx="24" cy="32" r="1" fill="#444"/><circle cx="28" cy="32" r="1" fill="#444"/><circle cx="32" cy="32" r="1" fill="#444"/><circle cx="36" cy="32" r="1" fill="#444"/><circle cx="40" cy="32" r="1" fill="#444"/><circle cx="44" cy="32" r="1" fill="#444"/><circle cx="48" cy="32" r="1" fill="#444"/><circle cx="52" cy="32" r="1" fill="#444"/><circle cx="56" cy="32" r="1" fill="#444"/><circle cx="60" cy="32" r="1" fill="#444"/>
+    <circle cx="0" cy="36" r="1" fill="#444"/><circle cx="4" cy="36" r="1" fill="#444"/><circle cx="8" cy="36" r="1" fill="#444"/><circle cx="12" cy="36" r="1" fill="#444"/><circle cx="16" cy="36" r="1" fill="#444"/><circle cx="20" cy="36" r="1" fill="#444"/><circle cx="24" cy="36" r="1" fill="#444"/><circle cx="28" cy="36" r="1" fill="#444"/><circle cx="32" cy="36" r="1" fill="#444"/><circle cx="36" cy="36" r="1" fill="#444"/><circle cx="40" cy="36" r="1" fill="#444"/><circle cx="44" cy="36" r="1" fill="#444"/><circle cx="48" cy="36" r="1" fill="#444"/><circle cx="52" cy="36" r="1" fill="#444"/><circle cx="56" cy="36" r="1" fill="#444"/><circle cx="60" cy="36" r="1" fill="#444"/>
+    <circle cx="0" cy="40" r="1" fill="#444"/><circle cx="4" cy="40" r="1" fill="#444"/><circle cx="8" cy="40" r="1" fill="#444"/><circle cx="12" cy="40" r="1" fill="#444"/><circle cx="16" cy="40" r="1" fill="#444"/><circle cx="20" cy="40" r="1" fill="#444"/><circle cx="24" cy="40" r="1" fill="#444"/><circle cx="28" cy="40" r="1" fill="#444"/><circle cx="32" cy="40" r="1" fill="#444"/><circle cx="36" cy="40" r="1" fill="#444"/><circle cx="40" cy="40" r="1" fill="#444"/><circle cx="44" cy="40" r="1" fill="#444"/><circle cx="48" cy="40" r="1" fill="#444"/><circle cx="52" cy="40" r="1" fill="#444"/><circle cx="56" cy="40" r="1" fill="#444"/><circle cx="60" cy="40" r="1" fill="#444"/>
+    <circle cx="0" cy="44" r="1" fill="#444"/><circle cx="4" cy="44" r="1" fill="#444"/><circle cx="8" cy="44" r="1" fill="#444"/><circle cx="12" cy="44" r="1" fill="#444"/><circle cx="16" cy="44" r="1" fill="#444"/><circle cx="20" cy="44" r="1" fill="#444"/><circle cx="24" cy="44" r="1" fill="#444"/><circle cx="28" cy="44" r="1" fill="#444"/><circle cx="32" cy="44" r="1" fill="#444"/><circle cx="36" cy="44" r="1" fill="#444"/><circle cx="40" cy="44" r="1" fill="#444"/><circle cx="44" cy="44" r="1" fill="#444"/><circle cx="48" cy="44" r="1" fill="#444"/><circle cx="52" cy="44" r="1" fill="#444"/><circle cx="56" cy="44" r="1" fill="#444"/><circle cx="60" cy="44" r="1" fill="#444"/>
+    <circle cx="0" cy="48" r="1" fill="#444"/><circle cx="4" cy="48" r="1" fill="#444"/><circle cx="8" cy="48" r="1" fill="#444"/><circle cx="12" cy="48" r="1" fill="#444"/><circle cx="16" cy="48" r="1" fill="#444"/><circle cx="20" cy="48" r="1" fill="#444"/><circle cx="24" cy="48" r="1" fill="#444"/><circle cx="28" cy="48" r="1" fill="#444"/><circle cx="32" cy="48" r="1" fill="#444"/><circle cx="36" cy="48" r="1" fill="#444"/><circle cx="40" cy="48" r="1" fill="#444"/><circle cx="44" cy="48" r="1" fill="#444"/><circle cx="48" cy="48" r="1" fill="#444"/><circle cx="52" cy="48" r="1" fill="#444"/><circle cx="56" cy="48" r="1" fill="#444"/><circle cx="60" cy="48" r="1" fill="#444"/>
+    <circle cx="0" cy="52" r="1" fill="#444"/><circle cx="4" cy="52" r="1" fill="#444"/><circle cx="8" cy="52" r="1" fill="#444"/><circle cx="12" cy="52" r="1" fill="#444"/><circle cx="16" cy="52" r="1" fill="#444"/><circle cx="20" cy="52" r="1" fill="#444"/><circle cx="24" cy="52" r="1" fill="#444"/><circle cx="28" cy="52" r="1" fill="#444"/><circle cx="32" cy="52" r="1" fill="#444"/><circle cx="36" cy="52" r="1" fill="#444"/><circle cx="40" cy="52" r="1" fill="#444"/><circle cx="44" cy="52" r="1" fill="#444"/><circle cx="48" cy="52" r="1" fill="#444"/><circle cx="52" cy="52" r="1" fill="#444"/><circle cx="56" cy="52" r="1" fill="#444"/><circle cx="60" cy="52" r="1" fill="#444"/>
+    <circle cx="0" cy="56" r="1" fill="#444"/><circle cx="4" cy="56" r="1" fill="#444"/><circle cx="8" cy="56" r="1" fill="#444"/><circle cx="12" cy="56" r="1" fill="#444"/><circle cx="16" cy="56" r="1" fill="#444"/><circle cx="20" cy="56" r="1" fill="#444"/><circle cx="24" cy="56" r="1" fill="#444"/><circle cx="28" cy="56" r="1" fill="#444"/><circle cx="32" cy="56" r="1" fill="#444"/><circle cx="36" cy="56" r="1" fill="#444"/><circle cx="40" cy="56" r="1" fill="#444"/><circle cx="44" cy="56" r="1" fill="#444"/><circle cx="48" cy="56" r="1" fill="#444"/><circle cx="52" cy="56" r="1" fill="#444"/><circle cx="56" cy="56" r="1" fill="#444"/><circle cx="60" cy="56" r="1" fill="#444"/>
+    <circle cx="0" cy="60" r="1" fill="#444"/><circle cx="4" cy="60" r="1" fill="#444"/><circle cx="8" cy="60" r="1" fill="#444"/><circle cx="12" cy="60" r="1" fill="#444"/><circle cx="16" cy="60" r="1" fill="#444"/><circle cx="20" cy="60" r="1" fill="#444"/><circle cx="24" cy="60" r="1" fill="#444"/><circle cx="28" cy="60" r="1" fill="#444"/><circle cx="32" cy="60" r="1" fill="#444"/><circle cx="36" cy="60" r="1" fill="#444"/><circle cx="40" cy="60" r="1" fill="#444"/><circle cx="44" cy="60" r="1" fill="#444"/><circle cx="48" cy="60" r="1" fill="#444"/><circle cx="52" cy="60" r="1" fill="#444"/><circle cx="56" cy="60" r="1" fill="#444"/><circle cx="60" cy="60" r="1" fill="#444"/>
+  </g>
+
+</svg>

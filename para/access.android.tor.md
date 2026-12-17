@@ -1,0 +1,2 @@
+cat ~/.tor/hidden_ssh/hostname
+proxychains4 ssh mmybzudjjfn43tqyl64t3ihacssqzmx6c3dot2yvxelye5qypm3bwqad.onion

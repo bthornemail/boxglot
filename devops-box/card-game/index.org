@@ -1,0 +1,39 @@
+
+
+The card game is  what sets the tone for the ordinality and the cardinality of the system
+#+NAME: if-true
+#+BEGIN_SRC python :exports none
+print('do things when true')
+#+end_src
+
+#+name: if-false
+#+begin_src python :exports none
+print('do things when false')
+#+end_src
+this code block:
+
+#+begin_src python :noweb yes :results output
+if true:
+    <<if-true>>
+else:
+    <<if-false>>
+#+end_src
+
+#+name: make-deck
+#+begin_src tcl :tangle make.deck.tcl :mkdirp yes  :tangle yes :noweb yes
+proc makeDeck54 {} {
+    set suits [list ♥ ♦ ♣ ♠]
+    set ranks [list 2 3 4 5 6 7 8 9 10 J Q K A]
+    set deck {}
+    foreach s $suits {
+        foreach r $ranks {
+            lappend deck "${r}${s}"
+        }
+    }
+    lappend deck "☺" "☻"
+    return $deck
+}
+#+end_src
+
+#+RESULTS: make-deck
+: 

@@ -1,0 +1,13 @@
+case 
+#!/data/data/com.termux/files/usr/bin/env bash
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+EMACS_INIT_DIR="${SCRIPT_DIR}/.config/emacs"
+
+echo "Script source directory: $SCRIPT_DIR"
+emacs --debug-init \
+    --init-directory $EMACS_INIT_DIR \
+    --file edit.sh +12
+#    --chdir $SCRIPT_DIR \
+#    -q \
+#    --no-site-file \
+echo "COMPLETED: Script source directory: $SCRIPT_DIR";

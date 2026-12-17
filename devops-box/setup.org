@@ -1,0 +1,187 @@
+;; -*- mode: Org; -*-
+#+TITLE: Ziguaroth
+
+#+NAME: simulation
+#+BEGIN_SRC tcl
+  set summary "setup game units and preparation for play"
+  set bind "(command car cdr cons)"
+  set apply "(command car cdr cons)"
+  set eval "(command car cdr cons)"
+
+  set proxy "(command car cdr cons)"
+  set reflect "(command car cdr cons)"
+
+  set define "(command car cdr cons)"
+  set declare "(command car cdr cons)"
+  set display "(command car cdr cons)"
+
+  return $summary
+#+END_SRC
+
+#+RESULTS: simulation
+: setup game units and preparation for play
+#+NAME: commands-map
+#+BEGIN_SRC dot
+    
+  mode:
+  <command>:<car=cdr>;<cons>
+
+  status:
+  <range>:<min><max><step>;<value>
+  <meter>:<min><low><optimal><high><max>;<value>
+  # Atomic CAS step over a 4-tuple {command car cdr cons}
+  proc cas_step {state msg} {
+      if {![regexp {^([^:]+):([^=]+)=([^;]+);(.*)$} $msg -> cmd car cdr cons]} {
+          return [list "400 Bad Request" $state]
+      }
+      # Atomic guard: only commit 'cons' if expected 'car' matches current state 'cdr'
+      if {$car eq $state && $car eq $cdr} {
+          return [list "200 OK ($cmd)" $cons]
+      }
+      return [list "304 Not Modified ($cmd)" $state]
+  }
+
+  # Format status line matching your <range> and <meter> spec
+  proc format_status {min max step val low opt high} {
+      return "status:\n<range>:<$min><$max><$step>;<$val>\n<meter>:<$min><$low><$opt><$high><$max>;<$val>"
+  }
+
+
+  
+
+#+END_SRC
+
+
+
+#+NAME: dominoes 
+#+BEGIN_SRC shell
+  echo '/dominoes/color/'{0,1}'/dots/'{0..6}'/blips/'{0..8} \
+       | fold -w 33
+#+END_SRC
+
+#+NAME: 82000
+#+BEGIN_SRC sh
+echo {00000..99999..41} | fold -w 60
+#+END_SRC
+
+#+RESULTS: 82000
+: {00000..99999..41}
+
+
+#+NAME: 82000
+#+BEGIN_SRC org
+So the,
+10¹ * 10⁷ seems like the
+shift1 or shift7
+swap2 or swap128
+And,
+10² * 10⁶ seems like the
+shift2 or shift6
+swap4 or swap64
+And,
+10³ * 10⁵ seems like 
+shift3 or shift5
+swap8 or swap32
+And,
+10⁴ * 10⁴ seems like 
+shift4 or set4
+swap16 or set16
+
+this is where the clear() and empty(), but set should be able to do that if like set in TCL I'll do it down here
+
+10⁰ * 10⁸ seems like 
+clear(n) or push64(n)
+compare(n) or pop64(n)
+
+I'm actually seeing this mutates too much because state can get confused once push or popped so I think I can make this a atomics compare and exchange by 
+10⁰ * 10⁸ seems like
+
+---
+2⁴ || 3⁴ || 10⁵ * 10⁷
+2⁴ || 3⁴ || 10⁹ * 10¹⁵
+mode: 
+<command>:<car=cdr>;<cons>
+status: 
+<range>:<min><max><step>;<value>
+<meter>:<min><low><optimal><high><max>;<value>
+----
+menu
+help
+exit
+
+#+end_src
+
+#+NAME: esp32-query
+#+BEGIN_SRC bash :results output raw
+# Configure serial port once (adjust /dev/ttyACM0 or /dev/ttyUSB0 for your ESP32-S3)
+stty -F /dev/ttyACM0 115200 raw -echo
+
+# Send prompt and read until "218 This is fine"
+printf "GET /m/0-128\n" > /dev/ttyACM0
+sed '/^218 This is fine/q' < /dev/ttyACM0
+#+END_SRC
+
+#+NAME: cardsy
+#+BEGIN_SRC bash :
+matching your [Head:2][Middle:8][Tail:2
+
+({♥ ♦ ♣ ♠}{☻ ☺}{A K Q J 10..2}
+
+♥ > ☺ >  {K,Q,J,10..2} > ☻ 
+☺ > ♦ > ♣ >  ♠ >
+K > Q > J > 10 >
+9 > 8 > 7 > 6 >
+5 > 4 > 3 > 2 >
+☻ > ♦ > ♣ > ♠ >  
+K > Q > J > 10 >
+9 > 8 > 7 > 6 >
+5 > 4 > 3 > 2
+
+
+
+#+end_src
+
+
+#+name: wheel.py
+#+begin_src python
+
+import sys
+
+def rotl16(x, n):
+    return ((x << n) | (x >> (16 - n))) & 0xFFFF
+
+def K16(p):
+    return rotl16(p, 1) ^ rotl16(p, 3) ^ rotl16(p, 14) ^ 0x1D
+
+data = sys.stdin.buffer.read(64)
+if len(data) % 2:
+    data += b"\x00"
+
+z = 0
+print("digraph Equatorium { layout=circo;")
+for i in range(0, len(data), 2):
+    pair = (data[i] << 8) | data[i + 1]
+    z_next = K16(z ^ pair)
+    print(f'  "0x{z:04x}" -> "0x{z_next:04x}" [label="0x{pair:04x}"];')
+    z = z_next
+print("}")
+
+#+end_src
+
+#+RESULTS: wheel.py
+: None
+
+
+Since your firmware already implements the 8 logic gates (NAND, NOR, OR, SWITCH, NOT, XOR, XNOR, AND) and the 4 transistor builds (5T, 6T, 8T, 10T) with a self-verifying zipper checksum (fold <bits> <place> <length>):
+
+#+name: delta roll
+#+begin_src js
+  const rotl16 = (cx, r) => ((x << r) | (x >>> (16 - r))) & 0xFFFF;
+  const rotr16 = (x, r) => ((x >>> r) | (x << (16 - r))) & 0xFFFF;
+
+  // State 0x0000 = nil (pre-0 sentinel). C != 0 kicks 0x0000 into the period-8 orbit.
+  function stepDelta(x, C) {
+      return (rotl16(x, 1) ^ rotl16(x, 3) ^ rotr16(x, 2) ^ C) & 0xFFFF;
+  }
+
+#+end_src
