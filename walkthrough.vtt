@@ -1,0 +1,18 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.500 --> 00:00:04.500
+[01/05] Minimal Quotient Kernel: K16(x) = rotl16(x,1) ^ rotl16(x,3) ^ rotr16(x,2) ^ 0x1D
+
+00:00:04.500 --> 00:00:09.000
+[02/05] Machine-Checked Coq Verification: 8 theorems proven in parity_organ_proof.v
+
+00:00:09.000 --> 00:00:14.000
+[03/05] In-Stream Base-36 (/[A-Z0-9]/g, W=36) + K16 Algorithmic Modem
+
+00:00:14.000 --> 00:00:19.500
+[04/05] Atomic POSIX CAS Round-Trip (A4 -> C4 -> B4 -> C4 -> A4 + Idempotent Lock)
+
+00:00:19.500 --> 00:00:25.000
+[05/05] HTTP/1.1 404 Agent Negotiation & Live SVG 1.1 Multi-Cross Rendering

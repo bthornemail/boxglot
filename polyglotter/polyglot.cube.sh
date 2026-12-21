@@ -80,7 +80,7 @@ FACES = [
 print("graph EncodingPolyglotCube {")
 print("    layout=neato")
 print("    dpi=72")  # Exact 72 pixel units per inch
-print('    node [shape=box, style=filled, width=1.0, height=1.0, fixedsize=true, fontsize=8, fontname="DejaVu Sans Mono"]')
+print('    node [shape=box, style=filled, width=1.0, height=1.0, fixedsize=shape, fontsize=8, fontname="DejaVu Sans Mono"]')
 
 for face, bx, by, default_color, fn in FACES:
     print(f"\n    // Face {face} ({N}x{N}) at block ({bx},{by})")

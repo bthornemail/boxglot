@@ -22,7 +22,7 @@ graph DaliCube {
     bgcolor="transparent"
     URL="/"
     graph [class="dali_graph"]
-    node [shape=box, style=filled, width=0.6, height=0.6, fixedsize=true, fontsize=8]
+    node [shape=box, style=filled, width=0.6, height=0.6, fixedsize=shape, fontsize=8]
 EOF
 
 for spec in "$@"; do

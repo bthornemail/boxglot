@@ -61,8 +61,8 @@ graph DaliISOCube {
     dpi=72
     size="${CW},${CH}!"
     page="${CW},${CH}"
-    splines=true
-    node [shape=box, style=filled, width=1.0, height=1.0, fixedsize=true, fontsize=9]
+    splines=false
+    node [shape=box, style=filled, width=1.0, height=1.0, fixedsize=shape, fontsize=9]
     "ISO_Legend" [shape=note, width=3.8, height=1.1, fillcolor="#FFFBE6", pos="0,${POS_HY}!", label="Move: ${MOVE} | Face: ${FACE_CORE}\\nC_${ISO_I} Depth: ${DEPTH_C} | B_${ISO_I} Wide: ${WIDE_B} | A_${ISO_I} Dir: ${DIR_A}"]
 DOTHEAD
 

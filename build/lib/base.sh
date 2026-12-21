@@ -274,8 +274,8 @@ dot_legend() {           # dot_legend "label text"
   cat <<EOF
     size="$(awk -v c="$CW" -v h="$CH" 'BEGIN { printf "%.2f,%.2f", c+2, h+2 }')"
     page="${CW},${CH}"
-    splines=true
-    node [shape=box, style=filled, width=${GRID_SCALE}.0, height=${GRID_SCALE}.0, fixedsize=true, fontsize=8, fontname="DejaVu Sans Mono"]
+    splines=false
+    node [shape=box, style=filled, width=${GRID_SCALE}.0, height=${GRID_SCALE}.0, fixedsize=shape, fontsize=8, fontname="DejaVu Sans Mono"]
     "MODEL_Legend" [shape=note, width=12.0, height=2.2, fillcolor="#FFFBE6", pos="0,${LEGEND_Y}!", URL="#legend", tooltip="meter ${MIN} ${MAX} ${LOW} ${HIGH} ${CURRENT} ${OPTIMAL} IFS=${METER_VAL}", label="$1"]
 EOF
 }

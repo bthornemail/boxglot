@@ -219,8 +219,8 @@ cat <<EOF
     dpi=$UPT
     size="${CW},${CH}!"
     page="${CW},${CH}"
-    splines=true
-    node [shape=box, style=filled, width=1.0, height=1.0, fixedsize=true, fontsize=8, fontname="DejaVu Sans Mono"]
+    splines=false
+    node [shape=box, style=filled, width=1.0, height=1.0, fixedsize=shape, fontsize=8, fontname="DejaVu Sans Mono"]
     "MODEL_Legend" [shape=note, width=5.2, height=1.25, fillcolor="#FFFBE6", pos="0,${LEGEND_Y}!", label="ALGORITHMIC BASE MODEL | N=${N} | base=0x$(printf '%02X' "$BASE") | head=${HEAD_FACE}\\nA_i:${BITS_A}bit/${PAGES_A}p  B_i:${BITS_B}bit/${PAGES_B}p  C_i:${BITS_C}bit/${PAGES_C}p | unit=${UPT}u\\nINDEX_f=(COL_i<<4)|ROW_i | C0/GL/C1/GR | UTF8:1/2/3/4B"]
 EOF
 

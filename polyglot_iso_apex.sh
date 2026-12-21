@@ -202,7 +202,7 @@ read -r HX HY LEG_Y TILE_SIZE FONT_SZ <<< "$(
     ts = (ts_w < ts_h) ? ts_w : ts_h;
     if (ts > 1.0) ts = 1.0;
     if (ts < 0.35) ts = 0.35;
-    fs = (ts >= 0.8) ? 7.5 : (ts >= 0.55 ? 6.0 : 4.5);
+    fs = (ts >= 0.8) ? 7.0 : (ts >= 0.55 ? 5.2 : 3.4);
     printf "%.2f %.2f %.2f %.3f %.1f\n", hx, hy, hy - 0.35, ts, fs
   }'
 )"
@@ -214,7 +214,7 @@ graph PolyglotISOApex {
     dpi=$UPT
     size="${LONG_IN},${SHORT_IN}!"
     page="${LONG_IN},${SHORT_IN}"
-    splines=true
+    splines=false
     sep="+0.01"
     overlap=true
 
@@ -223,8 +223,8 @@ graph PolyglotISOApex {
         style=filled,
         width=${TILE_SIZE},
         height=${TILE_SIZE},
-        margin="0.02,0.02",
-        fixedsize=true,
+        margin="0,0",
+        fixedsize=shape,
         fontsize=${FONT_SZ},
         fontname="DejaVu Sans Mono"
     ]
