@@ -1,0 +1,31 @@
+graph 0.98483 16.754 11.725
+node MODEL_Legend 8.5542 11.1 5.2 1.25 "ALGORITHMIC BASE MODEL | N=1 | base=0x00 | head=B\nA_i:7bit/1p  B_i:8bit/2p  C_i:16bit/4p | unit=72u\nINDEX_f=(COL_i<<4)|ROW_i | \
+C0/GL/C1/GR | UTF8:1/2/3/4B" filled note black #FFFBE6
+node NW_1 0.85417 11.1 1 1 "NW\nCW" filled circle black #F4F4F4
+node NW_2 2.0542 10.25 1 1 "NW\nCCW" filled circle black #DCDCDC
+node NE_1 15.054 10.25 1 1 "NE\nCW" filled circle black #F4F4F4
+node NE_2 16.254 11.1 1 1 "NE\nCCW" filled circle black #DCDCDC
+node SW_1 0.85417 0.5 1 1 "SW\nCW" filled circle black #F4F4F4
+node SW_2 2.0542 1.35 1 1 "SW\nCCW" filled circle black #DCDCDC
+node SE_1 15.054 1.35 1 1 "SE\nCW" filled circle black #F4F4F4
+node SE_2 16.254 0.5 1 1 "SE\nCCW" filled circle black #DCDCDC
+node U_0_0 8.0542 6.8 1 1 "Uu0,0" filled box black #FFFFFF
+node L_0_0 7.0542 5.8 1 1 "Ll0,0" filled box black #FF5800
+node F_0_0 8.0542 5.8 1 1 "Ff0,0" filled box black #009B48
+node R_0_0 9.0542 5.8 1 1 "Rr0,0" filled box black #B71234
+node B_0_0 10.054 5.8 1 1 "Bb0,0" filled box black #0046AD
+node D_0_0 8.0542 4.8 1 1 "Dd0,0" filled box black #FFD500
+edge NW_1 NW_2 4 1.2117 10.742 1.2117 10.742 1.6966 10.608 1.6966 10.608 solid #222222
+edge NW_1 NE_2 4 1.3589 11.1 1.3589 11.1 15.749 11.1 15.749 11.1 "C_i North / Head: NRCS||UNICODE" 6.799 11.22 dashed #888888
+edge NE_1 NE_2 4 15.412 10.608 15.412 10.608 15.897 10.742 15.897 10.742 solid #222222
+edge NE_2 SE_2 4 16.254 10.595 16.254 10.595 16.254 1.0047 16.254 1.0047 "C_i East" 15.848 5.9198 dashed #888888
+edge SW_1 NW_1 4 0.85417 1.0047 0.85417 1.0047 0.85417 10.595 0.85417 10.595 "C_i West" 0.42708 5.9198 dashed #888888
+edge SW_1 SW_2 4 1.2117 0.85756 1.2117 0.85756 1.6966 0.99244 1.6966 0.99244 solid #222222
+edge SE_1 SE_2 4 15.412 0.99244 15.412 0.99244 15.897 0.85756 15.897 0.85756 solid #222222
+edge SE_2 SW_1 4 15.749 0.5 15.749 0.5 1.3589 0.5 1.3589 0.5 "C_i South / Tail: 437,646,869,960 || C0,C1" 6.476 0.61979 dashed #888888
+edge U_0_0 F_0_0 4 8.0542 6.3 8.0542 6.3 8.0542 6.3 8.0542 6.3 dashed #555555
+edge L_0_0 F_0_0 4 7.5542 5.8 7.5542 5.8 7.5542 5.8 7.5542 5.8 dashed #555555
+edge F_0_0 R_0_0 4 8.5542 5.8 8.5542 5.8 8.5542 5.8 8.5542 5.8 dashed #555555
+edge F_0_0 D_0_0 4 8.0542 5.3 8.0542 5.3 8.0542 5.3 8.0542 5.3 dashed #555555
+edge R_0_0 B_0_0 4 9.5542 5.8 9.5542 5.8 9.5542 5.8 9.5542 5.8 dashed #555555
+stop

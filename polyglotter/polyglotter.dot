@@ -1,0 +1,257 @@
+graph EncodingPolyglotCube {
+    layout=neato
+    dpi=72
+    node [shape=box, style=filled, width=1.0, height=1.0, fixedsize=true, fontsize=8, fontname="DejaVu Sans Mono"]
+
+    // Face U (4x4) at block (1,0)
+    "U_0_0" [label="U[0x00]\nU+2400\n(3B UTF8)", fillcolor="#F4F6F9", pos="4,0!"]
+    "U_0_0" -- "U_0_1"
+    "U_0_0" -- "U_1_0"
+    "U_0_1" [label="U[0x01]\nU+263A\n(3B UTF8)", fillcolor="#F4F6F9", pos="5,0!"]
+    "U_0_1" -- "U_0_2"
+    "U_0_1" -- "U_1_1"
+    "U_0_2" [label="U[0x02]\nU+263B\n(3B UTF8)", fillcolor="#F4F6F9", pos="6,0!"]
+    "U_0_2" -- "U_0_3"
+    "U_0_2" -- "U_1_2"
+    "U_0_3" [label="U[0x03]\nU+2665\n(3B UTF8)", fillcolor="#F4F6F9", pos="7,0!"]
+    "U_0_3" -- "U_1_3"
+    "U_1_0" [label="U[0x04]\nU+2666\n(3B UTF8)", fillcolor="#F4F6F9", pos="4,-1!"]
+    "U_1_0" -- "U_1_1"
+    "U_1_0" -- "U_2_0"
+    "U_1_1" [label="U[0x05]\nU+2663\n(3B UTF8)", fillcolor="#F4F6F9", pos="5,-1!"]
+    "U_1_1" -- "U_1_2"
+    "U_1_1" -- "U_2_1"
+    "U_1_2" [label="U[0x06]\nU+2660\n(3B UTF8)", fillcolor="#F4F6F9", pos="6,-1!"]
+    "U_1_2" -- "U_1_3"
+    "U_1_2" -- "U_2_2"
+    "U_1_3" [label="U[0x07]\nU+2022\n(3B UTF8)", fillcolor="#F4F6F9", pos="7,-1!"]
+    "U_1_3" -- "U_2_3"
+    "U_2_0" [label="U[0x08]\nU+25D8\n(3B UTF8)", fillcolor="#F4F6F9", pos="4,-2!"]
+    "U_2_0" -- "U_2_1"
+    "U_2_0" -- "U_3_0"
+    "U_2_1" [label="U[0x09]\nU+25CB\n(3B UTF8)", fillcolor="#F4F6F9", pos="5,-2!"]
+    "U_2_1" -- "U_2_2"
+    "U_2_1" -- "U_3_1"
+    "U_2_2" [label="U[0x0A]\nU+25D9\n(3B UTF8)", fillcolor="#F4F6F9", pos="6,-2!"]
+    "U_2_2" -- "U_2_3"
+    "U_2_2" -- "U_3_2"
+    "U_2_3" [label="U[0x0B]\nU+2642\n(3B UTF8)", fillcolor="#F4F6F9", pos="7,-2!"]
+    "U_2_3" -- "U_3_3"
+    "U_3_0" [label="U[0x0C]\nU+2640\n(3B UTF8)", fillcolor="#F4F6F9", pos="4,-3!"]
+    "U_3_0" -- "U_3_1"
+    "U_3_1" [label="U[0x0D]\nU+266A\n(3B UTF8)", fillcolor="#F4F6F9", pos="5,-3!"]
+    "U_3_1" -- "U_3_2"
+    "U_3_2" [label="U[0x0E]\nU+266B\n(3B UTF8)", fillcolor="#F4F6F9", pos="6,-3!"]
+    "U_3_2" -- "U_3_3"
+    "U_3_3" [label="U[0x0F]\nU+263C\n(3B UTF8)", fillcolor="#F4F6F9", pos="7,-3!"]
+
+    // Face L (4x4) at block (0,1)
+    "L_0_0" [label="L[0x00]\nC0:00", fillcolor="#FFE4CC", pos="0,-4!"]
+    "L_0_0" -- "L_0_1"
+    "L_0_0" -- "L_1_0"
+    "L_0_1" [label="L[0x01]\nC0:01", fillcolor="#FFE4CC", pos="1,-4!"]
+    "L_0_1" -- "L_0_2"
+    "L_0_1" -- "L_1_1"
+    "L_0_2" [label="L[0x02]\nC0:02", fillcolor="#FFE4CC", pos="2,-4!"]
+    "L_0_2" -- "L_0_3"
+    "L_0_2" -- "L_1_2"
+    "L_0_3" [label="L[0x03]\nC0:03", fillcolor="#FFE4CC", pos="3,-4!"]
+    "L_0_3" -- "L_1_3"
+    "L_1_0" [label="L[0x04]\nC0:04", fillcolor="#FFE4CC", pos="0,-5!"]
+    "L_1_0" -- "L_1_1"
+    "L_1_0" -- "L_2_0"
+    "L_1_1" [label="L[0x05]\nC0:05", fillcolor="#FFE4CC", pos="1,-5!"]
+    "L_1_1" -- "L_1_2"
+    "L_1_1" -- "L_2_1"
+    "L_1_2" [label="L[0x06]\nC0:06", fillcolor="#FFE4CC", pos="2,-5!"]
+    "L_1_2" -- "L_1_3"
+    "L_1_2" -- "L_2_2"
+    "L_1_3" [label="L[0x07]\nC0:07", fillcolor="#FFE4CC", pos="3,-5!"]
+    "L_1_3" -- "L_2_3"
+    "L_2_0" [label="L[0x08]\nC0:08", fillcolor="#FFE4CC", pos="0,-6!"]
+    "L_2_0" -- "L_2_1"
+    "L_2_0" -- "L_3_0"
+    "L_2_1" [label="L[0x09]\nC0:09", fillcolor="#FFE4CC", pos="1,-6!"]
+    "L_2_1" -- "L_2_2"
+    "L_2_1" -- "L_3_1"
+    "L_2_2" [label="L[0x0A]\nC0:0A", fillcolor="#FFE4CC", pos="2,-6!"]
+    "L_2_2" -- "L_2_3"
+    "L_2_2" -- "L_3_2"
+    "L_2_3" [label="L[0x0B]\nC0:0B", fillcolor="#FFE4CC", pos="3,-6!"]
+    "L_2_3" -- "L_3_3"
+    "L_3_0" [label="L[0x0C]\nC0:0C", fillcolor="#FFE4CC", pos="0,-7!"]
+    "L_3_0" -- "L_3_1"
+    "L_3_1" [label="L[0x0D]\nC0:0D", fillcolor="#FFE4CC", pos="1,-7!"]
+    "L_3_1" -- "L_3_2"
+    "L_3_2" [label="L[0x0E]\nC0:0E", fillcolor="#FFE4CC", pos="2,-7!"]
+    "L_3_2" -- "L_3_3"
+    "L_3_3" [label="L[0x0F]\nC0:0F", fillcolor="#FFE4CC", pos="3,-7!"]
+
+    // Face F (4x4) at block (1,1)
+    "F_0_0" [label="F[0x00]\n␀", fillcolor="#D8F3DC", pos="4,-4!"]
+    "F_0_0" -- "F_0_1"
+    "F_0_0" -- "F_1_0"
+    "F_0_1" [label="F[0x01]\n☺", fillcolor="#D8F3DC", pos="5,-4!"]
+    "F_0_1" -- "F_0_2"
+    "F_0_1" -- "F_1_1"
+    "F_0_2" [label="F[0x02]\n☻", fillcolor="#D8F3DC", pos="6,-4!"]
+    "F_0_2" -- "F_0_3"
+    "F_0_2" -- "F_1_2"
+    "F_0_3" [label="F[0x03]\n♥", fillcolor="#D8F3DC", pos="7,-4!"]
+    "F_0_3" -- "F_1_3"
+    "F_1_0" [label="F[0x04]\n♦", fillcolor="#D8F3DC", pos="4,-5!"]
+    "F_1_0" -- "F_1_1"
+    "F_1_0" -- "F_2_0"
+    "F_1_1" [label="F[0x05]\n♣", fillcolor="#D8F3DC", pos="5,-5!"]
+    "F_1_1" -- "F_1_2"
+    "F_1_1" -- "F_2_1"
+    "F_1_2" [label="F[0x06]\n♠", fillcolor="#D8F3DC", pos="6,-5!"]
+    "F_1_2" -- "F_1_3"
+    "F_1_2" -- "F_2_2"
+    "F_1_3" [label="F[0x07]\n•", fillcolor="#D8F3DC", pos="7,-5!"]
+    "F_1_3" -- "F_2_3"
+    "F_2_0" [label="F[0x08]\n◘", fillcolor="#D8F3DC", pos="4,-6!"]
+    "F_2_0" -- "F_2_1"
+    "F_2_0" -- "F_3_0"
+    "F_2_1" [label="F[0x09]\n○\nHT($IFS)", fillcolor="#74C69D", pos="5,-6!"]
+    "F_2_1" -- "F_2_2"
+    "F_2_1" -- "F_3_1"
+    "F_2_2" [label="F[0x0A]\n◙\nLF($IFS)", fillcolor="#74C69D", pos="6,-6!"]
+    "F_2_2" -- "F_2_3"
+    "F_2_2" -- "F_3_2"
+    "F_2_3" [label="F[0x0B]\n♂", fillcolor="#D8F3DC", pos="7,-6!"]
+    "F_2_3" -- "F_3_3"
+    "F_3_0" [label="F[0x0C]\n♀", fillcolor="#D8F3DC", pos="4,-7!"]
+    "F_3_0" -- "F_3_1"
+    "F_3_1" [label="F[0x0D]\n♪", fillcolor="#D8F3DC", pos="5,-7!"]
+    "F_3_1" -- "F_3_2"
+    "F_3_2" [label="F[0x0E]\n♫", fillcolor="#D8F3DC", pos="6,-7!"]
+    "F_3_2" -- "F_3_3"
+    "F_3_3" [label="F[0x0F]\n☼", fillcolor="#D8F3DC", pos="7,-7!"]
+
+    // Face R (4x4) at block (2,1)
+    "R_0_0" [label="R[0x00]\nC0:00", fillcolor="#FAD2E1", pos="8,-4!"]
+    "R_0_0" -- "R_0_1"
+    "R_0_0" -- "R_1_0"
+    "R_0_1" [label="R[0x01]\nC0:01", fillcolor="#FAD2E1", pos="9,-4!"]
+    "R_0_1" -- "R_0_2"
+    "R_0_1" -- "R_1_1"
+    "R_0_2" [label="R[0x02]\nC0:02", fillcolor="#FAD2E1", pos="10,-4!"]
+    "R_0_2" -- "R_0_3"
+    "R_0_2" -- "R_1_2"
+    "R_0_3" [label="R[0x03]\nC0:03", fillcolor="#FAD2E1", pos="11,-4!"]
+    "R_0_3" -- "R_1_3"
+    "R_1_0" [label="R[0x04]\nC0:04", fillcolor="#FAD2E1", pos="8,-5!"]
+    "R_1_0" -- "R_1_1"
+    "R_1_0" -- "R_2_0"
+    "R_1_1" [label="R[0x05]\nC0:05", fillcolor="#FAD2E1", pos="9,-5!"]
+    "R_1_1" -- "R_1_2"
+    "R_1_1" -- "R_2_1"
+    "R_1_2" [label="R[0x06]\nC0:06", fillcolor="#FAD2E1", pos="10,-5!"]
+    "R_1_2" -- "R_1_3"
+    "R_1_2" -- "R_2_2"
+    "R_1_3" [label="R[0x07]\nC0:07", fillcolor="#FAD2E1", pos="11,-5!"]
+    "R_1_3" -- "R_2_3"
+    "R_2_0" [label="R[0x08]\nC0:08", fillcolor="#FAD2E1", pos="8,-6!"]
+    "R_2_0" -- "R_2_1"
+    "R_2_0" -- "R_3_0"
+    "R_2_1" [label="R[0x09]\nC0:09", fillcolor="#FAD2E1", pos="9,-6!"]
+    "R_2_1" -- "R_2_2"
+    "R_2_1" -- "R_3_1"
+    "R_2_2" [label="R[0x0A]\nC0:0A", fillcolor="#FAD2E1", pos="10,-6!"]
+    "R_2_2" -- "R_2_3"
+    "R_2_2" -- "R_3_2"
+    "R_2_3" [label="R[0x0B]\nC0:0B", fillcolor="#FAD2E1", pos="11,-6!"]
+    "R_2_3" -- "R_3_3"
+    "R_3_0" [label="R[0x0C]\nC0:0C", fillcolor="#FAD2E1", pos="8,-7!"]
+    "R_3_0" -- "R_3_1"
+    "R_3_1" [label="R[0x0D]\nC0:0D", fillcolor="#FAD2E1", pos="9,-7!"]
+    "R_3_1" -- "R_3_2"
+    "R_3_2" [label="R[0x0E]\nC0:0E", fillcolor="#FAD2E1", pos="10,-7!"]
+    "R_3_2" -- "R_3_3"
+    "R_3_3" [label="R[0x0F]\nC0:0F", fillcolor="#FAD2E1", pos="11,-7!"]
+
+    // Face B (4x4) at block (3,1)
+    "B_0_0" [label="B[0x00]\n0x00 [C0]\n0b00000000", fillcolor="#D0E1F9", pos="12,-4!"]
+    "B_0_0" -- "B_0_1"
+    "B_0_0" -- "B_1_0"
+    "B_0_1" [label="B[0x01]\n0x01 [C0]\n0b00000001", fillcolor="#D0E1F9", pos="13,-4!"]
+    "B_0_1" -- "B_0_2"
+    "B_0_1" -- "B_1_1"
+    "B_0_2" [label="B[0x02]\n0x02 [C0]\n0b00000010", fillcolor="#D0E1F9", pos="14,-4!"]
+    "B_0_2" -- "B_0_3"
+    "B_0_2" -- "B_1_2"
+    "B_0_3" [label="B[0x03]\n0x03 [C0]\n0b00000011", fillcolor="#D0E1F9", pos="15,-4!"]
+    "B_0_3" -- "B_1_3"
+    "B_1_0" [label="B[0x04]\n0x04 [C0]\n0b00000100", fillcolor="#D0E1F9", pos="12,-5!"]
+    "B_1_0" -- "B_1_1"
+    "B_1_0" -- "B_2_0"
+    "B_1_1" [label="B[0x05]\n0x05 [C0]\n0b00000101", fillcolor="#D0E1F9", pos="13,-5!"]
+    "B_1_1" -- "B_1_2"
+    "B_1_1" -- "B_2_1"
+    "B_1_2" [label="B[0x06]\n0x06 [C0]\n0b00000110", fillcolor="#D0E1F9", pos="14,-5!"]
+    "B_1_2" -- "B_1_3"
+    "B_1_2" -- "B_2_2"
+    "B_1_3" [label="B[0x07]\n0x07 [C0]\n0b00000111", fillcolor="#D0E1F9", pos="15,-5!"]
+    "B_1_3" -- "B_2_3"
+    "B_2_0" [label="B[0x08]\n0x08 [C0]\n0b00001000", fillcolor="#D0E1F9", pos="12,-6!"]
+    "B_2_0" -- "B_2_1"
+    "B_2_0" -- "B_3_0"
+    "B_2_1" [label="B[0x09]\n0x09 [C0]\n0b00001001", fillcolor="#D0E1F9", pos="13,-6!"]
+    "B_2_1" -- "B_2_2"
+    "B_2_1" -- "B_3_1"
+    "B_2_2" [label="B[0x0A]\n0x0A [C0]\n0b00001010", fillcolor="#D0E1F9", pos="14,-6!"]
+    "B_2_2" -- "B_2_3"
+    "B_2_2" -- "B_3_2"
+    "B_2_3" [label="B[0x0B]\n0x0B [C0]\n0b00001011", fillcolor="#D0E1F9", pos="15,-6!"]
+    "B_2_3" -- "B_3_3"
+    "B_3_0" [label="B[0x0C]\n0x0C [C0]\n0b00001100", fillcolor="#D0E1F9", pos="12,-7!"]
+    "B_3_0" -- "B_3_1"
+    "B_3_1" [label="B[0x0D]\n0x0D [C0]\n0b00001101", fillcolor="#D0E1F9", pos="13,-7!"]
+    "B_3_1" -- "B_3_2"
+    "B_3_2" [label="B[0x0E]\n0x0E [C0]\n0b00001110", fillcolor="#D0E1F9", pos="14,-7!"]
+    "B_3_2" -- "B_3_3"
+    "B_3_3" [label="B[0x0F]\n0x0F [C0]\n0b00001111", fillcolor="#D0E1F9", pos="15,-7!"]
+
+    // Face D (4x4) at block (1,2)
+    "D_0_0" [label="D[0x00]\nC1:80", fillcolor="#FFF3B0", pos="4,-8!"]
+    "D_0_0" -- "D_0_1"
+    "D_0_0" -- "D_1_0"
+    "D_0_1" [label="D[0x01]\nC1:81", fillcolor="#FFF3B0", pos="5,-8!"]
+    "D_0_1" -- "D_0_2"
+    "D_0_1" -- "D_1_1"
+    "D_0_2" [label="D[0x02]\nC1:82", fillcolor="#FFF3B0", pos="6,-8!"]
+    "D_0_2" -- "D_0_3"
+    "D_0_2" -- "D_1_2"
+    "D_0_3" [label="D[0x03]\nC1:83", fillcolor="#FFF3B0", pos="7,-8!"]
+    "D_0_3" -- "D_1_3"
+    "D_1_0" [label="D[0x04]\nC1:84", fillcolor="#FFF3B0", pos="4,-9!"]
+    "D_1_0" -- "D_1_1"
+    "D_1_0" -- "D_2_0"
+    "D_1_1" [label="D[0x05]\nC1:85", fillcolor="#FFF3B0", pos="5,-9!"]
+    "D_1_1" -- "D_1_2"
+    "D_1_1" -- "D_2_1"
+    "D_1_2" [label="D[0x06]\nΆ", fillcolor="#FFF3B0", pos="6,-9!"]
+    "D_1_2" -- "D_1_3"
+    "D_1_2" -- "D_2_2"
+    "D_1_3" [label="D[0x07]\nC1:87", fillcolor="#FFF3B0", pos="7,-9!"]
+    "D_1_3" -- "D_2_3"
+    "D_2_0" [label="D[0x08]\n·", fillcolor="#FFF3B0", pos="4,-10!"]
+    "D_2_0" -- "D_2_1"
+    "D_2_0" -- "D_3_0"
+    "D_2_1" [label="D[0x09]\n¬", fillcolor="#FFF3B0", pos="5,-10!"]
+    "D_2_1" -- "D_2_2"
+    "D_2_1" -- "D_3_1"
+    "D_2_2" [label="D[0x0A]\n¦", fillcolor="#FFF3B0", pos="6,-10!"]
+    "D_2_2" -- "D_2_3"
+    "D_2_2" -- "D_3_2"
+    "D_2_3" [label="D[0x0B]\n‘", fillcolor="#FFF3B0", pos="7,-10!"]
+    "D_2_3" -- "D_3_3"
+    "D_3_0" [label="D[0x0C]\n’", fillcolor="#FFF3B0", pos="4,-11!"]
+    "D_3_0" -- "D_3_1"
+    "D_3_1" [label="D[0x0D]\nΈ", fillcolor="#FFF3B0", pos="5,-11!"]
+    "D_3_1" -- "D_3_2"
+    "D_3_2" [label="D[0x0E]\n―", fillcolor="#FFF3B0", pos="6,-11!"]
+    "D_3_2" -- "D_3_3"
+    "D_3_3" [label="D[0x0F]\nΉ", fillcolor="#FFF3B0", pos="7,-11!"]
+}
