@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Celestial Meridian Sphere — 44.1kHz AudioContext × 240MHz ESP32-S3 × 60s VTT</title>
+<style>
+  body { font-family: monospace; background: #0d1117; color: #e6edf3; display: flex; flex-direction: column; align-items: center; margin: 0; padding: 16px; }
+  h2 { margin: 0 0 8px 0; color: #ffd500; font-size: 15px; }
+  .controls { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  button { background: #21262d; color: #fff; border: 1px solid #444c56; padding: 6px 12px; font-family: monospace; cursor: pointer; border-radius: 4px; }
+  button:hover { border-color: #ffd500; background: #30363d; }
+  canvas { background: #090c10; border: 1px solid #30363d; border-radius: 6px; max-width: 100%; }
+  .telemetry { margin-top: 8px; font-size: 12px; color: #8b949e; text-align: center; }
+  .telemetry span { color: #7ee787; font-weight: bold; }
+</style>
+</head>
+<body>
+  <h2>CELESTIAL MERIDIAN SPHERE — 44.1 kHz AudioContext × 240 MHz ESP32-S3 × 60s VTT</h2>
+
+  <div class="controls">
+    <button onclick="startSphere()">▶ Start 44.1 kHz Clock</button>
+    <button onclick="pauseSphere()">⏸ Pause</button>
+    <button onclick="resetSphere()">↺ Reset (0.000s)</button>
+    <button id="rec-btn" onclick="toggleRecord()">⏺ Export 60fps .webm</button>
+  </div>
+
+  <canvas id="sphere" width="980" height="694"></canvas>
+  <div class="telemetry" id="hud">Ready — Click Start to lock 44,100 Hz AudioContext &amp; load walkthrough.vtt</div>
+
+<script>
+const CYCLE_SEC   = 60.0;          // 60-second full celestial orbit (360 deg)
+const SAMPLE_RATE = 44100;         // 44.1 kHz (210^2 = 60 * 735)
+const ESP32_HZ    = 240_000_000n;  // 240 MHz ESP32-S3 clock
+const BLOCK_B     =; // 1/73 period-8 block, W = 36
+
+const rotl16 = (x, n) => ((x << n) | (x >>> (16 - n))) & 0xFFFF;
+const rotr16 = (x, n) => rotl16(x, 16 - n);
+const K16    = p => (rotl16(p, 1) ^ rotl16(p, 3) ^ rotr16(p, 2) ^ 0x1D) & 0xFFFF;
+
+let audioCtx = null;
+let running = false;
+let baseOffsetSec = 0;
+let startAudioTime = 0;
+let lastCueIdx = -1;
+let cues = [];
+
+// Default fallback cues if opened over file:// without HTTP server for walkthrough.vtt
+const FALLBACK_VTT = `WEBVTT
+
+00:00:00.500 --> 00:00:04.500
+[01/05] Minimal Quotient Kernel: K16(x) = rotl16(x,1) ^ rotl16(x,3) ^ rotr16(x,2) ^ 0x1D
+
+00:00:04.500 --> 00:00:09.000
+[02/05] Machine-Checked Coq Verification: 8 theorems proven in parity_organ_proof.v
+
+00:00:09.000 --> 00:00:14.000
+[03/05] In-Stream Base-36 (/[A-Z0-9]/g, W=36) + K16 Algorithmic Modem
+
+00:00:14.000 --> 00:00:19.500
+[04/05] Atomic POSIX CAS Round-Trip (A4 -> C4 -> B4 -> C4 -> A4 + Idempotent Lock)
+
+00:00:19.500 --> 00:00:25.000
+[05/05] HTTP/1.1 404 Agent Negotiation & Live SVG 1.1 Multi-Cross Rendering`;
+
+function parseVttTime(ts) {
+  const [h, m, s] = ts.trim().split(':');
+  return Number(h) * 3600 + Number(m) * 60 + Number(s);
+}
+
+function parseVTT(raw) {
+  const blocks = raw.trim().split(/\r?\n\r?\n/);
+  const parsed = [];
+  for (const b of blocks) {
+    const lines = b.split(/\r?\n/);
+    const timeLine = lines.find(l => l.includes('-->'));
+    if (!timeLine) continue;
+    const [s, e] = timeLine.split('-->');
+    const text = lines.slice(lines.indexOf(timeLine) + 1).join(' ');
+    const start = parseVttTime(s);
+    const end = parseVttTime(e);
+    parsed.push({
+      start,
+      end,
+      text,
+      meridianRad: (start / CYCLE_SEC) * Math.PI * 2, // Anchors VTT cue onto celestial longitude
+      sampleStart: Math.round(start * SAMPLE_RATE),
+    });
+  }
+  return parsed;
+}
+
+async function loadVttTrack() {
+  try {
+    const res = await fetch('walkthrough.vtt');
+    if (res.ok) {
+      cues = parseVTT(await res.text());
+      return;
+    }
+  } catch (_) {}
+  cues = parseVTT(FALLBACK_VTT);
+}
+
+// Synthesize a brief 44.1 kHz meridian pulse tuned by B[step % 8] * 73 Hz
+function triggerMeridianPulse(cueIdx) {
+  if (!audioCtx) return;
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  const weight = BLOCK_B[cueIdx % 8] || 1;
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(73 * (weight + 3), now); // Harmonic of prime 73
+  gain.gain.setValueAtTime(0.08, now);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+  osc.connect(gain).connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + 0.23);
+}
+
+function getElapsedSec() {
+  if (!running || !audioCtx) return baseOffsetSec;
+  return (baseOffsetSec + (audioCtx.currentTime - startAudioTime)) % CYCLE_SEC;
+}
+
+function startSphere() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: SAMPLE_RATE });
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  if (!running) {
+    startAudioTime = audioCtx.currentTime;
+    running = true;
+  }
+}
+
+function pauseSphere() {
+  if (running) {
+    baseOffsetSec = getElapsedSec();
+    running = false;
+  }
+}
+
+function resetSphere() {
+  baseOffsetSec = 0;
+  lastCueIdx = -1;
+  if (running && audioCtx) startAudioTime = audioCtx.currentTime;
+}
+
+// --- Render 3D Celestial Sphere + VTT Meridian Anchors onto HTML5 Canvas ---
+const canvas = document.getElementById('sphere');
+const ctx = canvas.getContext('2d');
+
+function drawFrame() {
+  const t = getElapsedSec();
+  const theta = (t / CYCLE_SEC) * Math.PI * 2; // 0..2*PI over 60 seconds
+  const samplePos = BigInt(Math.floor(t * SAMPLE_RATE));
+  const espCycles = (BigInt(Math.floor(t * 1000)) * ESP32_HZ) / 1000n;
+  const k16State = K16(Number(samplePos & 0xFFFFn));
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const cx = canvas.width / 2;
+  const cy = canvas.height / 2 - 20;
+  const R = 250;
+
+  // Outer celestial horizon & 1681 / 41^2 prime ring
+  ctx.strokeStyle = '#30363d';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Draw 24 standard Right Ascension hour meridians (15 deg spacing)
+  for (let m = 0; m < 24; m++) {
+    const lon = (m / 24) * Math.PI * 2 + theta;
+    const rx = Math.abs(Math.cos(lon)) * R;
+    ctx.strokeStyle = m % 6 === 0 ? '#388bfd55' : '#21262d';
+    ctx.lineWidth = m % 6 === 0 ? 1.5 : 1;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rx, R, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  // Draw VTT Cue Anchor Meridians (highlighted in gold/green)
+  let activeCue = null;
+  cues.forEach((cue, idx) => {
+    const isCurrent = t >= cue.start && t < cue.end;
+    if (isCurrent) {
+      activeCue = cue;
+      if (running && lastCueIdx !== idx) {
+        lastCueIdx = idx;
+        triggerMeridianPulse(idx);
+      }
+    }
+    const lon = cue.meridianRad + theta;
+    const rx = Math.abs(Math.cos(lon)) * R;
+    ctx.strokeStyle = isCurrent ? '#ffd500' : '#7ee78788';
+    ctx.lineWidth = isCurrent ? 2.8 : 1.5;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rx, R, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Plot meridian anchor node on celestial equator
+    const eqX = cx + Math.sin(lon) * R;
+    ctx.fillStyle = isCurrent ? '#ffd500' : '#7ee787';
+    ctx.beginPath();
+    ctx.arc(eqX, cy, isCurrent ? 6 : 4, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Celestial Equator & Ecliptic tilt (23.4 deg — matches A1/B2 23.4in ISO ratio!)
+  ctx.strokeStyle = '#ff7b7288';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, R, R * 0.25, 0, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Burned-in VTT Subtitle Banner at bottom of Canvas (ready for .webm export)
+  ctx.fillStyle = 'rgba(13, 17, 23, 0.88)';
+  ctx.fillRect(40, canvas.height - 82, canvas.width - 80, 56);
+  ctx.strokeStyle = activeCue ? '#ffd500' : '#30363d';
+  ctx.strokeRect(40, canvas.height - 82, canvas.width - 80, 56);
+
+  ctx.fillStyle = activeCue ? '#ffd500' : '#8b949e';
+  ctx.font = 'bold 14px monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText(
+    activeCue ? activeCue.text : `[Orbit ${t.toFixed(2)}s / 60.00s] Meridian Sweep Active`,
+    cx,
+    canvas.height - 49
+  );
+
+  // Top Header Telemetry inside Canvas
+  ctx.fillStyle = '#7ee787';
+  ctx.font = '12px monospace';
+  ctx.fillText(
+    `44.1kHz Sample=${samplePos} (735/tick) | ESP32-S3 240MHz Cycle=${espCycles} | K16=0x${k16State.toString(16).toUpperCase().padStart(4,'0')} | RA=${((t/60)*360).toFixed(1)}°`,
+    cx,
+    26
+  );
+
+  document.getElementById('hud').innerHTML =
+    `Time: <span>${t.toFixed(3)}s / 60.000s</span> | ` +
+    `Audio Sample (44.1kHz): <span>${samplePos}</span> | ` +
+    `ESP32-S3 (240MHz): <span>${espCycles}</span> | ` +
+    `VTT Cues Loaded: <span>${cues.length}</span>`;
+
+  requestAnimationFrame(drawFrame);
+}
+
+// --- Direct Canvas-to-WebM Video Exporter (980x694 even dimensions) ---
+let recorder = null, chunks = [];
+function toggleRecord() {
+  const btn = document.getElementById('rec-btn');
+  if (!recorder || recorder.state === 'inactive') {
+    startSphere();
+    chunks = [];
+    const stream = canvas.captureStream(60);
+    recorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
+    recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+    recorder.onstop = () => {
+      const blob = new Blob(chunks, { type: 'video/webm' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'celestial_meridian_60s.webm';
+      a.click();
+      btn.textContent = '⏺ Export 60fps .webm';
+    };
+    recorder.start();
+    btn.textContent = '⏹ Stop & Save .webm';
+  } else {
+    recorder.stop();
+  }
+}
+
+loadVttTrack().then(() => requestAnimationFrame(drawFrame));
+</script>
+</body>
+</html>

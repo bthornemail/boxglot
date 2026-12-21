@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Three.js Dali-Cross — Nested A / C / B Cubes (Global → Scene → Group → Local)</title>
+<style>
+  body { margin: 0; background: #0b0e14; color: #e6edf3; font-family: monospace; overflow: hidden; }
+  #hud {
+    position: absolute; top: 12px; left: 12px; z-index: 10;
+    background: rgba(13, 17, 23, 0.88); border: 1px solid #30363d;
+    border-radius: 6px; padding: 12px 14px; max-width: 440px; font-size: 12px; line-height: 1.55;
+  }
+  h2 { margin: 0 0 6px 0; font-size: 14px; color: #ffd500; }
+  .val { color: #7ee787; font-weight: bold; }
+  .controls { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  button {
+    background: #21262d; color: #fff; border: 1px solid #444c56;
+    padding: 5px 9px; font-family: monospace; font-size: 11px; cursor: pointer; border-radius: 4px;
+  }
+  button:hover { border-color: #ffd500; background: #30363d; }
+  button.active { background: #ffd500; color: #111; font-weight: bold; }
+</style>
+</head>
+<body>
+  <div id="hud">
+    <h2>3D DALI-CROSS: NESTED A / C / B CUBES</h2>
+    <div>Global (Series B, n+1): <span class="val">(10000168100000000n)³</span></div>
+    <div>Scene  (Series C, n):   <span class="val">(168100000000n)³</span></div>
+    <div>Group  (Series A, n-1): <span class="val">100001681n</span></div>
+    <div>Local Cell Offset:     <span class="val" id="local-readout">1681 + 0000n</span></div>
+    <div>Active Fold State:     <span class="val" id="fold-readout">FOLDED (3D Cube)</span></div>
+
+    <div class="controls">
+      <button id="btn-fold" class="active" onclick="setFoldMode('FOLDED')">3D Folded Cubes</button>
+      <button id="btn-unfold" onclick="setFoldMode('UNFOLDED')">2D Dali-Cross Unfold</button>
+      <button onclick="stepLocalOffset(1)">Local +1n</button>
+      <button onclick="stepLocalOffset(41)">Local +41n</button>
+      <button onclick="stepLocalOffset(1681)">Local +1681n</button>
+    </div>
+    <div class="controls">
+      <button onclick="rotateLayer('global', 'y')">Rotate Global (B)</button>
+      <button onclick="rotateLayer('scene', 'x')">Rotate Scene (C)</button>
+      <button onclick="rotateLayer('group', 'z')">Rotate Group (A)</button>
+      <button onclick="resetAll()">Reset</button>
+    </div>
+  </div>
+
+  <!-- Three.js via CDN ES Module -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@v0.149.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@v0.149.0/examples/jsm/"
+  }
+}
+</script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // --- 1. Exact Mathematical Constants (Global -> Scene -> Group -> Local) ---
+    const GLOBAL_BASE = 10000168100000000n; // (10000168100000000n)^3 Global space
+    const SCENE_BASE  = 168100000000n;      // (168100000000n)^3 Scene space
+    const GROUP_BASE  = 100001681n;         // 100001681n Group anchor
+    const LOCAL_HINGE = 1681n;              // 41^2 local base
+
+    let localOffset = 0n; // 0000n .. 9999n
+    let foldMode = 'FOLDED'; // 'FOLDED' | 'UNFOLDED'
+    let targetFold = 0;      // 0 = 3D cube (90 deg hinges), 1 = flat 2D Dali-Cross (0 deg)
+
+    // --- 2. Three.js Renderer, Camera & OrbitControls ---
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b0e14);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(6.5, 5.5, 8.5);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.7);
+    dirLight.position.set(8, 12, 10);
+    scene.add(dirLight);
+
+    // --- 3. ISO Page Aspect Ratios: A (1.0) < C (2^(1/4) ≈ 1.189) < B (2^(1/2) ≈ 1.414) ---
+    const SCALE_A = 2.4;                      // Inner Group Cube (Series A)
+    const SCALE_C = SCALE_A * Math.pow(2, 0.25); // Middle Scene Cube (Series C, geometric mean)
+    const SCALE_B = SCALE_A * Math.SQRT2;     // Outer Global Cube (Series B)
+
+    function makeWireCube(size, colorHex) {
+      const geo = new THREE.BoxGeometry(size, size, size);
+      const edges = new THREE.EdgesGeometry(geo);
+      return new THREE.LineSegments(
+        edges,
+        new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.65 })
+      );
+    }
+
+    // Tier 1: Global Root (Series B — Outer n+1)
+    const globalRoot = new THREE.Group();
+    globalRoot.add(makeWireCube(SCALE_B, 0x0046ad)); // Blue Bb outer boundary
+    scene.add(globalRoot);
+
+    // Tier 2: Scene Cube (Series C — Middle Geometric Mean n)
+    const sceneCube = new THREE.Group();
+    sceneCube.add(makeWireCube(SCALE_C, 0xffd500)); // Gold C-series boundary
+    globalRoot.add(sceneCube);
+
+    // Tier 3: Group Cube (Series A — Inner n-1, holds the 6 Dali-Cross Hinged Faces)
+    const groupCube = new THREE.Group();
+    groupCube.add(makeWireCube(SCALE_A, 0x7ee787));
+    sceneCube.add(groupCube);
+
+    // --- 4. Build the 6 Hinged Dali-Cross Faces (Uu, Ll, Ff, Rr, Bb, Dd) with 3x3 Local Facelets ---
+    const HALF = SCALE_A / 2;
+    const N = 3; // 3x3 per face (6 faces = 54 facelets + 6 center anchors = 60 SEED)
+    const CELL = (SCALE_A / N) * 0.92;
+
+    function createFaceGrid(label, colorHex) {
+      const faceGroup = new THREE.Group();
+      const mat = new THREE.MeshStandardMaterial({
+        color: colorHex,
+        roughness: 0.35,
+        metalness: 0.1,
+        side: THREE.DoubleSide,
+      });
+      const cellGeo = new THREE.PlaneGeometry(CELL, CELL);
+
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          const mesh = new THREE.Mesh(cellGeo, mat.clone());
+          mesh.position.set((c - 1) * (SCALE_A / N), (1 - r) * (SCALE_A / N), 0);
+          mesh.userData = { face: label, r, c, localIdx: BigInt(r * N + c) };
+          faceGroup.add(mesh);
+        }
+      }
+      return faceGroup;
+    }
+
+    // Center Face Ff (Green — Nomogram Pivot fixed on Z = +HALF)
+    const faceF = createFaceGrid('Ff', 0x009B48);
+    faceF.position.set(0, 0, HALF);
+    groupCube.add(faceF);
+
+    // Top Hinge Uu (White — Significand North)
+    const hingeU = new THREE.Group();
+    hingeU.position.set(0, HALF, HALF);
+    const faceU = createFaceGrid('Uu', 0xFFFFFF);
+    faceU.position.set(0, HALF, 0);
+    hingeU.add(faceU);
+    groupCube.add(hingeU);
+
+    // Bottom Hinge Dd (Yellow — Significand South)
+    const hingeD = new THREE.Group();
+    hingeD.position.set(0, -HALF, HALF);
+    const faceD = createFaceGrid('Dd', 0xFFD500);
+    faceD.position.set(0, -HALF, 0);
+    hingeD.add(faceD);
+    groupCube.add(hingeD);
+
+    // Left Hinge Ll (Orange — Significand West)
+    const hingeL = new THREE.Group();
+    hingeL.position.set(-HALF, 0, HALF);
+    const faceL = createFaceGrid('Ll', 0xFF5800);
+    faceL.position.set(-HALF, 0, 0);
+    hingeL.add(faceL);
+    groupCube.add(hingeL);
+
+    // Right Hinge Rr (Red — Significand East)
+    const hingeR = new THREE.Group();
+    hingeR.position.set(HALF, 0, HALF);
+    const faceR = createFaceGrid('Rr', 0xB71234);
+    faceR.position.set(HALF, 0, 0);
+    hingeR.add(faceR);
+    groupCube.add(hingeR);
+
+    // Outer Antipodal Hinge Bb (Blue — n +/- 2 Exponent attached to right edge of Rr)
+    const hingeB = new THREE.Group();
+    hingeB.position.set(SCALE_A, 0, 0);
+    const faceB = createFaceGrid('Bb', 0x0046AD);
+    faceB.position.set(HALF, 0, 0);
+    hingeB.add(faceB);
+    hingeR.add(hingeB);
+
+    // --- 5. Interactive Controls & HUD Telemetry ---
+    function updateHUD() {
+      const offStr = localOffset.toString().padStart(4, '0');
+      const localVal = LOCAL_HINGE + localOffset;
+      const groupVal = GROUP_BASE * 10000n + localOffset;
+      document.getElementById('local-readout').textContent =
+        `${LOCAL_HINGE} + ${offStr}n = ${localVal}n | Group=${groupVal}n`;
+      document.getElementById('fold-readout').textContent =
+        foldMode === 'FOLDED' ? 'FOLDED (3 Nested Cubes A < C < B)' : 'UNFOLDED (2D Dali-Cross Net)';
+    }
+
+    window.setFoldMode = (mode) => {
+      foldMode = mode;
+      targetFold = mode === 'UNFOLDED' ? 1 : 0;
+      document.getElementById('btn-fold').classList.toggle('active', mode === 'FOLDED');
+      document.getElementById('btn-unfold').classList.toggle('active', mode === 'UNFOLDED');
+      updateHUD();
+    };
+
+    window.stepLocalOffset = (delta) => {
+      localOffset = (localOffset + BigInt(delta)) % 10000n;
+      updateHUD();
+    };
+
+    window.rotateLayer = (layer, axis) => {
+      const step = Math.PI / 2;
+      if (layer === 'global') globalRoot.rotation[axis] += step;
+      if (layer === 'scene')  sceneCube.rotation[axis] += step;
+      if (layer === 'group')  groupCube.rotation[axis] += step;
+    };
+
+    window.resetAll = () => {
+      globalRoot.rotation.set(0, 0, 0);
+      sceneCube.rotation.set(0, 0, 0);
+      groupCube.rotation.set(0, 0, 0);
+      localOffset = 0n;
+      window.setFoldMode('FOLDED');
+    };
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // --- 6. Smooth Fold/Unfold Animation Loop (90 deg 3D Cube <-> 0 deg 2D Dali-Cross) ---
+    let currentFold = 0;
+    function animate() {
+      requestAnimationFrame(animate);
+      currentFold += (targetFold - currentFold) * 0.08;
+
+      const angle = (1 - currentFold) * (Math.PI / 2);
+      hingeU.rotation.x =  angle;
+      hingeD.rotation.x = -angle;
+      hingeL.rotation.y = -angle;
+      hingeR.rotation.y =  angle;
+hingeB.rotation.y =  angle;
+// Subtle differential precession across the 3 nested ISO scales
+globalRoot.rotation.y += 0.0015;
+sceneCube.rotation.y  -= 0.0022;
+controls.update();
+renderer.render(scene, camera);
+}
+updateHUD();
+animate();
+</script>
+</body>
+</html>
