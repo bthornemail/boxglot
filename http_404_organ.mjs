@@ -3,6 +3,7 @@
 //   node broker_3221.mjs &
 //   node http_404_organ.mjs
 import http from 'node:http';
+import { readFileSync } from 'node:fs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { sendModemCommand } from './modem_broker_adapter.mjs';
@@ -113,6 +114,7 @@ const server = http.createServer(async (req, res) => {
     const choices = [
       '300 Multiple Choices',
       'choice /parity',
+      'choice /3D',
       'choice /atom/0..f',
       'choice /ISO/A/4/4',
       'choice /ISO/C/4/4',
@@ -140,6 +142,73 @@ const server = http.createServer(async (req, res) => {
       });
       return res.end();
     }
+  }
+
+    // 2b. 3D Algorithmic Instrument: GET /3D or /INSTRUMENT
+  if (pathname === '/3D' || pathname === '/INSTRUMENT') {
+    try {
+      const html = readFileSync('./dali_three_nested.html', 'utf-8');
+      res.writeHead(200, {
+        'Content-Type': 'text/html; charset=utf-8',
+        'X-Parity-Instrument': 'Dali-3D-Unicode18-44.1kHz',
+        'X-Parity-Departure': '218 This is fine',
+      });
+      return res.end(html);
+    } catch (err) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      return res.end('404 dali_three_nested.html not found\n218 This is fine\n');
+    }
+  }
+  // 2c. Gate Proxy/Reflect Claims: GET /GATE or /GATE/wsn
+  if (pathname === '/GATE' || pathname === '/GATE/wsn') {
+    const isWsn = pathname.endsWith('/wsn') || url.searchParams.get('format') === 'wsn';
+    try {
+      const { stdout, stderr } = await runShell('node', isWsn ? ['./gate.mjs', 'wsn'] : ['./gate.mjs']);
+      res.writeHead(200, {
+        'Content-Type': isWsn ? 'text/plain; charset=utf-8' : 'text/vtt; charset=utf-8',
+        'X-Parity-Gate-Summary': (stderr || '').trim(),
+        'X-Parity-Departure': '218 This is fine',
+      });
+      return res.end(stdout);
+    } catch (err) {
+      res.writeHead(422, { 'Content-Type': 'text/plain; charset=utf-8' });
+      return res.end(`422 Gate Claim Mismatch:\n${err.stdout || ''}\n${err.stderr || err.message}\n`);
+    }
+  }
+
+  // 2d. 4-XOR Breadboard Nibble Adder: GET /ADDER/<A:0..15>/<B:0..15>/<CIN:0..1>
+  const adderMatch = pathname.match(/^\/ADDER\/(\d+)\/(\d+)(?:\/([01]))?$/);
+  if (adderMatch) {
+    const a = Number(adderMatch[1]) & 0x0f;
+    const b = Number(adderMatch[2]) & 0x0f;
+    let carry = Number(adderMatch[3] || 0) & 1;
+
+    // 4-stage XOR ripple-carry breadboard circuit (1 nibble = 4 bits)
+    const stages = [];
+    let sumNibble = 0;
+    for (let bit = 0; bit < 4; bit++) {
+      const ai = (a >> bit) & 1;
+      const bi = (b >> bit) & 1;
+      const p  = ai ^ bi;          // Half-adder XOR gate
+      const s  = p ^ carry;        // Full-adder XOR gate (4 XORs across 4 bits!)
+      const cout = (ai & bi) | (carry & p);
+      stages.push({ bit, a: ai, b: bi, cin: carry, xor_p: p, sum: s, cout });
+      sumNibble |= (s << bit);
+      carry = cout;
+    }
+
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'X-Parity-Nibble-Sum': `0x${sumNibble.toString(16).toUpperCase()}`,
+      'X-Parity-Carry-Out': String(carry),
+      'X-Parity-Departure': '218 This is fine',
+    });
+    return res.end(JSON.stringify({
+      circuit: '4-XOR Breadboard Ripple-Carry Nibble Adder',
+      inputs: { a, b, cin: Number(adderMatch[3] || 0) & 1 },
+      outputs: { sum: sumNibble, hex: `0x${sumNibble.toString(16).toUpperCase()}`, cout: carry },
+      stages,
+    }, null, 2));
   }
 
   // 3. Live Multi-Cross Generator: GET /ISO/<SERIES>/<ISO_I>/<N>

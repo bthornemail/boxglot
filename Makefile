@@ -1,5 +1,5 @@
 # ============================================================================
-# BOXGLOT / PARITY ORGAN UNIFIED WORKSPACE MAKEFILE
+# BOXGLOT / PARITY ORGAN — ALGORITHMIC INSTRUMENT & PROOF MAKEFILE
 # ============================================================================
 CC          := gcc
 CLANG       := clang
@@ -7,12 +7,14 @@ COQC        := coqc
 NODE        := node
 PYTHON      := python3
 XMLLINT     := xmllint
+AGG         := agg
+FFMPEG      := ffmpeg
 
 CFLAGS      := -O2 -Wall -Wextra -std=c11 -Iinclude
 BPF_ARCH    := $(shell uname -m | sed 's/x86_64/x86/;s/aarch64/arm64/')
 XDP_CFLAGS  := -O2 -g -target bpf -D__TARGET_ARCH_$(BPF_ARCH) -Iinclude
 
-.PHONY: all coq c-bins xdp test-modem test-cas test-svg check clean
+.PHONY: all coq c-bins xdp test-modem test-cas test-svg test-instrument check play cast clean
 
 all: coq c-bins xdp
 
@@ -69,11 +71,56 @@ test-svg:
 		fi; \
 	fi
 
+# 7. Verify 3D Dali-Cross Unicode 18.0 + 44.1kHz Stereo Instrument bundle
+test-instrument:
+	@test -f dali_three_nested.html
+	@grep -q "StereoSensorVocalizer" dali_three_nested.html
+	@grep -q "44100" dali_three_nested.html
+	@$(NODE) --check http_404_organ.mjs
+	@echo "[OK] Algorithmic Instrument (dali_three_nested.html + /3D) verified"
+
+# 8. Regenerate VTT-locked demo.cast and render even-padded subtitled H.264 MP4
+cast: walkthrough.vtt record_vtt_cast.py
+	$(PYTHON) record_vtt_cast.py walkthrough.vtt demo.cast
+	@if command -v $(AGG) >/dev/null 2>&1; then \
+		$(AGG) demo.cast demo.gif && \
+		echo "[OK] Rendered demo.gif via agg"; \
+	fi
+	@if [ -f demo.gif ] && command -v $(FFMPEG) >/dev/null 2>&1; then \
+		$(FFMPEG) -y -i demo.gif \
+			-vf "pad=ceil(iw/2)*2:ceil(ih/2)*2,subtitles=walkthrough.vtt" \
+			-c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart \
+			demo_subtitled.mp4 && \
+		echo "[OK] Rendered demo_subtitled.mp4"; \
+	fi
+
+# Launch the full live instrument stack (UDP 3221->1681 broker + HTTP :8080/3D)
+play:
+	@echo "=============================================================="
+	@echo " Launching Algorithmic Instrument: http://127.0.0   "
+	@echo " Controls: WASD (Joystick) | Arrows (Cube) | Numpad 1-9 (3x3) "
+	@echo "           Space (Fold/Unfold) | 0-9 (Digital Root Aux)       "
+	@echo "=============================================================="
+	@bash -c 'trap "kill 0" EXIT; $(NODE) broker_3221.mjs & $(NODE) http_404_organ.mjs & wait'
+
 # Run the entire end-to-end verification suite
-check: all test-modem test-cas test-svg
+check: all test-modem test-cas test-svg test-instrument
 	@echo "=========================================="
 	@echo " ALL PARITY ORGAN / BOXGLOT CHECKS PASSED "
 	@echo "=========================================="
 
 clean:
 	rm -f *.vo *.vok *.vos *.glob .*.aux parity_organ_userspace parity_udp_3221_xdp.o
+# Add to .PHONY in Makefile:
+# .PHONY: all coq c-bins xdp test-modem test-cas test-svg test-instrument test-gate check play cast clean
+
+# Verify prove.c (5040/720/120, 65536, 210, 97-5=92) & gate.mjs (Proxy/Reflect WebVTT + WSN)
+test-gate:
+	@if [ -f prove.c ]; then \
+		$(CC) $(CFLAGS) prove.c -o prove && ./prove; \
+	fi
+	@if [ -f gate.mjs ]; then \
+		$(NODE) gate.mjs > /tmp/gate_outcomes.vtt && \
+		$(NODE) gate.mjs wsn > /tmp/gate_grammar.wsn && \
+		echo "[OK] gate.mjs verified (13/13 claims -> WebVTT + WSN)"; \
+	fi
