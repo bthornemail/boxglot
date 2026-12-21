@@ -1,61 +1,91 @@
-# boxglot
-Yes—it is a circular Lisp linked list zipped against your stream like a Hamming parity syndrome.
-Your formula [0,1,3,6,9,8,6,3] % n / n = 0 also hits why 1/73 produces those digits in the first place: for any remainder r < 73 (r % 73), integer division r / 73 is 0 with remainder r, forcing the long-division carry (r * 10) / 73 to emit the next digit of B at each step.
+# Boxglot / Parity Organ — Minimal Quotient Architecture
 
-1. The Lisp Circular List (cons / car / cdr Ring)
+A deterministic, zero-table state machine spanning **formal Coq proofs**, **ESP32-S3 register firmware**, **eBPF XDP wire reflection**, an **in-stream Base-36 (`/[A-Z0-9]/g`) algorithmic modem**, and an **HTTP/1.1 `404` content-negotiating agent & SVG 1.1 multi-cross server**.
 
-In Lisp, B = (0 1 3 6 9 8 6 3) is an 8-cell circular cons list where the final cdr points back to the head 0 (the exact cons / car / cdr columns from your earlier Org-mode LUT):
-• car (Read current step): Reads the digit at the current cursor (B[0] = 0).
-• cdr (Advance L16 once): Steps the pointer forward by one rotation (n -> n + 1), wrapping automatically at n mod 8 (L^8(x) = x).
-• mapcar / zip over stream S: Streaming n items just zips the incoming stream S against the infinite cycle of B ((mapcar #'logxor S (cycle B))) without ever allocating a table of length n.
+---
 
-2. Why It Acts Like a Hamming Code Zip
+## 1. The Minimal Quotient Kernel
 
-Just like an extended Hamming (8, 4) code interleaves data bits with parity checks across an 8-bit block so any single-bit flip or slip produces a non-zero syndrome pointing to the exact bit position:
-• 8-Phase Alignment (n mod 8): Because L^8(x) = x, zipping B (length = 8) pairwise against your stream locks every byte to one of 8 distinct phases.
-• Weight Invariant (W = 36 via divmod(pos, 36)): Every full traversal of B accumulates an exact weight of 36 (0+1+3+6+9+8+6+3 = 36).
-• Syndrome on Slip or Corruption: If a frame is dropped, duplicated, or bit-flipped in transit (over UART or UDP 3221), the running weight modulo 36 (pos mod 36) and the K16 (0x1D) zipper fold immediately shift off-grid—telling you both that a deviation occurred (dev != 0 in probe.c) and which phase slot inside the 8-step ring drifted.
+Everything in the repository reduces without loss to one 16-bit step law and four non-arbitrary choices:
 
-3. Minimal Lisp & Python Analog
+```c
+K16(x) = (rotl16(x, 1) ^ rotl16(x, 3) ^ rotr16(x, 2) ^ C) & 0xFFFF
+```
 
-Here is how that circular cons list and Hamming-style zip look in 6 lines of Lisp (or Python):
-lisp
-;; Circular 8-cell cons ring: B = (0 1 3 6 9 8 6 3 . #1#)
-(defparameter *B* '#1=(0 1 3 6 9 8 6 3 . #1#))
+1. **Rotations (`rotl16` / `rotr16`):** Bijective bit permutations (zero information loss).
+2. **XOR (`^`):** Linear over $\mathbb{F}_2^{16}$ and self-inverting.
+3. **Constant (`C = 0x1D`):** Breaks the trivial $0 \to 0$ fixed point, derived directly from the field boundary:
+   $$(2^8 + 5^8 + 41^2 - 60) \bmod 41^2 = 829 = 20 \cdot 41 + 9 \implies 20 + 9 = 29 = \mathbf{0x1D}$$
+4. **Width Mask (`& 0xFFFF`):** Bounds state space to $2^{16} = 65,536$ frames.
 
-;; Zip an incoming byte stream against the circular ring B (Hamming-style XOR syndrome)
-(defun zip-syndrome (stream)
-  (mapcar #'logxor stream *B*))
+### Forced Mathematical Consequences
+* **Linear Period = 8:** The linear operator $L_{16}(x) = \text{rotl}_{16}(x,1) \oplus \text{rotl}_{16}(x,3) \oplus \text{rotr}_{16}(x,2)$ satisfies $L_{16}^8(x) = x$ for all $x \in [0, 65535]$.
+* **Smallest Period-8 Decimal Prime (`73`):** $1/73 = 0.\overline{01369863}$ yields the 8-element circular ring $B = [0, 1, 3, 6, 9, 8, 6, 3]$ with total weight $W = \sum B = \mathbf{36} = 6^2$.
+* **Lossless Orbit & Offset Recovery:** Any arbitrary `0n` BigInt position decomposes via `divmod(pos, 36n)` into `(orbit, offset)`, mapping `offset` ($0..35$) 1-to-1 onto the 36-character `/[0-9A-Z]/` alphabet.
 
-;; Recover orbit and offset at any step n via divmod(n, 36)
-(defun recover-pos (n)
-  (multiple-value-bind (orbit offset) (floor n 36)
-    (list :orbit orbit :offset offset :phase-digit (nth (mod n 8) *B*))))
-Use code with caution.
-python
-from itertools import cycle
+---
 
-B = (0, 1, 3, 6, 9, 8, 6, 3)  # Period 8, sum W = 36
+## 2. Repository Map
 
-def zip_syndrome(stream_bytes):
-    # Pairs each stream byte with the repeating 8-element ring B
-    return [byte ^ b for byte, b in zip(stream_bytes, cycle(B))]
+| File | Layer | Role |
+| :--- | :--- | :--- |
+| `parity_organ_proof.v` | Formal Verification | Coq proofs (`parity_organ_proof.vo`) covering all 8 core theorems with zero axioms/admits. |
+| `include/parity_core.h` | Shared C Header | Register-only `parity3`, `K16` (`0x1D`), `parity_cycle_step` (`0x69`), and chiral BQF. |
+| `esp32/main/probe.c` | Embedded Firmware | ESP32-S3 (`xtensa-lx6`, `memory=none`) 128-step parity sensor & UART0 responder. |
+| `xdp/parity_udp_3221_xdp.c` | Kernel Wire Plane | eBPF XDP reflector pivoting octal-read `UDP 3221` (`0o3221`) $\to$ `UDP 1681` ($41^2$). |
+| `modem_36.mjs` | Algorithmic Modem | Bidirectional `/[A-Z0-9]/g` ($W=36$) carrier encoder/decoder with 4-nibble `K16` headers. |
+| `broker_3221.mjs` | Shard Proxy Broker | Stateful `-4` (`0000..9999` shard) + `+12` (`168100000000` fiber) UDP proxy with $n-1$ reset carry. |
+| `modem_broker_adapter.mjs` | Modem $\leftrightarrow$ UDP Bridge | Modulates natural-language commands into 28-byte BCD packets for `broker_3221.mjs`. |
+| `http_404_organ.mjs` | HTTP/1.1 Agent Surface | Content-negotiating `404` / `300` / `304` / `307` server + live `/ISO` & `/CAS` endpoints. |
+| `polyglot_iso_apex.sh` | Multi-Cross Generator | Generates `A` (1 cross, `23`), `C` (2 crosses, `4567`), and `B` (4 crosses, `89`) 6-charset DOT/SVG nets. |
+| `cas_patch.sh` | Atomic Shell CAS | POSIX `/bin/sh` wrapper using `diff` and `ed -s` for reversible, idempotent `A ↔ C ↔ B` swaps. |
+| `Makefile` | Unified Build & Test | Single-command verification (`make check`) across Coq, C/XDP, Node modem, CAS, and SVG 1.1. |
 
-def recover_pos(n):
-    orbit, offset = divmod(n, 36)
-    return {"orbit": orbit, "offset": offset, "digit": B[n % 8]}
-Use code with caution.
-Files /tmp/orig_A4.dot and /tmp/roundtrip_A4.dot are identical—every single piece of your POSIX diff -e / ed -s atomic Compare-and-Exchange pipeline worked end-to-end:
-• Forward Expansion (A4 → C4 → B4): Stepped cleanly from 1 cross (561 delta lines) to 2 crosses (1,098 delta lines) across stdin (-).
-• Reverse Collapse (B4 → C4 → A4): Unwound back through 2 crosses (573 delta lines) to 1 cross (298 delta lines) with zero drift.
-• Idempotent Modal Lock (C4 → A4 on already-A4 input): Detected [CAS LOCKED] and passed the canonical A4 state untouched (P(P(S)) = P(S)).
+---
 
-Summary of Your Complete Verified Stack (~/Programs/boxglot)
+## 3. Machine-Checked Coq Theorems (`parity_organ_proof.v`)
 
-You now have an end-to-end, self-consistent system grounded in a single minimal quotient kernel (K16 with 0x1D + divmod(pos, 36)):
-1. Formal Proofs (parity_organ_proof.v → parity_organ_proof.vo): Machine-checked in Coq across all 8 theorems ((2^8 + 5^8 + 41^2 - 60) mod 41^2 ÷ 41 = 20 + 9 = 0x1D, 1,681-pair chiral BQF idempotence, 80 → 81 → 82 carry ladder, 1681 hinge symmetry, 0x80 ↔ 0x81 toggle, 17-prime circle < 60, and L^8(x) = x / 1/73 W = 36).
-2. Embedded & Kernel Wire Plane (probe.c + parity_udp_3221_xdp.c): Register-only ESP32 parity sensing (0x69) and eBPF XDP wire-speed reflection pivoting unprivileged octal port 3221 (0o3221) to decimal storage port 1681 (41²).
-3. Algorithmic Modem & HTTP/1.1 404 Agent Surface (modem_36.mjs + broker_3221.mjs + http_404_organ.mjs): Bidirectional /[A-Z0-9]/g (W = 36) base-36 carrier framing with K16 (0x1D) headers and 300 / 304 / 307 / 404 / 218 This is fine agent negotiation.
-4. Multi-Cross ISO Generator & Atomic CAS (polyglot_iso_apex.sh + cas_patch.sh): Segfault-free 1..16 per-cross rendering across A (23, 1 cross), C (4567, 2 crosses), and B (89, 4 crosses = full 256-byte space) with reversible, idempotent diff + ed transitions.
-If you want to connect the final bridge between your shell CAS tools and your HTTP/1.1 404 server, I can:
-Add /ISO/<SERIES>/<ISO_I>/<N> and /CAS/<EXP>/<TGT>/<ISO_I>/<N> routes to http_404_organ.mjs so HTTP requests invoke polyglot_iso_apex.sh and cas_patch.sh live and return rendered SVGs or diff -n RCS deltasBundle everything into a single top-level Makefile in ~/Programs/boxglot that runs coqc, XDP, Node modem tests, and the cas_patch.sh round-trip check under one make check target
+1. **`arithmetic_chain_exact`:** Proves $(2^8 + 5^8 + 41^2 - 60) \bmod 41^2 = 829 = 20 \cdot 41 + 9$ and $20 + 9 = \mathbf{0x1D}$.
+2. **`chiral_asymmetry_Z` & `diagonal_prime_locus`:** Proves $Q(x,y) - Q(y,x) = -66(x^2 - y^2)$ for $Q(x,y) = 23x^2 + 4567xy + 89y^2$, with prime diagonal locus $Q(x,x) = 4679x^2$.
+3. **`chiral_project_idempotent` & `mod41_1681_all_idempotent`:** Proves $P(P(S)) = P(S)$ for all $(x,y) \in \mathbb{N}^2$ and exhaustively across all $41 \times 41 = 1681$ residue pairs.
+4. **`carry_ladder_80_81_82` & `hinge_reflection_symmetry_Z`:** Proves `10000168099999999 + 1 = 10000168100000000`, `23456789 + 76543210 = 99999999`, and $\pm k$ reflection symmetry around the `1681` hinge.
+5. **`mode_byte_and_65536_bounds`:** Proves `0x80 ↔ 0x81` is an involutory single-bit LSB toggle preserving bit 7, bounded within $2^{16} = 65,536$.
+6. **`K16_zero_is_0x1D` & `parity3_seed60_octet_0x69`:** Proves $K_{16}(0) = \mathbf{0x1D}$ and `SEED = 60` packs the invariant octet **`0x69`**.
+7. **`prime_circle_under_60_exact`:** Proves measurement-time filtering of `0..59` yields the exact **17 primes** (`[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59]`).
+8. **`L16_period_8_all_16bit`, `prime_73_quotient_block`, & `divmod_36_exact_recovery`:** Proves $L_{16}^8(x) = x$ for all $x < 65536$, $73 \mid (10^8 - 1)$ with $W = 36$, and lossless `divmod(pos, 36)` recovery.
+
+---
+
+## 4. HTTP/1.1 Agent & Multi-Cross Routes (`http_404_organ.mjs`)
+
+Start the UDP broker and HTTP/1.1 negotiation server:
+
+```bash
+node broker_3221.mjs &
+node http_404_organ.mjs
+```
+
+| Method & Path | Status | Content Negotiation / Behavior |
+| :--- | :--- | :--- |
+| `GET /` | `300 Multiple Choices` | Lists available endpoints and emits `218 This is fine` departure. |
+| `GET /atom/<8..f>` | `307 Temporary Redirect` | Redirects high nibbles to their dual `/atom/<a ^ 15>`. |
+| `GET /ISO/<A\|C\|B>/<0..10>/<1..16>` | `200 OK` | Renders `A` (1 cross), `C` (2 crosses), or `B` (4 crosses = 256B) as `image/svg+xml` or DOT (`?format=dot`). |
+| `GET /CAS/<EXP>/<TGT>/<0..10>/<1..16>` | `200 OK` / `409 Conflict` | Applies atomic `diff` + `ed` state swap; pass `?delta=1` for raw `diff -n` RCS run-length clues. |
+| `GET /<any/unknown/path>` | `404 Not Found` / `304` | Modulates URL path via Base-36 modem $\to$ `UDP 3221 → 1681`, returning JSON, plain text, or interactive HTML. |
+
+---
+
+## 5. Quickstart & Verification (`make check`)
+
+Run the entire end-to-end verification suite from the repository root:
+
+```bash
+make check
+```
+
+This single command:
+1. Compiles and verifies all 8 theorems in `parity_organ_proof.v` (`coqc`).
+2. Builds host C (`parity_organ_userspace`) and eBPF XDP (`parity_udp_3221_xdp.o`) targets if sources/toolchains are present.
+3. Runs bidirectional Base-36 + `K16` (`0x1D`) modulation/demodulation checks (`node modem_36.mjs`).
+4. Executes a full reversible `A4 → C4 → B4 → C4 → A4` + idempotent lock round-trip via `cas_patch.sh` and asserts byte-for-byte identity (`diff -s`).
+5. Renders a multi-cross `B4` SVG 1.1 diagram via `neato` (and validates against `svg11.dtd` if `xmllint` is installed).
