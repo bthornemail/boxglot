@@ -1,6 +1,7 @@
 # ============================================================================
 # BOXGLOT / PARITY ORGAN — ALGORITHMIC INSTRUMENT & PROOF MAKEFILE
 # ============================================================================
+SHELL		:= /bin/bash
 CC          := gcc
 CLANG       := clang
 COQC        := coqc
