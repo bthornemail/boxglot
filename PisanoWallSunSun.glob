@@ -1,0 +1,66 @@
+DIGEST 0fcffe1a2d76e76b865616cceb2ae168
+FPisanoWallSunSun
+R109:113 Coq.Arith.Arith <> <> lib
+R115:120 Coq.NArith.NArith <> <> lib
+R122:125 Coq.Lists.List <> <> lib
+R127:129 Coq.micromega.Lia <> <> lib
+R139:151 Coq.Lists.List ListNotations <> mod
+def 185:191 <> fib_mod
+R198:200 Coq.Init.Datatypes <> nat ind
+binder 194:194 <> n:1
+R208:208 Coq.Numbers.BinNums <> N ind
+binder 204:204 <> m:2
+R214:216 Coq.Init.Datatypes <> ::type_scope:x_'*'_x not
+R213:213 Coq.Numbers.BinNums <> N ind
+R217:217 Coq.Numbers.BinNums <> N ind
+R230:230 PisanoWallSunSun <> n:1 var
+R250:250 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R252:253 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R261:261 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R255:259 Coq.NArith.BinNat <> ::N_scope:x_'mod'_x not
+R260:260 PisanoWallSunSun <> m:2 var
+R267:267 Coq.Init.Datatypes <> S constr
+R295:301 PisanoWallSunSun <> fib_mod:3 def
+R305:305 PisanoWallSunSun <> m:2 var
+R285:285 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R287:288 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R290:290 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R316:316 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R318:319 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R333:333 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R320:320 Coq.NArith.BinNat <> ::N_scope:x_'mod'_x not
+R326:331 Coq.NArith.BinNat <> ::N_scope:x_'mod'_x not
+R322:324 Coq.NArith.BinNat <> ::N_scope:x_'+'_x not
+R332:332 PisanoWallSunSun <> m:2 var
+def 354:362 <> fib_n_mod
+R369:371 Coq.Init.Datatypes <> nat ind
+binder 365:365 <> n:5
+R379:379 Coq.Numbers.BinNums <> N ind
+binder 375:375 <> m:6
+R384:384 Coq.Numbers.BinNums <> N ind
+R389:391 Coq.Init.Datatypes <> fst def
+R394:400 PisanoWallSunSun <> fib_mod def
+R402:402 PisanoWallSunSun <> n:5 var
+R404:404 PisanoWallSunSun <> m:6 var
+prf 417:448 <> pisano_41_and_1681_carry_residue
+R530:535 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R526:528 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R511:519 PisanoWallSunSun <> fib_n_mod def
+R555:650 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R551:553 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R536:544 PisanoWallSunSun <> fib_n_mod def
+R675:680 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R668:670 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R651:659 PisanoWallSunSun <> fib_n_mod def
+R695:700 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R685:687 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R690:692 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R721:788 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R712:714 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R705:707 Coq.NArith.BinNat <> ::N_scope:x_'-'_x not
+R716:718 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R812:817 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R808:810 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R789:797 PisanoWallSunSun <> fib_n_mod def
+R837:839 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R818:826 PisanoWallSunSun <> fib_n_mod def

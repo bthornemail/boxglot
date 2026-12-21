@@ -124,3 +124,12 @@ test-gate:
 		$(NODE) gate.mjs wsn > /tmp/gate_grammar.wsn && \
 		echo "[OK] gate.mjs verified (13/13 claims -> WebVTT + WSN)"; \
 	fi
+# Inside Makefile:
+coq: parity_organ_proof.vo TrumpReduction.vo
+
+TrumpReduction.vo: TrumpReduction.v
+	$(COQC) TrumpReduction.v
+	@echo "[OK] Coq trump & 270-degree closure verified: TrumpReduction.vo"
+
+test-trump:
+	$(NODE) trump_atomic_gate.mjs

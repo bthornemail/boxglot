@@ -1,0 +1,65 @@
+DIGEST 97f54f1db4a3c31deb9d8a666febc328
+FTrumpReduction
+R121:125 Coq.Arith.Arith <> <> lib
+R127:132 Coq.NArith.NArith <> <> lib
+R134:139 Coq.ZArith.ZArith <> <> lib
+R141:143 Coq.micromega.Lia <> <> lib
+prf 155:175 <> trump_reduction_exact
+R192:197 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R187:189 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R181:184 Coq.Arith.Factorial <> fact def
+R218:223 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R213:215 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R204:206 Coq.Init.Peano <> ::nat_scope:x_'*'_x not
+R198:201 Coq.Arith.Factorial <> fact def
+R207:210 Coq.Arith.Factorial <> fact def
+R252:257 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R230:232 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R224:227 Coq.Arith.Factorial <> fact def
+R248:250 Coq.Init.Peano <> ::nat_scope:x_'*'_x not
+R239:241 Coq.Init.Peano <> ::nat_scope:x_'*'_x not
+R233:236 Coq.Arith.Factorial <> fact def
+R242:245 Coq.Arith.Factorial <> fact def
+R263:265 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R259:261 Coq.Init.Peano <> ::nat_scope:x_'+'_x not
+prf 319:345 <> precedence_octal_boundaries
+R362:367 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R357:359 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R353:355 Coq.Init.Peano <> ::nat_scope:x_'+'_x not
+R382:387 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R370:372 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R378:380 Coq.Init.Peano <> ::nat_scope:x_'-'_x not
+R374:376 Coq.Arith.PeanoNat <> ::nat_scope:x_'^'_x not
+R401:406 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R395:397 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R391:393 Coq.Init.Peano <> ::nat_scope:x_'+'_x not
+R422:427 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R410:412 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R418:420 Coq.Init.Peano <> ::nat_scope:x_'-'_x not
+R414:416 Coq.Arith.PeanoNat <> ::nat_scope:x_'^'_x not
+R436:438 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R431:433 Coq.Init.Peano <> ::nat_scope:x_'-'_x not
+prf 493:523 <> rotation_270_four_round_closure
+R546:551 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R536:538 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R530:532 Coq.Init.Peano <> ::nat_scope:x_'*'_x not
+R540:542 Coq.Init.Peano <> ::nat_scope:x_'*'_x not
+R575:580 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R569:571 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R552:552 Coq.Arith.PeanoNat <> ::nat_scope:x_'mod'_x not
+R560:565 Coq.Arith.PeanoNat <> ::nat_scope:x_'mod'_x not
+R556:558 Coq.Init.Peano <> ::nat_scope:x_'*'_x not
+R604:609 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R598:600 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R581:581 Coq.Arith.PeanoNat <> ::nat_scope:x_'mod'_x not
+R589:594 Coq.Arith.PeanoNat <> ::nat_scope:x_'mod'_x not
+R585:587 Coq.Init.Peano <> ::nat_scope:x_'*'_x not
+R632:637 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R627:629 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R610:610 Coq.Arith.PeanoNat <> ::nat_scope:x_'mod'_x not
+R618:623 Coq.Arith.PeanoNat <> ::nat_scope:x_'mod'_x not
+R614:616 Coq.Init.Peano <> ::nat_scope:x_'*'_x not
+R655:657 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R638:638 Coq.Arith.PeanoNat <> ::nat_scope:x_'mod'_x not
+R646:651 Coq.Arith.PeanoNat <> ::nat_scope:x_'mod'_x not
+R642:644 Coq.Init.Peano <> ::nat_scope:x_'*'_x not
