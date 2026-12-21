@@ -1,0 +1,98 @@
+graph PolyglotBase {
+    layout=neato
+    charset="UTF-8"
+    dpi=72
+    size="16.5,11.7!"
+    page="16.5,11.7"
+    splines=true
+    node [shape=box, style=filled, width=1.0, height=1.0, fixedsize=true, fontsize=8, fontname="DejaVu Sans Mono"]
+    "MODEL_Legend" [shape=note, width=5.2, height=1.25, fillcolor="#FFFBE6", pos="0,5.30!", label="ALGORITHMIC BASE MODEL | N=2 | base=0x00 | head=B\nA_i:7bit/1p  B_i:8bit/2p  C_i:16bit/4p | unit=72u\nINDEX_f=(COL_i<<4)|ROW_i | C0/GL/C1/GR | UTF8:1/2/3/4B"]
+    "NW_1" [shape=circle, width=0.55, label="NW\nCW", fillcolor="#F4F4F4", pos="-7.70,5.30!"]
+    "NW_2" [shape=circle, width=0.55, label="NW\nCCW", fillcolor="#DCDCDC", pos="-6.50,4.45!"]
+    "NW_1":se -- "NW_2":nw [penwidth=2.2, color="#222222"]
+    "NE_1" [shape=circle, width=0.55, label="NE\nCW", fillcolor="#F4F4F4", pos="6.50,4.45!"]
+    "NE_2" [shape=circle, width=0.55, label="NE\nCCW", fillcolor="#DCDCDC", pos="7.70,5.30!"]
+    "NE_1":ne -- "NE_2":sw [penwidth=2.2, color="#222222"]
+    "SW_1" [shape=circle, width=0.55, label="SW\nCW", fillcolor="#F4F4F4", pos="-7.70,-5.30!"]
+    "SW_2" [shape=circle, width=0.55, label="SW\nCCW", fillcolor="#DCDCDC", pos="-6.50,-4.45!"]
+    "SW_1":ne -- "SW_2":sw [penwidth=2.2, color="#222222"]
+    "SE_1" [shape=circle, width=0.55, label="SE\nCW", fillcolor="#F4F4F4", pos="6.50,-4.45!"]
+    "SE_2" [shape=circle, width=0.55, label="SE\nCCW", fillcolor="#DCDCDC", pos="7.70,-5.30!"]
+    "SE_1":se -- "SE_2":nw [penwidth=2.2, color="#222222"]
+    "NW_1":e -- "NE_2":w [style=dashed, color="#888888", label="C_i North / Head: NRCS||UNICODE"]
+    "NE_2":s -- "SE_2":n [style=dashed, color="#888888", label="C_i East"]
+    "SE_2":w -- "SW_1":e [style=dashed, color="#888888", label="C_i South / Tail: 437,646,869,960 || C0,C1"]
+    "SW_1":n -- "NW_1":s [style=dashed, color="#888888", label="C_i West"]
+
+    // Face Uu (2x2) block(1,0) first=(COL 0,ROW 0)
+    "U_0_0" [label="Uu0,0", fillcolor="#FFFFFF", fontcolor="black", pos="-1.5,2.5!"]
+    "U_0_0":e -- "U_0_1":w
+    "U_0_0":s -- "U_1_0":n
+    "U_0_1" [label="Uu0,1", fillcolor="#FFFFFF", fontcolor="black", pos="-0.5,2.5!"]
+    "U_0_1":s -- "U_1_1":n
+    "U_1_0" [label="Uu1,0", fillcolor="#FFFFFF", fontcolor="black", pos="-1.5,1.5!"]
+    "U_1_0":e -- "U_1_1":w
+    "U_1_1" [label="Uu1,1", fillcolor="#FFFFFF", fontcolor="black", pos="-0.5,1.5!"]
+
+    // Face Ll (2x2) block(0,1) first=(COL 0,ROW 0)
+    "L_0_0" [label="Ll0,0", fillcolor="#FF5800", fontcolor="black", pos="-3.5,0.5!"]
+    "L_0_0":e -- "L_0_1":w
+    "L_0_0":s -- "L_1_0":n
+    "L_0_1" [label="Ll0,1", fillcolor="#FF5800", fontcolor="black", pos="-2.5,0.5!"]
+    "L_0_1":s -- "L_1_1":n
+    "L_1_0" [label="Ll1,0", fillcolor="#FF5800", fontcolor="black", pos="-3.5,-0.5!"]
+    "L_1_0":e -- "L_1_1":w
+    "L_1_1" [label="Ll1,1", fillcolor="#FF5800", fontcolor="black", pos="-2.5,-0.5!"]
+
+    // Face Ff (2x2) block(1,1) first=(COL 0,ROW 0)
+    "F_0_0" [label="Ff0,0", fillcolor="#009B48", fontcolor="white", pos="-1.5,0.5!"]
+    "F_0_0":e -- "F_0_1":w
+    "F_0_0":s -- "F_1_0":n
+    "F_0_1" [label="Ff0,1", fillcolor="#009B48", fontcolor="white", pos="-0.5,0.5!"]
+    "F_0_1":s -- "F_1_1":n
+    "F_1_0" [label="Ff1,0", fillcolor="#009B48", fontcolor="white", pos="-1.5,-0.5!"]
+    "F_1_0":e -- "F_1_1":w
+    "F_1_1" [label="Ff1,1", fillcolor="#009B48", fontcolor="white", pos="-0.5,-0.5!"]
+
+    // Face Rr (2x2) block(2,1) first=(COL 0,ROW 0)
+    "R_0_0" [label="Rr0,0", fillcolor="#B71234", fontcolor="white", pos="0.5,0.5!"]
+    "R_0_0":e -- "R_0_1":w
+    "R_0_0":s -- "R_1_0":n
+    "R_0_1" [label="Rr0,1", fillcolor="#B71234", fontcolor="white", pos="1.5,0.5!"]
+    "R_0_1":s -- "R_1_1":n
+    "R_1_0" [label="Rr1,0", fillcolor="#B71234", fontcolor="white", pos="0.5,-0.5!"]
+    "R_1_0":e -- "R_1_1":w
+    "R_1_1" [label="Rr1,1", fillcolor="#B71234", fontcolor="white", pos="1.5,-0.5!"]
+
+    // Face Bb (2x2) block(3,1) first=(COL 0,ROW 0)
+    "B_0_0" [label="Bb0,0", fillcolor="#0046AD", fontcolor="white", pos="2.5,0.5!"]
+    "B_0_0":e -- "B_0_1":w
+    "B_0_0":s -- "B_1_0":n
+    "B_0_1" [label="Bb0,1", fillcolor="#0046AD", fontcolor="white", pos="3.5,0.5!"]
+    "B_0_1":s -- "B_1_1":n
+    "B_1_0" [label="Bb1,0", fillcolor="#0046AD", fontcolor="white", pos="2.5,-0.5!"]
+    "B_1_0":e -- "B_1_1":w
+    "B_1_1" [label="Bb1,1", fillcolor="#0046AD", fontcolor="white", pos="3.5,-0.5!"]
+
+    // Face Dd (2x2) block(1,2) first=(COL 0,ROW 0)
+    "D_0_0" [label="Dd0,0", fillcolor="#FFD500", fontcolor="black", pos="-1.5,-1.5!"]
+    "D_0_0":e -- "D_0_1":w
+    "D_0_0":s -- "D_1_0":n
+    "D_0_1" [label="Dd0,1", fillcolor="#FFD500", fontcolor="black", pos="-0.5,-1.5!"]
+    "D_0_1":s -- "D_1_1":n
+    "D_1_0" [label="Dd1,0", fillcolor="#FFD500", fontcolor="black", pos="-1.5,-2.5!"]
+    "D_1_0":e -- "D_1_1":w
+    "D_1_1" [label="Dd1,1", fillcolor="#FFD500", fontcolor="black", pos="-0.5,-2.5!"]
+
+    // Inter-face folding seams
+    "U_1_0":s -- "F_0_0":n [style=dashed, color="#555555"]
+    "F_1_0":s -- "D_0_0":n [style=dashed, color="#555555"]
+    "L_0_1":e -- "F_0_0":w [style=dashed, color="#555555"]
+    "F_0_1":e -- "R_0_0":w [style=dashed, color="#555555"]
+    "R_0_1":e -- "B_0_0":w [style=dashed, color="#555555"]
+    "U_1_1":s -- "F_0_1":n [style=dashed, color="#555555"]
+    "F_1_1":s -- "D_0_1":n [style=dashed, color="#555555"]
+    "L_1_1":e -- "F_1_0":w [style=dashed, color="#555555"]
+    "F_1_1":e -- "R_1_0":w [style=dashed, color="#555555"]
+    "R_1_1":e -- "B_1_0":w [style=dashed, color="#555555"]
+}

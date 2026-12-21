@@ -1,0 +1,882 @@
+DIGEST 41354fbd61ce4698e96721bdc1bcb51a
+Fparity_organ_proof
+R828:844 Coq.NArith.NArith <> <> lib
+R862:878 Coq.ZArith.ZArith <> <> lib
+R896:908 Coq.Bool.Bool <> <> lib
+R926:939 Coq.Lists.List <> <> lib
+R957:973 Coq.micromega.Lia <> <> lib
+R983:995 Coq.Lists.List ListNotations <> mod
+def 1275:1287 <> raw_field_sum
+R1291:1291 Coq.Numbers.BinNums <> N ind
+R1305:1307 Coq.NArith.BinNat <> ::N_scope:x_'+'_x not
+R1299:1301 Coq.NArith.BinNat <> ::N_scope:x_'+'_x not
+R1297:1297 Coq.NArith.BinNat <> ::N_scope:x_'^'_x not
+R1303:1303 Coq.NArith.BinNat <> ::N_scope:x_'^'_x not
+R1310:1310 Coq.NArith.BinNat <> ::N_scope:x_'^'_x not
+def 1325:1337 <> seed_60_field
+R1341:1341 Coq.Numbers.BinNums <> N ind
+R1359:1361 Coq.NArith.BinNat <> ::N_scope:x_'-'_x not
+R1346:1358 parity_organ_proof <> raw_field_sum def
+def 1377:1387 <> frame_41_sq
+R1393:1393 Coq.Numbers.BinNums <> N ind
+R1400:1400 Coq.NArith.BinNat <> ::N_scope:x_'^'_x not
+def 1415:1427 <> dist_mod_1681
+R1431:1431 Coq.Numbers.BinNums <> N ind
+R1449:1453 Coq.NArith.BinNat <> ::N_scope:x_'mod'_x not
+R1436:1448 parity_organ_proof <> seed_60_field def
+R1454:1464 parity_organ_proof <> frame_41_sq def
+def 1478:1489 <> write_addr_d
+R1494:1494 Coq.Numbers.BinNums <> N ind
+R1512:1514 Coq.NArith.BinNat <> ::N_scope:x_'/'_x not
+R1499:1511 parity_organ_proof <> dist_mod_1681 def
+def 1530:1542 <> read_offset_r
+R1546:1546 Coq.Numbers.BinNums <> N ind
+R1564:1568 Coq.NArith.BinNat <> ::N_scope:x_'mod'_x not
+R1551:1563 parity_organ_proof <> dist_mod_1681 def
+def 1584:1596 <> delta_carry_c
+R1600:1600 Coq.Numbers.BinNums <> N ind
+R1617:1619 Coq.NArith.BinNat <> ::N_scope:x_'+'_x not
+R1605:1616 parity_organ_proof <> write_addr_d def
+R1620:1632 parity_organ_proof <> read_offset_r def
+prf 1644:1665 <> arithmetic_chain_exact
+R1693:1698 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R1684:1686 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R1671:1683 parity_organ_proof <> raw_field_sum def
+R1734:1739 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R1728:1730 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R1712:1716 Coq.NArith.BinNat <> ::N_scope:x_'mod'_x not
+R1699:1711 parity_organ_proof <> raw_field_sum def
+R1717:1727 parity_organ_proof <> frame_41_sq def
+R1771:1776 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R1765:1767 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R1740:1740 Coq.NArith.BinNat <> ::N_scope:x_'+'_x not
+R1749:1753 Coq.NArith.BinNat <> ::N_scope:x_'+'_x not
+R1764:1764 Coq.NArith.BinNat <> ::N_scope:x_'+'_x not
+R1744:1746 Coq.NArith.BinNat <> ::N_scope:x_'/'_x not
+R1757:1761 Coq.NArith.BinNat <> ::N_scope:x_'mod'_x not
+R1769:1769 Coq.NArith.BinNat <> ::N_scope:x_'^'_x not
+R1799:1804 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R1790:1792 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R1777:1789 parity_organ_proof <> seed_60_field def
+R1825:1830 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R1816:1820 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R1805:1815 parity_organ_proof <> frame_41_sq def
+R1850:1855 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R1844:1846 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R1831:1843 parity_organ_proof <> dist_mod_1681 def
+R1874:1879 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R1868:1871 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R1856:1867 parity_organ_proof <> write_addr_d def
+R1897:1902 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R1893:1895 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R1880:1892 parity_organ_proof <> read_offset_r def
+R1921:1926 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R1916:1918 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R1903:1915 parity_organ_proof <> delta_carry_c def
+R1940:1942 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R1927:1939 parity_organ_proof <> delta_carry_c def
+def 2259:2266 <> Q_chiral
+R2275:2275 Coq.Numbers.BinNums <> N ind
+binder 2269:2269 <> x:1
+binder 2271:2271 <> y:2
+R2280:2280 Coq.Numbers.BinNums <> N ind
+R2312:2314 Coq.NArith.BinNat <> ::N_scope:x_'+'_x not
+R2297:2299 Coq.NArith.BinNat <> ::N_scope:x_'+'_x not
+R2293:2295 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R2289:2291 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R2292:2292 parity_organ_proof <> x:1 var
+R2296:2296 parity_organ_proof <> x:1 var
+R2308:2310 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R2304:2306 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R2307:2307 parity_organ_proof <> x:1 var
+R2311:2311 parity_organ_proof <> y:2 var
+R2321:2323 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R2317:2319 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R2320:2320 parity_organ_proof <> y:2 var
+R2324:2324 parity_organ_proof <> y:2 var
+prf 2334:2353 <> diagonal_prime_locus
+R2368:2368 Coq.Numbers.BinNums <> N ind
+binder 2364:2364 <> x:3
+R2385:2387 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R2373:2380 parity_organ_proof <> Q_chiral def
+R2382:2382 parity_organ_proof <> x:3 var
+R2384:2384 parity_organ_proof <> x:3 var
+R2392:2395 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R2401:2401 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R2397:2399 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R2396:2396 parity_organ_proof <> x:3 var
+R2400:2400 parity_organ_proof <> x:3 var
+R2429:2436 parity_organ_proof <> Q_chiral def
+prf 2456:2480 <> origin_global_fixed_point
+R2498:2500 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R2486:2493 parity_organ_proof <> Q_chiral def
+def 2555:2564 <> Q_chiral_Z
+R2573:2573 Coq.Numbers.BinNums <> Z ind
+binder 2567:2567 <> x:4
+binder 2569:2569 <> y:5
+R2578:2578 Coq.Numbers.BinNums <> Z ind
+R2611:2613 Coq.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R2596:2598 Coq.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R2592:2594 Coq.ZArith.BinInt <> ::Z_scope:x_'*'_x not
+R2588:2590 Coq.ZArith.BinInt <> ::Z_scope:x_'*'_x not
+R2591:2591 parity_organ_proof <> x:4 var
+R2595:2595 parity_organ_proof <> x:4 var
+R2607:2609 Coq.ZArith.BinInt <> ::Z_scope:x_'*'_x not
+R2603:2605 Coq.ZArith.BinInt <> ::Z_scope:x_'*'_x not
+R2606:2606 parity_organ_proof <> x:4 var
+R2610:2610 parity_organ_proof <> y:5 var
+R2620:2622 Coq.ZArith.BinInt <> ::Z_scope:x_'*'_x not
+R2616:2618 Coq.ZArith.BinInt <> ::Z_scope:x_'*'_x not
+R2619:2619 parity_organ_proof <> y:5 var
+R2623:2623 parity_organ_proof <> y:5 var
+prf 2638:2655 <> chiral_asymmetry_Z
+R2672:2672 Coq.Numbers.BinNums <> Z ind
+binder 2666:2666 <> x:6
+binder 2668:2668 <> y:7
+R2709:2711 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R2692:2694 Coq.ZArith.BinInt <> ::Z_scope:x_'-'_x not
+R2678:2687 parity_organ_proof <> Q_chiral_Z def
+R2689:2689 parity_organ_proof <> x:6 var
+R2691:2691 parity_organ_proof <> y:7 var
+R2695:2704 parity_organ_proof <> Q_chiral_Z def
+R2706:2706 parity_organ_proof <> y:7 var
+R2708:2708 parity_organ_proof <> x:6 var
+R2715:2718 Coq.ZArith.BinInt <> ::Z_scope:x_'*'_x not
+R2732:2732 Coq.ZArith.BinInt <> ::Z_scope:x_'*'_x not
+R2724:2726 Coq.ZArith.BinInt <> ::Z_scope:x_'-'_x not
+R2720:2722 Coq.ZArith.BinInt <> ::Z_scope:x_'*'_x not
+R2719:2719 parity_organ_proof <> x:6 var
+R2723:2723 parity_organ_proof <> x:6 var
+R2728:2730 Coq.ZArith.BinInt <> ::Z_scope:x_'*'_x not
+R2727:2727 parity_organ_proof <> y:7 var
+R2731:2731 parity_organ_proof <> y:7 var
+R2766:2775 parity_organ_proof <> Q_chiral_Z def
+def 3044:3056 <> chiral_parity
+R3065:3065 Coq.Numbers.BinNums <> N ind
+binder 3059:3059 <> x:8
+binder 3061:3061 <> y:9
+R3070:3070 Coq.Numbers.BinNums <> N ind
+R3081:3084 Coq.NArith.BinNat <> ::N_scope:x_'<?'_x not
+R3080:3080 parity_organ_proof <> x:8 var
+R3085:3085 parity_organ_proof <> y:9 var
+def 3114:3126 <> vanishing_key
+R3135:3135 Coq.Numbers.BinNums <> N ind
+binder 3129:3129 <> x:10
+binder 3131:3131 <> y:11
+R3140:3140 Coq.Numbers.BinNums <> N ind
+R3151:3154 Coq.NArith.BinNat <> ::N_scope:x_'<?'_x not
+R3150:3150 parity_organ_proof <> x:10 var
+R3155:3155 parity_organ_proof <> y:11 var
+R3162:3167 Coq.NArith.BinNat N lxor def
+R3170:3177 parity_organ_proof <> Q_chiral def
+R3179:3179 parity_organ_proof <> x:10 var
+R3181:3181 parity_organ_proof <> y:11 var
+R3185:3192 parity_organ_proof <> Q_chiral def
+R3194:3194 parity_organ_proof <> y:11 var
+R3196:3196 parity_organ_proof <> x:10 var
+def 3219:3230 <> canon_coords
+R3239:3239 Coq.Numbers.BinNums <> N ind
+binder 3233:3233 <> x:12
+binder 3235:3235 <> y:13
+R3245:3247 Coq.Init.Datatypes <> ::type_scope:x_'*'_x not
+R3244:3244 Coq.Numbers.BinNums <> N ind
+R3248:3248 Coq.Numbers.BinNums <> N ind
+R3259:3262 Coq.NArith.BinNat <> ::N_scope:x_'<?'_x not
+R3258:3258 parity_organ_proof <> x:12 var
+R3263:3263 parity_organ_proof <> y:13 var
+R3282:3282 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3284:3285 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3287:3287 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3283:3283 parity_organ_proof <> x:12 var
+R3286:3286 parity_organ_proof <> y:13 var
+R3270:3270 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3272:3273 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3275:3275 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3271:3271 parity_organ_proof <> y:13 var
+R3274:3274 parity_organ_proof <> x:12 var
+def 3302:3315 <> chiral_project
+R3324:3324 Coq.Numbers.BinNums <> N ind
+binder 3318:3318 <> x:14
+binder 3320:3320 <> y:15
+R3340:3342 Coq.Init.Datatypes <> ::type_scope:x_'*'_x not
+R3329:3329 Coq.Init.Datatypes <> ::type_scope:x_'*'_x not
+R3335:3338 Coq.Init.Datatypes <> ::type_scope:x_'*'_x not
+R3331:3333 Coq.Init.Datatypes <> ::type_scope:x_'*'_x not
+R3330:3330 Coq.Numbers.BinNums <> N ind
+R3334:3334 Coq.Numbers.BinNums <> N ind
+R3339:3339 Coq.Numbers.BinNums <> N ind
+R3343:3343 Coq.Numbers.BinNums <> N ind
+R3367:3378 parity_organ_proof <> canon_coords def
+R3380:3380 parity_organ_proof <> x:14 var
+R3382:3382 parity_organ_proof <> y:15 var
+R3355:3355 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3358:3359 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3362:3362 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3389:3389 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3392:3393 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3396:3397 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3412:3413 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3431:3431 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3398:3405 parity_organ_proof <> Q_chiral def
+R3414:3426 parity_organ_proof <> vanishing_key def
+R3428:3428 parity_organ_proof <> x:14 var
+R3430:3430 parity_organ_proof <> y:15 var
+prf 3441:3460 <> canon_coords_ordered
+R3483:3483 Coq.Numbers.BinNums <> N ind
+binder 3471:3471 <> x:16
+binder 3473:3473 <> y:17
+binder 3475:3476 <> cx:18
+binder 3478:3479 <> cy:19
+R3515:3518 Coq.Init.Logic <> ::type_scope:x_'->'_x not
+R3504:3506 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R3488:3499 parity_organ_proof <> canon_coords def
+R3501:3501 parity_organ_proof <> x:16 var
+R3503:3503 parity_organ_proof <> y:17 var
+R3507:3507 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3510:3511 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3514:3514 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3508:3509 parity_organ_proof <> cx:18 var
+R3512:3513 parity_organ_proof <> cy:19 var
+R3521:3524 Coq.NArith.BinNat <> ::N_scope:x_'<='_x not
+R3519:3520 parity_organ_proof <> cy:19 var
+R3525:3526 parity_organ_proof <> cx:18 var
+R3567:3578 parity_organ_proof <> canon_coords def
+R3599:3602 Coq.NArith.BinNat <> ::N_scope:x_'<?'_x not
+R3599:3602 Coq.NArith.BinNat <> ::N_scope:x_'<?'_x not
+R3654:3661 Coq.NArith.BinNat N ltb_lt thm
+R3654:3661 Coq.NArith.BinNat N ltb_lt thm
+R3715:3722 Coq.NArith.BinNat N ltb_ge thm
+R3715:3722 Coq.NArith.BinNat N ltb_ge thm
+prf 3751:3775 <> chiral_project_idempotent
+R3792:3792 Coq.Numbers.BinNums <> N ind
+binder 3786:3786 <> x:20
+binder 3788:3788 <> y:21
+R3822:3835 parity_organ_proof <> chiral_project def
+R3837:3837 parity_organ_proof <> x:20 var
+R3839:3839 parity_organ_proof <> y:21 var
+R3802:3802 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3805:3806 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3809:3810 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3814:3815 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3817:3817 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3866:3868 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R3846:3859 parity_organ_proof <> chiral_project def
+R3869:3869 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3872:3873 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3876:3877 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3881:3882 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3884:3884 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3917:3930 parity_organ_proof <> chiral_project def
+R3945:3956 parity_organ_proof <> canon_coords def
+R3945:3956 parity_organ_proof <> canon_coords def
+R4003:4006 Coq.NArith.BinNat <> ::N_scope:x_'<='_x not
+R4022:4041 parity_organ_proof <> canon_coords_ordered thm
+R4003:4006 Coq.NArith.BinNat <> ::N_scope:x_'<='_x not
+R4022:4041 parity_organ_proof <> canon_coords_ordered thm
+R4073:4073 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R4082:4085 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R4076:4079 Coq.NArith.BinNat <> ::N_scope:x_'<?'_x not
+R4086:4090 Coq.Init.Datatypes <> false constr
+R4103:4110 Coq.NArith.BinNat N ltb_ge thm
+R4073:4073 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R4082:4085 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R4076:4079 Coq.NArith.BinNat <> ::N_scope:x_'<?'_x not
+R4086:4090 Coq.Init.Datatypes <> false constr
+R4103:4110 Coq.NArith.BinNat N ltb_ge thm
+R4135:4146 parity_organ_proof <> canon_coords def
+R4149:4161 parity_organ_proof <> vanishing_key def
+def 4209:4229 <> check_pair_idempotent
+R4238:4238 Coq.Numbers.BinNums <> N ind
+binder 4232:4232 <> x:22
+binder 4234:4234 <> y:23
+R4243:4246 Coq.Init.Datatypes <> bool ind
+R4279:4292 parity_organ_proof <> chiral_project def
+R4294:4294 parity_organ_proof <> x:22 var
+R4296:4296 parity_organ_proof <> y:23 var
+R4258:4258 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R4262:4263 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R4267:4268 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R4271:4272 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R4274:4274 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R4330:4343 parity_organ_proof <> chiral_project def
+R4308:4308 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R4312:4313 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R4317:4318 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R4321:4322 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R4325:4325 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R4400:4404 Coq.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R4412:4412 Coq.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R4386:4390 Coq.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R4399:4399 Coq.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R4358:4358 Coq.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R4369:4374 Coq.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R4385:4385 Coq.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R4362:4365 Coq.NArith.BinNat <> ::N_scope:x_'=?'_x not
+R4378:4381 Coq.NArith.BinNat <> ::N_scope:x_'=?'_x not
+R4393:4396 Coq.NArith.BinNat <> ::N_scope:x_'=?'_x not
+R4407:4410 Coq.NArith.BinNat <> ::N_scope:x_'=?'_x not
+def 4427:4440 <> check_all_1681
+R4444:4447 Coq.Init.Datatypes <> bool ind
+R4469:4471 Coq.Lists.List <> map def
+R4483:4485 Coq.Lists.List <> seq def
+R4473:4480 Coq.NArith.BinNat N of_nat def
+binder 4458:4464 <> range41:24
+R4498:4504 Coq.Lists.List <> forallb def
+R4570:4576 parity_organ_proof <> range41:24 var
+binder 4511:4511 <> x:25
+R4516:4522 Coq.Lists.List <> forallb def
+R4561:4567 parity_organ_proof <> range41:24 var
+binder 4529:4529 <> y:26
+R4534:4554 parity_organ_proof <> check_pair_idempotent def
+R4556:4556 parity_organ_proof <> x:25 var
+R4558:4558 parity_organ_proof <> y:26 var
+prf 4588:4612 <> mod41_1681_all_idempotent
+R4632:4634 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R4618:4631 parity_organ_proof <> check_all_1681 def
+R4635:4638 Coq.Init.Datatypes <> true constr
+def 4936:4950 <> sentinel_80_lim
+R4956:4956 Coq.Numbers.BinNums <> N ind
+def 4991:5007 <> sentinel_81_hinge
+R5011:5011 Coq.Numbers.BinNums <> N ind
+def 5046:5062 <> sentinel_81_prime
+R5066:5066 Coq.Numbers.BinNums <> N ind
+def 5101:5116 <> sentinel_82_ceil
+R5121:5121 Coq.Numbers.BinNums <> N ind
+def 5156:5171 <> prefix_stride_12
+R5176:5176 Coq.Numbers.BinNums <> N ind
+prf 5205:5225 <> carry_ladder_80_81_82
+R5270:5275 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R5250:5252 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R5246:5248 Coq.NArith.BinNat <> ::N_scope:x_'+'_x not
+R5231:5245 parity_organ_proof <> sentinel_80_lim def
+R5253:5269 parity_organ_proof <> sentinel_81_hinge def
+R5324:5329 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R5304:5306 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R5293:5295 Coq.NArith.BinNat <> ::N_scope:x_'+'_x not
+R5276:5292 parity_organ_proof <> sentinel_81_hinge def
+R5307:5323 parity_organ_proof <> sentinel_81_prime def
+R5377:5382 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R5358:5360 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R5347:5349 Coq.NArith.BinNat <> ::N_scope:x_'+'_x not
+R5330:5346 parity_organ_proof <> sentinel_81_prime def
+R5361:5376 parity_organ_proof <> sentinel_82_ceil def
+R5426:5431 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R5419:5421 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R5399:5401 Coq.NArith.BinNat <> ::N_scope:x_'-'_x not
+R5383:5398 parity_organ_proof <> sentinel_82_ceil def
+R5402:5418 parity_organ_proof <> sentinel_81_hinge def
+R5424:5424 Coq.NArith.BinNat <> ::N_scope:x_'^'_x not
+R5462:5467 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R5451:5453 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R5440:5442 Coq.NArith.BinNat <> ::N_scope:x_'+'_x not
+R5483:5488 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R5472:5474 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R5477:5479 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R5494:5496 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R5499:5501 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+def 5647:5660 <> encode_hinge_Z
+R5675:5675 Coq.Numbers.BinNums <> Z ind
+binder 5663:5669 <> prefix4:27
+binder 5671:5671 <> k:28
+R5680:5680 Coq.Numbers.BinNums <> Z ind
+R5731:5733 Coq.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R5705:5707 Coq.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R5715:5717 Coq.ZArith.BinInt <> ::Z_scope:x_'*'_x not
+R5708:5714 parity_organ_proof <> prefix4:27 var
+R5734:5734 parity_organ_proof <> k:28 var
+prf 5749:5775 <> hinge_reflection_symmetry_Z
+R5793:5793 Coq.Numbers.BinNums <> Z ind
+binder 5787:5787 <> p:29
+binder 5789:5789 <> k:30
+R5842:5844 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R5818:5820 Coq.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R5800:5813 parity_organ_proof <> encode_hinge_Z def
+R5815:5815 parity_organ_proof <> p:29 var
+R5817:5817 parity_organ_proof <> k:30 var
+R5821:5834 parity_organ_proof <> encode_hinge_Z def
+R5836:5836 parity_organ_proof <> p:29 var
+R5839:5839 Coq.ZArith.BinInt <> ::Z_scope:'-'_x not
+R5840:5840 parity_organ_proof <> k:30 var
+R5846:5848 Coq.ZArith.BinInt <> ::Z_scope:x_'*'_x not
+R5849:5862 parity_organ_proof <> encode_hinge_Z def
+R5864:5864 parity_organ_proof <> p:29 var
+R5900:5913 parity_organ_proof <> encode_hinge_Z def
+def 6182:6191 <> toggle_lsb
+R6198:6198 Coq.Numbers.BinNums <> N ind
+binder 6194:6194 <> b:31
+R6203:6203 Coq.Numbers.BinNums <> N ind
+R6208:6213 Coq.NArith.BinNat N lxor def
+R6215:6215 parity_organ_proof <> b:31 var
+def 6231:6244 <> frame_space_16
+R6248:6248 Coq.Numbers.BinNums <> N ind
+R6254:6254 Coq.NArith.BinNat <> ::N_scope:x_'^'_x not
+def 6270:6282 <> read_port_dec
+R6287:6287 Coq.Numbers.BinNums <> N ind
+def 6309:6322 <> write_port_dec
+R6326:6326 Coq.Numbers.BinNums <> N ind
+prf 6346:6371 <> mode_byte_and_65536_bounds
+R6399:6404 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R6392:6394 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R6377:6386 parity_organ_proof <> toggle_lsb def
+R6427:6432 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R6420:6422 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R6405:6414 parity_organ_proof <> toggle_lsb def
+R6456:6461 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R6449:6451 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R6433:6438 Coq.NArith.BinNat N land def
+R6485:6490 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R6478:6480 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R6462:6467 Coq.NArith.BinNat N land def
+R6513:6518 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R6505:6507 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R6491:6504 parity_organ_proof <> frame_space_16 def
+R6549:6554 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R6533:6535 Coq.NArith.BinNat <> ::N_scope:x_'<'_x not
+R6519:6532 parity_organ_proof <> write_port_dec def
+R6536:6548 parity_organ_proof <> read_port_dec def
+R6585:6591 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R6635:6635 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R6568:6570 Coq.NArith.BinNat <> ::N_scope:x_'<'_x not
+R6555:6567 parity_organ_proof <> read_port_dec def
+R6571:6584 parity_organ_proof <> frame_space_16 def
+R6603:6603 Coq.Numbers.BinNums <> N ind
+binder 6599:6599 <> b:32
+R6631:6633 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R6606:6615 parity_organ_proof <> toggle_lsb def
+R6618:6627 parity_organ_proof <> toggle_lsb def
+R6629:6629 parity_organ_proof <> b:32 var
+R6634:6634 parity_organ_proof <> b:32 var
+R6929:6938 parity_organ_proof <> toggle_lsb def
+R6949:6958 Coq.NArith.BinNat N bits_inj thm
+R6949:6958 Coq.NArith.BinNat N bits_inj thm
+R6981:6991 Coq.NArith.BinNat N lxor_spec thm
+R6981:6991 Coq.NArith.BinNat N lxor_spec thm
+R6981:6991 Coq.NArith.BinNat N lxor_spec thm
+R6981:6991 Coq.NArith.BinNat N lxor_spec thm
+R6981:6991 Coq.NArith.BinNat N lxor_spec thm
+R7004:7018 Coq.Bool.Bool <> xorb_assoc abbrev
+R7021:7039 Coq.Bool.Bool <> xorb_nilpotent thm
+R7042:7058 Coq.Bool.Bool <> xorb_false_r thm
+R7004:7018 Coq.Bool.Bool <> xorb_assoc abbrev
+R7004:7018 Coq.Bool.Bool <> xorb_assoc abbrev
+R7021:7039 Coq.Bool.Bool <> xorb_nilpotent thm
+R7021:7039 Coq.Bool.Bool <> xorb_nilpotent thm
+R7042:7058 Coq.Bool.Bool <> xorb_false_r thm
+R7042:7058 Coq.Bool.Bool <> xorb_false_r thm
+def 7337:7342 <> mask16
+R7349:7349 Coq.Numbers.BinNums <> N ind
+binder 7345:7345 <> x:33
+R7354:7354 Coq.Numbers.BinNums <> N ind
+R7359:7364 Coq.NArith.BinNat N land def
+R7366:7366 parity_organ_proof <> x:33 var
+def 7388:7393 <> rotl16
+R7402:7402 Coq.Numbers.BinNums <> N ind
+binder 7396:7396 <> x:34
+binder 7398:7398 <> n:35
+R7407:7407 Coq.Numbers.BinNums <> N ind
+R7423:7428 parity_organ_proof <> mask16 def
+R7430:7430 parity_organ_proof <> x:34 var
+binder 7418:7418 <> v:36
+R7437:7442 parity_organ_proof <> mask16 def
+R7445:7449 Coq.NArith.BinNat N lor def
+R7452:7459 Coq.NArith.BinNat N shiftl def
+R7461:7461 parity_organ_proof <> v:36 var
+R7463:7463 parity_organ_proof <> n:35 var
+R7467:7474 Coq.NArith.BinNat N shiftr def
+R7476:7476 parity_organ_proof <> v:36 var
+R7481:7483 Coq.NArith.BinNat <> ::N_scope:x_'-'_x not
+R7484:7484 parity_organ_proof <> n:35 var
+def 7502:7504 <> K16
+R7511:7511 Coq.Numbers.BinNums <> N ind
+binder 7507:7507 <> p:37
+R7516:7516 Coq.Numbers.BinNums <> N ind
+R7532:7537 parity_organ_proof <> mask16 def
+R7539:7539 parity_organ_proof <> p:37 var
+binder 7527:7527 <> v:38
+R7546:7551 parity_organ_proof <> mask16 def
+R7554:7559 Coq.NArith.BinNat N lxor def
+R7562:7567 Coq.NArith.BinNat N lxor def
+R7570:7575 Coq.NArith.BinNat N lxor def
+R7578:7583 parity_organ_proof <> rotl16 def
+R7585:7585 parity_organ_proof <> v:38 var
+R7591:7596 parity_organ_proof <> rotl16 def
+R7598:7598 parity_organ_proof <> v:38 var
+R7605:7610 parity_organ_proof <> rotl16 def
+R7612:7612 parity_organ_proof <> v:38 var
+R7619:7631 parity_organ_proof <> delta_carry_c def
+prf 7644:7659 <> K16_zero_is_0x1D
+R7677:7680 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R7670:7672 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R7665:7667 parity_organ_proof <> K16 def
+R7686:7688 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R7681:7683 parity_organ_proof <> K16 def
+R7689:7701 parity_organ_proof <> delta_carry_c def
+def 7762:7768 <> parity3
+R7775:7775 Coq.Numbers.BinNums <> N ind
+binder 7771:7771 <> a:39
+R7780:7780 Coq.Numbers.BinNums <> N ind
+R7787:7792 Coq.NArith.BinNat N land def
+R7795:7800 Coq.NArith.BinNat N lxor def
+R7803:7808 Coq.NArith.BinNat N lxor def
+R7810:7810 parity_organ_proof <> a:39 var
+R7813:7820 Coq.NArith.BinNat N shiftr def
+R7822:7822 parity_organ_proof <> a:39 var
+R7829:7836 Coq.NArith.BinNat N shiftr def
+R7838:7838 parity_organ_proof <> a:39 var
+prf 7856:7880 <> parity3_seed60_octet_0x69
+R7904:7908 Coq.NArith.BinNat N lor def
+R7911:7918 Coq.NArith.BinNat N shiftl def
+R7921:7927 parity_organ_proof <> parity3 def
+R7930:7935 Coq.NArith.BinNat N land def
+R7938:7943 Coq.NArith.BinNat N lxor def
+R7962:7966 Coq.NArith.BinNat N lor def
+R7969:7976 Coq.NArith.BinNat N shiftl def
+R7979:7985 parity_organ_proof <> parity3 def
+R7988:7993 Coq.NArith.BinNat N land def
+R7996:8001 Coq.NArith.BinNat N lxor def
+R8020:8024 Coq.NArith.BinNat N lor def
+R8027:8034 Coq.NArith.BinNat N shiftl def
+R8037:8043 parity_organ_proof <> parity3 def
+R8046:8051 Coq.NArith.BinNat N land def
+R8054:8059 Coq.NArith.BinNat N lxor def
+R8078:8082 Coq.NArith.BinNat N lor def
+R8085:8092 Coq.NArith.BinNat N shiftl def
+R8095:8101 parity_organ_proof <> parity3 def
+R8104:8109 Coq.NArith.BinNat N land def
+R8112:8117 Coq.NArith.BinNat N lxor def
+R8136:8140 Coq.NArith.BinNat N lor def
+R8143:8150 Coq.NArith.BinNat N shiftl def
+R8153:8159 parity_organ_proof <> parity3 def
+R8162:8167 Coq.NArith.BinNat N land def
+R8170:8175 Coq.NArith.BinNat N lxor def
+R8194:8198 Coq.NArith.BinNat N lor def
+R8201:8208 Coq.NArith.BinNat N shiftl def
+R8211:8217 parity_organ_proof <> parity3 def
+R8220:8225 Coq.NArith.BinNat N land def
+R8228:8233 Coq.NArith.BinNat N lxor def
+R8252:8256 Coq.NArith.BinNat N lor def
+R8259:8266 Coq.NArith.BinNat N shiftl def
+R8269:8275 parity_organ_proof <> parity3 def
+R8278:8283 Coq.NArith.BinNat N land def
+R8286:8291 Coq.NArith.BinNat N lxor def
+R8317:8324 Coq.NArith.BinNat N shiftl def
+R8327:8333 parity_organ_proof <> parity3 def
+R8336:8341 Coq.NArith.BinNat N land def
+R8344:8349 Coq.NArith.BinNat N lxor def
+binder 7890:7895 <> octet0:40
+R8381:8383 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R8375:8380 parity_organ_proof <> octet0:40 var
+def 8683:8698 <> has_divisor_from
+R8712:8714 Coq.Init.Datatypes <> nat ind
+binder 8701:8701 <> d:41
+binder 8703:8706 <> fuel:42
+binder 8708:8708 <> n:43
+R8719:8722 Coq.Init.Datatypes <> bool ind
+R8735:8738 parity_organ_proof <> fuel:42 var
+R8749:8749 Coq.Init.Datatypes <> O constr
+R8754:8758 Coq.Init.Datatypes <> false constr
+R8764:8764 Coq.Init.Datatypes <> S constr
+R8784:8790 Coq.Arith.PeanoNat Nat ltb def
+R8792:8792 parity_organ_proof <> n:43 var
+R8796:8798 Coq.Init.Peano <> ::nat_scope:x_'*'_x not
+R8795:8795 parity_organ_proof <> d:41 var
+R8799:8799 parity_organ_proof <> d:41 var
+R8827:8833 Coq.Arith.PeanoNat Nat eqb def
+R8837:8841 Coq.Arith.PeanoNat <> ::nat_scope:x_'mod'_x not
+R8836:8836 parity_organ_proof <> n:43 var
+R8842:8842 parity_organ_proof <> d:41 var
+R8868:8883 parity_organ_proof <> has_divisor_from:44 def
+R8897:8897 parity_organ_proof <> n:43 var
+R8886:8886 Coq.Init.Datatypes <> S constr
+R8888:8888 parity_organ_proof <> d:41 var
+R8852:8855 Coq.Init.Datatypes <> true constr
+R8807:8811 Coq.Init.Datatypes <> false constr
+def 8918:8929 <> is_prime_nat
+R8936:8938 Coq.Init.Datatypes <> nat ind
+binder 8932:8932 <> n:46
+R8943:8946 Coq.Init.Datatypes <> bool ind
+R8956:8962 Coq.Arith.PeanoNat Nat ltb def
+R8964:8964 parity_organ_proof <> n:46 var
+R8986:8989 Coq.Init.Datatypes <> negb def
+R8992:9007 parity_organ_proof <> has_divisor_from def
+R9011:9011 parity_organ_proof <> n:46 var
+R9013:9013 parity_organ_proof <> n:46 var
+R8973:8977 Coq.Init.Datatypes <> false constr
+def 9029:9043 <> primes_under_60
+R9047:9050 Coq.Init.Datatypes <> list ind
+R9052:9054 Coq.Init.Datatypes <> nat ind
+R9061:9066 Coq.Lists.List <> filter def
+R9082:9084 Coq.Lists.List <> seq def
+R9068:9079 parity_organ_proof <> is_prime_nat def
+prf 9102:9128 <> prime_circle_under_60_exact
+R9220:9225 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R9149:9151 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R9134:9148 parity_organ_proof <> primes_under_60 def
+R9152:9152 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R9154:9155 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R9157:9158 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R9160:9161 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R9163:9164 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R9167:9168 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R9171:9172 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R9175:9176 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R9179:9180 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R9183:9184 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R9187:9188 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R9191:9192 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R9195:9196 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R9199:9200 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R9203:9204 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R9207:9208 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R9211:9212 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R9215:9215 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R9248:9250 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R9226:9231 Coq.Init.Datatypes <> length def
+R9233:9247 parity_organ_proof <> primes_under_60 def
+def 9561:9566 <> rotr16
+R9575:9575 Coq.Numbers.BinNums <> N ind
+binder 9569:9569 <> x:47
+binder 9571:9571 <> n:48
+R9580:9580 Coq.Numbers.BinNums <> N ind
+R9585:9590 parity_organ_proof <> rotl16 def
+R9592:9592 parity_organ_proof <> x:47 var
+R9597:9599 Coq.NArith.BinNat <> ::N_scope:x_'-'_x not
+R9600:9600 parity_organ_proof <> n:48 var
+def 9668:9670 <> L16
+R9677:9677 Coq.Numbers.BinNums <> N ind
+binder 9673:9673 <> x:49
+R9682:9682 Coq.Numbers.BinNums <> N ind
+R9698:9703 parity_organ_proof <> mask16 def
+R9705:9705 parity_organ_proof <> x:49 var
+binder 9693:9693 <> v:50
+R9712:9717 parity_organ_proof <> mask16 def
+R9720:9725 Coq.NArith.BinNat N lxor def
+R9728:9733 Coq.NArith.BinNat N lxor def
+R9736:9741 parity_organ_proof <> rotl16 def
+R9743:9743 parity_organ_proof <> v:50 var
+R9749:9754 parity_organ_proof <> rotl16 def
+R9756:9756 parity_organ_proof <> v:50 var
+R9763:9768 parity_organ_proof <> rotr16 def
+R9770:9770 parity_organ_proof <> v:50 var
+def 9787:9792 <> iter_N
+R9800:9803 Coq.Init.Logic <> ::type_scope:x_'->'_x not
+R9799:9799 Coq.Numbers.BinNums <> N ind
+R9804:9804 Coq.Numbers.BinNums <> N ind
+binder 9795:9795 <> f:51
+R9812:9814 Coq.Init.Datatypes <> nat ind
+binder 9808:9808 <> k:52
+R9822:9822 Coq.Numbers.BinNums <> N ind
+binder 9818:9818 <> x:53
+R9827:9827 Coq.Numbers.BinNums <> N ind
+R9840:9840 parity_organ_proof <> k:52 var
+R9851:9851 Coq.Init.Datatypes <> O constr
+R9856:9856 parity_organ_proof <> x:53 var
+R9862:9862 Coq.Init.Datatypes <> S constr
+R9870:9875 parity_organ_proof <> iter_N:54 def
+R9883:9883 parity_organ_proof <> f:51 var
+R9885:9885 parity_organ_proof <> x:53 var
+R9877:9877 parity_organ_proof <> f:51 var
+def 9997:10015 <> check_basis_period8
+R10019:10022 Coq.Init.Datatypes <> bool ind
+R10029:10035 Coq.Lists.List <> forallb def
+R10163:10165 Coq.Lists.List <> seq def
+binder 10042:10042 <> i:56
+R10064:10071 Coq.NArith.BinNat N shiftl def
+R10076:10083 Coq.NArith.BinNat N of_nat def
+R10085:10085 parity_organ_proof <> i:56 var
+binder 10055:10059 <> basis:57
+R10095:10095 Coq.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R10123:10128 Coq.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R10156:10156 Coq.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R10114:10117 Coq.NArith.BinNat <> ::N_scope:x_'=?'_x not
+R10096:10101 parity_organ_proof <> iter_N def
+R10103:10105 parity_organ_proof <> L16 def
+R10109:10113 parity_organ_proof <> basis:57 var
+R10118:10122 parity_organ_proof <> basis:57 var
+R10147:10150 Coq.NArith.BinNat <> ::N_scope:x_'=?'_x not
+R10129:10134 parity_organ_proof <> iter_N def
+R10136:10138 parity_organ_proof <> K16 def
+R10142:10146 parity_organ_proof <> basis:57 var
+R10151:10155 parity_organ_proof <> basis:57 var
+prf 10183:10200 <> delta_law_period_8
+R10224:10229 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R10220:10222 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R10206:10211 parity_organ_proof <> iter_N def
+R10213:10215 parity_organ_proof <> L16 def
+R10248:10253 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R10244:10246 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R10230:10235 parity_organ_proof <> iter_N def
+R10237:10239 parity_organ_proof <> K16 def
+R10282:10287 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R10273:10275 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R10254:10259 parity_organ_proof <> iter_N def
+R10261:10263 parity_organ_proof <> K16 def
+R10307:10309 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R10288:10306 parity_organ_proof <> check_basis_period8 def
+R10310:10313 Coq.Init.Datatypes <> true constr
+def 10454:10460 <> block_B
+R10464:10467 Coq.Init.Datatypes <> list ind
+R10469:10469 Coq.Numbers.BinNums <> N ind
+R10474:10474 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R10476:10477 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R10479:10480 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R10482:10483 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R10485:10486 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R10488:10489 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R10491:10492 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R10494:10495 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R10497:10497 Coq.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+def 10511:10518 <> weight_W
+R10522:10522 Coq.Numbers.BinNums <> N ind
+R10527:10536 Coq.Lists.List <> fold_right def
+R10546:10552 parity_organ_proof <> block_B def
+R10538:10542 Coq.NArith.BinNat N add def
+prf 10564:10586 <> prime_73_quotient_block
+R10615:10620 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R10604:10606 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R10594:10596 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R10611:10613 Coq.NArith.BinNat <> ::N_scope:x_'-'_x not
+R10609:10609 Coq.NArith.BinNat <> ::N_scope:x_'^'_x not
+R10643:10648 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R10635:10637 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R10621:10626 Coq.Init.Datatypes <> length def
+R10628:10634 parity_organ_proof <> block_B def
+R10662:10667 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R10657:10659 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R10649:10656 parity_organ_proof <> weight_W def
+R10687:10692 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R10683:10685 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R10668:10670 Coq.Lists.List <> nth def
+R10674:10680 parity_organ_proof <> block_B def
+R10708:10710 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R10693:10695 Coq.Lists.List <> nth def
+R10699:10705 parity_organ_proof <> block_B def
+def 10833:10852 <> recover_orbit_offset
+R10861:10861 Coq.Numbers.BinNums <> N ind
+binder 10855:10857 <> pos:58
+R10867:10869 Coq.Init.Datatypes <> ::type_scope:x_'*'_x not
+R10866:10866 Coq.Numbers.BinNums <> N ind
+R10870:10870 Coq.Numbers.BinNums <> N ind
+R10877:10877 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R10892:10893 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R10910:10910 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R10881:10883 Coq.NArith.BinNat <> ::N_scope:x_'/'_x not
+R10878:10880 parity_organ_proof <> pos:58 var
+R10884:10891 parity_organ_proof <> weight_W def
+R10897:10901 Coq.NArith.BinNat <> ::N_scope:x_'mod'_x not
+R10894:10896 parity_organ_proof <> pos:58 var
+R10902:10909 parity_organ_proof <> weight_W def
+prf 10922:10945 <> divmod_36_exact_recovery
+R10962:10962 Coq.Numbers.BinNums <> N ind
+binder 10956:10958 <> pos:59
+R10991:11010 parity_organ_proof <> recover_orbit_offset def
+R11012:11014 parity_organ_proof <> pos:59 var
+R10972:10972 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R10978:10979 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R10986:10986 Coq.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R11046:11049 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R11024:11026 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R11021:11023 parity_organ_proof <> pos:59 var
+R11037:11039 Coq.NArith.BinNat <> ::N_scope:x_'+'_x not
+R11032:11034 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R11056:11058 Coq.NArith.BinNat <> ::N_scope:x_'<'_x not
+R11092:11111 parity_organ_proof <> recover_orbit_offset def
+R11124:11131 parity_organ_proof <> weight_W def
+R11124:11131 parity_organ_proof <> weight_W def
+R11192:11201 Coq.NArith.BinNat N mul_comm thm
+R11192:11201 Coq.NArith.BinNat N mul_comm thm
+R11192:11201 Coq.NArith.BinNat N mul_comm thm
+R11210:11218 Coq.NArith.BinNat N div_mod def
+R11210:11218 Coq.NArith.BinNat N div_mod def
+R11245:11252 Coq.NArith.BinNat N mod_lt thm
+R11245:11252 Coq.NArith.BinNat N mod_lt thm
+def 11529:11543 <> delta_mirror_16
+R11547:11547 Coq.Numbers.BinNums <> N ind
+R11552:11556 Coq.NArith.BinNat N lor def
+R11559:11566 Coq.NArith.BinNat N shiftl def
+R11568:11580 parity_organ_proof <> delta_carry_c def
+R11585:11597 parity_organ_proof <> delta_carry_c def
+def 11612:11621 <> K16_mirror
+R11628:11628 Coq.Numbers.BinNums <> N ind
+binder 11624:11624 <> p:60
+R11633:11633 Coq.Numbers.BinNums <> N ind
+R11649:11654 parity_organ_proof <> mask16 def
+R11656:11656 parity_organ_proof <> p:60 var
+binder 11644:11644 <> v:61
+R11663:11668 parity_organ_proof <> mask16 def
+R11671:11676 Coq.NArith.BinNat N lxor def
+R11679:11684 Coq.NArith.BinNat N lxor def
+R11687:11692 Coq.NArith.BinNat N lxor def
+R11695:11700 parity_organ_proof <> rotl16 def
+R11702:11702 parity_organ_proof <> v:61 var
+R11708:11713 parity_organ_proof <> rotl16 def
+R11715:11715 parity_organ_proof <> v:61 var
+R11722:11727 parity_organ_proof <> rotr16 def
+R11729:11729 parity_organ_proof <> v:61 var
+R11735:11749 parity_organ_proof <> delta_mirror_16 def
+prf 11762:11793 <> K16_mirror_0x1D1D_basis_period_8
+R11823:11828 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R11814:11816 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R11799:11813 parity_organ_proof <> delta_mirror_16 def
+R11854:11859 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R11850:11852 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R11829:11834 parity_organ_proof <> iter_N def
+R11836:11845 parity_organ_proof <> K16_mirror def
+R11886:11891 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R11881:11884 Coq.Init.Logic <> ::type_scope:x_'<>'_x not
+R11860:11865 parity_organ_proof <> iter_N def
+R11867:11876 parity_organ_proof <> K16_mirror def
+R11958:11963 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R11951:11953 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R11892:11898 Coq.Lists.List <> forallb def
+R11943:11945 Coq.Lists.List <> seq def
+binder 11905:11905 <> k:62
+R11910:11913 Coq.Init.Datatypes <> negb def
+R11934:11937 Coq.NArith.BinNat <> ::N_scope:x_'=?'_x not
+R11916:11921 parity_organ_proof <> iter_N def
+R11923:11925 parity_organ_proof <> K16 def
+R11928:11928 Coq.Init.Datatypes <> S constr
+R11930:11930 parity_organ_proof <> k:62 var
+R11954:11957 Coq.Init.Datatypes <> true constr
+R12079:12081 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R11964:11970 Coq.Lists.List <> forallb def
+R12070:12072 Coq.Lists.List <> seq def
+binder 11977:11977 <> i:63
+R11999:12006 Coq.NArith.BinNat N shiftl def
+R12011:12018 Coq.NArith.BinNat N of_nat def
+R12020:12020 parity_organ_proof <> i:63 var
+binder 11990:11994 <> basis:64
+R12055:12058 Coq.NArith.BinNat <> ::N_scope:x_'=?'_x not
+R12030:12035 parity_organ_proof <> iter_N def
+R12037:12046 parity_organ_proof <> K16_mirror def
+R12050:12054 parity_organ_proof <> basis:64 var
+R12059:12063 parity_organ_proof <> basis:64 var
+R12082:12085 Coq.Init.Datatypes <> true constr
+prf 12532:12563 <> stage3_factorization_and_totient
+R12612:12617 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R12597:12599 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R12586:12589 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R12596:12596 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R12569:12569 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R12575:12579 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R12585:12585 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R12571:12573 Coq.NArith.BinNat <> ::N_scope:x_'^'_x not
+R12581:12583 Coq.NArith.BinNat <> ::N_scope:x_'^'_x not
+R12592:12594 Coq.NArith.BinNat <> ::N_scope:x_'^'_x not
+R12667:12672 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R12653:12655 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R12641:12644 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R12652:12652 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R12618:12618 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R12624:12628 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R12640:12640 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R12620:12622 Coq.NArith.BinNat <> ::N_scope:x_'^'_x not
+R12630:12633 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R12639:12639 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R12635:12637 Coq.NArith.BinNat <> ::N_scope:x_'^'_x not
+R12647:12649 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R12702:12707 Coq.Init.Logic <> ::type_scope:x_'/\'_x not
+R12688:12690 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R12676:12678 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not
+R12715:12717 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R12710:12712 Coq.NArith.BinNat <> ::N_scope:x_'*'_x not

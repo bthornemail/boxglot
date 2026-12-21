@@ -1,0 +1,7 @@
+<area shape="rect" id="node1" href="/x1/y0" title="U0,0" alt="" coords="101,5,159,63">
+<area shape="rect" id="node2" href="/x0/y-1" title="L0,0" alt="" coords="5,101,63,159">
+<area shape="rect" id="node3" href="/x1/y-1" title="F0,0" alt="" coords="101,101,159,159">
+<area shape="rect" id="node4" href="/x2/y-1" title="R0,0" alt="" coords="197,101,255,159">
+<area shape="rect" id="node5" href="/x3/y-1" title="B0,0" alt="" coords="293,101,351,159">
+<area shape="rect" id="node6" href="/x1/y-2" title="D0,0" alt="" coords="101,197,159,255">
+<area shape="rect" id="graph0" href="/" alt="" coords="0,-0,356,260">

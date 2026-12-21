@@ -1,0 +1,1089 @@
+graph PolyglotISOApex {
+    layout=neato
+    charset="UTF-8"
+    dpi=72
+    size="13.9,9.8!"
+    page="13.9,9.8"
+    splines=true
+    sep="+0.01"
+    overlap=true
+
+    node [
+        shape=box,
+        style=filled,
+        width=0.350,
+        height=0.350,
+        margin="0.02,0.02",
+        fixedsize=true,
+        fontsize=4.5,
+        fontname="DejaVu Sans Mono"
+    ]
+
+    "APEX_Legend" [
+        shape=note,
+        width=5.8,
+        height=1.15,
+        fillcolor="#FFFBE6",
+        fontsize=8,
+        pos="0,4.00!",
+        label="ISO B4 (13.9x9.8in @ 72dpi) | n+1 (Outer) | Crosses=4 | N=4 | head=B\nPrime Delimiter=89 (23|4567|89) | Sentinel=10000168100000000n | BCD=0x0089168100000000\nStride=64B (4^3 Nibble Fractal) per Cross | Base=0x00"
+    ]
+
+    "NW_1" [shape=circle, width=0.5, fontsize=7, label="NW\nCW",  fillcolor="#F4F4F4", pos="-6.40,4.35!"]
+    "NE_2" [shape=circle, width=0.5, fontsize=7, label="NE\nCCW", fillcolor="#DCDCDC", pos="6.40,4.35!"]
+    "SW_1" [shape=circle, width=0.5, fontsize=7, label="SW\nCW",  fillcolor="#F4F4F4", pos="-6.40,-4.35!"]
+    "SE_2" [shape=circle, width=0.5, fontsize=7, label="SE\nCCW", fillcolor="#DCDCDC", pos="6.40,-4.35!"]
+
+    "NW_1":e -- "NE_2":w [style=dashed, color="#888888", label="A < C < B (n-1 < n < n+1)"]
+    "NE_2":s -- "SE_2":n [style=dashed, color="#888888"]
+    "SE_2":w -- "SW_1":e [style=dashed, color="#888888", label="437 | 646 | 869 | 960 || C0,C1"]
+    "SW_1":n -- "NW_1":s [style=dashed, color="#888888"]
+
+    // === Cross 0 (Base=0x00, BCD=0x0089168100000000) ===
+    "X0_U_0_0" [label="X0:Uu0,0\n0x00[C0]", fillcolor="#FFFFFF", fontcolor="black", pos="-4.17,3.92!"]
+    "X0_U_0_0":e -- "X0_U_0_1":w
+    "X0_U_0_0":s -- "X0_U_1_0":n
+    "X0_U_0_1" [label="X0:Uu0,1\n0x01[C0]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.81,3.92!"]
+    "X0_U_0_1":e -- "X0_U_0_2":w
+    "X0_U_0_1":s -- "X0_U_1_1":n
+    "X0_U_0_2" [label="X0:Uu0,2\n0x02[C0]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.46,3.92!"]
+    "X0_U_0_2":e -- "X0_U_0_3":w
+    "X0_U_0_2":s -- "X0_U_1_2":n
+    "X0_U_0_3" [label="X0:Uu0,3\n0x03[C0]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.11,3.92!"]
+    "X0_U_0_3":s -- "X0_U_1_3":n
+    "X0_U_1_0" [label="X0:Uu1,0\n0x04[C0]", fillcolor="#FFFFFF", fontcolor="black", pos="-4.17,3.56!"]
+    "X0_U_1_0":e -- "X0_U_1_1":w
+    "X0_U_1_0":s -- "X0_U_2_0":n
+    "X0_U_1_1" [label="X0:Uu1,1\n0x05[C0]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.81,3.56!"]
+    "X0_U_1_1":e -- "X0_U_1_2":w
+    "X0_U_1_1":s -- "X0_U_2_1":n
+    "X0_U_1_2" [label="X0:Uu1,2\n0x06[C0]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.46,3.56!"]
+    "X0_U_1_2":e -- "X0_U_1_3":w
+    "X0_U_1_2":s -- "X0_U_2_2":n
+    "X0_U_1_3" [label="X0:Uu1,3\n0x07[C0]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.11,3.56!"]
+    "X0_U_1_3":s -- "X0_U_2_3":n
+    "X0_U_2_0" [label="X0:Uu2,0\n0x08[C0]", fillcolor="#FFFFFF", fontcolor="black", pos="-4.17,3.21!"]
+    "X0_U_2_0":e -- "X0_U_2_1":w
+    "X0_U_2_0":s -- "X0_U_3_0":n
+    "X0_U_2_1" [label="X0:Uu2,1\n0x09[C0]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.81,3.21!"]
+    "X0_U_2_1":e -- "X0_U_2_2":w
+    "X0_U_2_1":s -- "X0_U_3_1":n
+    "X0_U_2_2" [label="X0:Uu2,2\n0x0A[C0]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.46,3.21!"]
+    "X0_U_2_2":e -- "X0_U_2_3":w
+    "X0_U_2_2":s -- "X0_U_3_2":n
+    "X0_U_2_3" [label="X0:Uu2,3\n0x0B[C0]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.11,3.21!"]
+    "X0_U_2_3":s -- "X0_U_3_3":n
+    "X0_U_3_0" [label="X0:Uu3,0\n0x0C[C0]", fillcolor="#FFFFFF", fontcolor="black", pos="-4.17,2.86!"]
+    "X0_U_3_0":e -- "X0_U_3_1":w
+    "X0_U_3_1" [label="X0:Uu3,1\n0x0D[C0]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.81,2.86!"]
+    "X0_U_3_1":e -- "X0_U_3_2":w
+    "X0_U_3_2" [label="X0:Uu3,2\n0x0E[C0]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.46,2.86!"]
+    "X0_U_3_2":e -- "X0_U_3_3":w
+    "X0_U_3_3" [label="X0:Uu3,3\n0x0F[C0]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.11,2.86!"]
+    "X0_L_0_0" [label="X0:Ll0,0\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-5.56,2.52!"]
+    "X0_L_0_0":e -- "X0_L_0_1":w
+    "X0_L_0_0":s -- "X0_L_1_0":n
+    "X0_L_0_1" [label="X0:Ll0,1\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-5.21,2.52!"]
+    "X0_L_0_1":e -- "X0_L_0_2":w
+    "X0_L_0_1":s -- "X0_L_1_1":n
+    "X0_L_0_2" [label="X0:Ll0,2\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-4.87,2.52!"]
+    "X0_L_0_2":e -- "X0_L_0_3":w
+    "X0_L_0_2":s -- "X0_L_1_2":n
+    "X0_L_0_3" [label="X0:Ll0,3\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-4.51,2.52!"]
+    "X0_L_0_3":s -- "X0_L_1_3":n
+    "X0_L_1_0" [label="X0:Ll1,0\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-5.56,2.17!"]
+    "X0_L_1_0":e -- "X0_L_1_1":w
+    "X0_L_1_0":s -- "X0_L_2_0":n
+    "X0_L_1_1" [label="X0:Ll1,1\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-5.21,2.17!"]
+    "X0_L_1_1":e -- "X0_L_1_2":w
+    "X0_L_1_1":s -- "X0_L_2_1":n
+    "X0_L_1_2" [label="X0:Ll1,2\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-4.87,2.17!"]
+    "X0_L_1_2":e -- "X0_L_1_3":w
+    "X0_L_1_2":s -- "X0_L_2_2":n
+    "X0_L_1_3" [label="X0:Ll1,3\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-4.51,2.17!"]
+    "X0_L_1_3":s -- "X0_L_2_3":n
+    "X0_L_2_0" [label="X0:Ll2,0\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-5.56,1.81!"]
+    "X0_L_2_0":e -- "X0_L_2_1":w
+    "X0_L_2_0":s -- "X0_L_3_0":n
+    "X0_L_2_1" [label="X0:Ll2,1\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-5.21,1.81!"]
+    "X0_L_2_1":e -- "X0_L_2_2":w
+    "X0_L_2_1":s -- "X0_L_3_1":n
+    "X0_L_2_2" [label="X0:Ll2,2\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-4.87,1.81!"]
+    "X0_L_2_2":e -- "X0_L_2_3":w
+    "X0_L_2_2":s -- "X0_L_3_2":n
+    "X0_L_2_3" [label="X0:Ll2,3\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-4.51,1.81!"]
+    "X0_L_2_3":s -- "X0_L_3_3":n
+    "X0_L_3_0" [label="X0:Ll3,0\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-5.56,1.47!"]
+    "X0_L_3_0":e -- "X0_L_3_1":w
+    "X0_L_3_1" [label="X0:Ll3,1\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-5.21,1.47!"]
+    "X0_L_3_1":e -- "X0_L_3_2":w
+    "X0_L_3_2" [label="X0:Ll3,2\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-4.87,1.47!"]
+    "X0_L_3_2":e -- "X0_L_3_3":w
+    "X0_L_3_3" [label="X0:Ll3,3\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-4.51,1.47!"]
+    "X0_F_0_0" [label="X0:Ff0,0\n437:␀(U+2400,3B)", fillcolor="#009B48", fontcolor="white", pos="-4.17,2.52!"]
+    "X0_F_0_0":e -- "X0_F_0_1":w
+    "X0_F_0_0":s -- "X0_F_1_0":n
+    "X0_F_0_1" [label="X0:Ff0,1\n437:☺(U+263A,3B)", fillcolor="#009B48", fontcolor="white", pos="-3.81,2.52!"]
+    "X0_F_0_1":e -- "X0_F_0_2":w
+    "X0_F_0_1":s -- "X0_F_1_1":n
+    "X0_F_0_2" [label="X0:Ff0,2\n437:☻(U+263B,3B)", fillcolor="#009B48", fontcolor="white", pos="-3.46,2.52!"]
+    "X0_F_0_2":e -- "X0_F_0_3":w
+    "X0_F_0_2":s -- "X0_F_1_2":n
+    "X0_F_0_3" [label="X0:Ff0,3\n437:♥(U+2665,3B)", fillcolor="#009B48", fontcolor="white", pos="-3.11,2.52!"]
+    "X0_F_0_3":s -- "X0_F_1_3":n
+    "X0_F_1_0" [label="X0:Ff1,0\n437:♦(U+2666,3B)", fillcolor="#009B48", fontcolor="white", pos="-4.17,2.17!"]
+    "X0_F_1_0":e -- "X0_F_1_1":w
+    "X0_F_1_0":s -- "X0_F_2_0":n
+    "X0_F_1_1" [label="X0:Ff1,1\n437:♣(U+2663,3B)", fillcolor="#009B48", fontcolor="white", pos="-3.81,2.17!"]
+    "X0_F_1_1":e -- "X0_F_1_2":w
+    "X0_F_1_1":s -- "X0_F_2_1":n
+    "X0_F_1_2" [label="X0:Ff1,2\n437:♠(U+2660,3B)", fillcolor="#009B48", fontcolor="white", pos="-3.46,2.17!"]
+    "X0_F_1_2":e -- "X0_F_1_3":w
+    "X0_F_1_2":s -- "X0_F_2_2":n
+    "X0_F_1_3" [label="X0:Ff1,3\n437:•(U+2022,3B)", fillcolor="#009B48", fontcolor="white", pos="-3.11,2.17!"]
+    "X0_F_1_3":s -- "X0_F_2_3":n
+    "X0_F_2_0" [label="X0:Ff2,0\n437:◘(U+25D8,3B)", fillcolor="#009B48", fontcolor="white", pos="-4.17,1.81!"]
+    "X0_F_2_0":e -- "X0_F_2_1":w
+    "X0_F_2_0":s -- "X0_F_3_0":n
+    "X0_F_2_1" [label="X0:Ff2,1\n437:○(U+25CB,3B) [$IFS:HT]", fillcolor="#74C69D", fontcolor="white", pos="-3.81,1.81!"]
+    "X0_F_2_1":e -- "X0_F_2_2":w
+    "X0_F_2_1":s -- "X0_F_3_1":n
+    "X0_F_2_2" [label="X0:Ff2,2\n437:◙(U+25D9,3B) [$IFS:LF]", fillcolor="#74C69D", fontcolor="white", pos="-3.46,1.81!"]
+    "X0_F_2_2":e -- "X0_F_2_3":w
+    "X0_F_2_2":s -- "X0_F_3_2":n
+    "X0_F_2_3" [label="X0:Ff2,3\n437:♂(U+2642,3B)", fillcolor="#009B48", fontcolor="white", pos="-3.11,1.81!"]
+    "X0_F_2_3":s -- "X0_F_3_3":n
+    "X0_F_3_0" [label="X0:Ff3,0\n437:♀(U+2640,3B)", fillcolor="#009B48", fontcolor="white", pos="-4.17,1.47!"]
+    "X0_F_3_0":e -- "X0_F_3_1":w
+    "X0_F_3_1" [label="X0:Ff3,1\n437:♪(U+266A,3B) [$IFS:CR]", fillcolor="#74C69D", fontcolor="white", pos="-3.81,1.47!"]
+    "X0_F_3_1":e -- "X0_F_3_2":w
+    "X0_F_3_2" [label="X0:Ff3,2\n437:♫(U+266B,3B)", fillcolor="#009B48", fontcolor="white", pos="-3.46,1.47!"]
+    "X0_F_3_2":e -- "X0_F_3_3":w
+    "X0_F_3_3" [label="X0:Ff3,3\n437:☼(U+263C,3B)", fillcolor="#009B48", fontcolor="white", pos="-3.11,1.47!"]
+    "X0_R_0_0" [label="X0:Rr0,0\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.77,2.52!"]
+    "X0_R_0_0":e -- "X0_R_0_1":w
+    "X0_R_0_0":s -- "X0_R_1_0":n
+    "X0_R_0_1" [label="X0:Rr0,1\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.42,2.52!"]
+    "X0_R_0_1":e -- "X0_R_0_2":w
+    "X0_R_0_1":s -- "X0_R_1_1":n
+    "X0_R_0_2" [label="X0:Rr0,2\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.06,2.52!"]
+    "X0_R_0_2":e -- "X0_R_0_3":w
+    "X0_R_0_2":s -- "X0_R_1_2":n
+    "X0_R_0_3" [label="X0:Rr0,3\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-1.72,2.52!"]
+    "X0_R_0_3":s -- "X0_R_1_3":n
+    "X0_R_1_0" [label="X0:Rr1,0\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.77,2.17!"]
+    "X0_R_1_0":e -- "X0_R_1_1":w
+    "X0_R_1_0":s -- "X0_R_2_0":n
+    "X0_R_1_1" [label="X0:Rr1,1\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.42,2.17!"]
+    "X0_R_1_1":e -- "X0_R_1_2":w
+    "X0_R_1_1":s -- "X0_R_2_1":n
+    "X0_R_1_2" [label="X0:Rr1,2\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.06,2.17!"]
+    "X0_R_1_2":e -- "X0_R_1_3":w
+    "X0_R_1_2":s -- "X0_R_2_2":n
+    "X0_R_1_3" [label="X0:Rr1,3\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-1.72,2.17!"]
+    "X0_R_1_3":s -- "X0_R_2_3":n
+    "X0_R_2_0" [label="X0:Rr2,0\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.77,1.81!"]
+    "X0_R_2_0":e -- "X0_R_2_1":w
+    "X0_R_2_0":s -- "X0_R_3_0":n
+    "X0_R_2_1" [label="X0:Rr2,1\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.42,1.81!"]
+    "X0_R_2_1":e -- "X0_R_2_2":w
+    "X0_R_2_1":s -- "X0_R_3_1":n
+    "X0_R_2_2" [label="X0:Rr2,2\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.06,1.81!"]
+    "X0_R_2_2":e -- "X0_R_2_3":w
+    "X0_R_2_2":s -- "X0_R_3_2":n
+    "X0_R_2_3" [label="X0:Rr2,3\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-1.72,1.81!"]
+    "X0_R_2_3":s -- "X0_R_3_3":n
+    "X0_R_3_0" [label="X0:Rr3,0\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.77,1.47!"]
+    "X0_R_3_0":e -- "X0_R_3_1":w
+    "X0_R_3_1" [label="X0:Rr3,1\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.42,1.47!"]
+    "X0_R_3_1":e -- "X0_R_3_2":w
+    "X0_R_3_2" [label="X0:Rr3,2\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.06,1.47!"]
+    "X0_R_3_2":e -- "X0_R_3_3":w
+    "X0_R_3_3" [label="X0:Rr3,3\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-1.72,1.47!"]
+    "X0_B_0_0" [label="X0:Bb0,0\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-1.36,2.52!"]
+    "X0_B_0_0":e -- "X0_B_0_1":w
+    "X0_B_0_0":s -- "X0_B_1_0":n
+    "X0_B_0_1" [label="X0:Bb0,1\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-1.02,2.52!"]
+    "X0_B_0_1":e -- "X0_B_0_2":w
+    "X0_B_0_1":s -- "X0_B_1_1":n
+    "X0_B_0_2" [label="X0:Bb0,2\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-0.67,2.52!"]
+    "X0_B_0_2":e -- "X0_B_0_3":w
+    "X0_B_0_2":s -- "X0_B_1_2":n
+    "X0_B_0_3" [label="X0:Bb0,3\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-0.32,2.52!"]
+    "X0_B_0_3":s -- "X0_B_1_3":n
+    "X0_B_1_0" [label="X0:Bb1,0\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-1.36,2.17!"]
+    "X0_B_1_0":e -- "X0_B_1_1":w
+    "X0_B_1_0":s -- "X0_B_2_0":n
+    "X0_B_1_1" [label="X0:Bb1,1\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-1.02,2.17!"]
+    "X0_B_1_1":e -- "X0_B_1_2":w
+    "X0_B_1_1":s -- "X0_B_2_1":n
+    "X0_B_1_2" [label="X0:Bb1,2\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-0.67,2.17!"]
+    "X0_B_1_2":e -- "X0_B_1_3":w
+    "X0_B_1_2":s -- "X0_B_2_2":n
+    "X0_B_1_3" [label="X0:Bb1,3\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-0.32,2.17!"]
+    "X0_B_1_3":s -- "X0_B_2_3":n
+    "X0_B_2_0" [label="X0:Bb2,0\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-1.36,1.81!"]
+    "X0_B_2_0":e -- "X0_B_2_1":w
+    "X0_B_2_0":s -- "X0_B_3_0":n
+    "X0_B_2_1" [label="X0:Bb2,1\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-1.02,1.81!"]
+    "X0_B_2_1":e -- "X0_B_2_2":w
+    "X0_B_2_1":s -- "X0_B_3_1":n
+    "X0_B_2_2" [label="X0:Bb2,2\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-0.67,1.81!"]
+    "X0_B_2_2":e -- "X0_B_2_3":w
+    "X0_B_2_2":s -- "X0_B_3_2":n
+    "X0_B_2_3" [label="X0:Bb2,3\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-0.32,1.81!"]
+    "X0_B_2_3":s -- "X0_B_3_3":n
+    "X0_B_3_0" [label="X0:Bb3,0\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-1.36,1.47!"]
+    "X0_B_3_0":e -- "X0_B_3_1":w
+    "X0_B_3_1" [label="X0:Bb3,1\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-1.02,1.47!"]
+    "X0_B_3_1":e -- "X0_B_3_2":w
+    "X0_B_3_2" [label="X0:Bb3,2\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-0.67,1.47!"]
+    "X0_B_3_2":e -- "X0_B_3_3":w
+    "X0_B_3_3" [label="X0:Bb3,3\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-0.32,1.47!"]
+    "X0_D_0_0" [label="X0:Dd0,0\n869:·(U+00B7,2B)", fillcolor="#FFD500", fontcolor="black", pos="-4.17,1.11!"]
+    "X0_D_0_0":e -- "X0_D_0_1":w
+    "X0_D_0_0":s -- "X0_D_1_0":n
+    "X0_D_0_1" [label="X0:Dd0,1\n869:·(U+00B7,2B)", fillcolor="#FFD500", fontcolor="black", pos="-3.81,1.11!"]
+    "X0_D_0_1":e -- "X0_D_0_2":w
+    "X0_D_0_1":s -- "X0_D_1_1":n
+    "X0_D_0_2" [label="X0:Dd0,2\n869:·(U+00B7,2B)", fillcolor="#FFD500", fontcolor="black", pos="-3.46,1.11!"]
+    "X0_D_0_2":e -- "X0_D_0_3":w
+    "X0_D_0_2":s -- "X0_D_1_2":n
+    "X0_D_0_3" [label="X0:Dd0,3\n869:·(U+00B7,2B)", fillcolor="#FFD500", fontcolor="black", pos="-3.11,1.11!"]
+    "X0_D_0_3":s -- "X0_D_1_3":n
+    "X0_D_1_0" [label="X0:Dd1,0\n869:·(U+00B7,2B)", fillcolor="#FFD500", fontcolor="black", pos="-4.17,0.77!"]
+    "X0_D_1_0":e -- "X0_D_1_1":w
+    "X0_D_1_0":s -- "X0_D_2_0":n
+    "X0_D_1_1" [label="X0:Dd1,1\n869:·(U+00B7,2B)", fillcolor="#FFD500", fontcolor="black", pos="-3.81,0.77!"]
+    "X0_D_1_1":e -- "X0_D_1_2":w
+    "X0_D_1_1":s -- "X0_D_2_1":n
+    "X0_D_1_2" [label="X0:Dd1,2\n869:Ά(U+0386,2B)", fillcolor="#FFD500", fontcolor="black", pos="-3.46,0.77!"]
+    "X0_D_1_2":e -- "X0_D_1_3":w
+    "X0_D_1_2":s -- "X0_D_2_2":n
+    "X0_D_1_3" [label="X0:Dd1,3\n869:·(U+00B7,2B)", fillcolor="#FFD500", fontcolor="black", pos="-3.11,0.77!"]
+    "X0_D_1_3":s -- "X0_D_2_3":n
+    "X0_D_2_0" [label="X0:Dd2,0\n869:·(U+00B7,2B)", fillcolor="#FFD500", fontcolor="black", pos="-4.17,0.42!"]
+    "X0_D_2_0":e -- "X0_D_2_1":w
+    "X0_D_2_0":s -- "X0_D_3_0":n
+    "X0_D_2_1" [label="X0:Dd2,1\n869:¬(U+00AC,2B)", fillcolor="#FFD500", fontcolor="black", pos="-3.81,0.42!"]
+    "X0_D_2_1":e -- "X0_D_2_2":w
+    "X0_D_2_1":s -- "X0_D_3_1":n
+    "X0_D_2_2" [label="X0:Dd2,2\n869:¦(U+00A6,2B)", fillcolor="#FFD500", fontcolor="black", pos="-3.46,0.42!"]
+    "X0_D_2_2":e -- "X0_D_2_3":w
+    "X0_D_2_2":s -- "X0_D_3_2":n
+    "X0_D_2_3" [label="X0:Dd2,3\n869:‘(U+2018,3B)", fillcolor="#FFD500", fontcolor="black", pos="-3.11,0.42!"]
+    "X0_D_2_3":s -- "X0_D_3_3":n
+    "X0_D_3_0" [label="X0:Dd3,0\n869:’(U+2019,3B)", fillcolor="#FFD500", fontcolor="black", pos="-4.17,0.07!"]
+    "X0_D_3_0":e -- "X0_D_3_1":w
+    "X0_D_3_1" [label="X0:Dd3,1\n869:Έ(U+0388,2B)", fillcolor="#FFD500", fontcolor="black", pos="-3.81,0.07!"]
+    "X0_D_3_1":e -- "X0_D_3_2":w
+    "X0_D_3_2" [label="X0:Dd3,2\n869:―(U+2015,3B)", fillcolor="#FFD500", fontcolor="black", pos="-3.46,0.07!"]
+    "X0_D_3_2":e -- "X0_D_3_3":w
+    "X0_D_3_3" [label="X0:Dd3,3\n869:Ή(U+0389,2B)", fillcolor="#FFD500", fontcolor="black", pos="-3.11,0.07!"]
+    "X0_U_3_0":s -- "X0_F_0_0":n [style=dashed, color="#555555"]
+    "X0_F_3_0":s -- "X0_D_0_0":n [style=dashed, color="#555555"]
+    "X0_L_0_3":e -- "X0_F_0_0":w [style=dashed, color="#555555"]
+    "X0_F_0_3":e -- "X0_R_0_0":w [style=dashed, color="#555555"]
+    "X0_R_0_3":e -- "X0_B_0_0":w [style=dashed, color="#555555"]
+    "X0_U_3_1":s -- "X0_F_0_1":n [style=dashed, color="#555555"]
+    "X0_F_3_1":s -- "X0_D_0_1":n [style=dashed, color="#555555"]
+    "X0_L_1_3":e -- "X0_F_1_0":w [style=dashed, color="#555555"]
+    "X0_F_1_3":e -- "X0_R_1_0":w [style=dashed, color="#555555"]
+    "X0_R_1_3":e -- "X0_B_1_0":w [style=dashed, color="#555555"]
+    "X0_U_3_2":s -- "X0_F_0_2":n [style=dashed, color="#555555"]
+    "X0_F_3_2":s -- "X0_D_0_2":n [style=dashed, color="#555555"]
+    "X0_L_2_3":e -- "X0_F_2_0":w [style=dashed, color="#555555"]
+    "X0_F_2_3":e -- "X0_R_2_0":w [style=dashed, color="#555555"]
+    "X0_R_2_3":e -- "X0_B_2_0":w [style=dashed, color="#555555"]
+    "X0_U_3_3":s -- "X0_F_0_3":n [style=dashed, color="#555555"]
+    "X0_F_3_3":s -- "X0_D_0_3":n [style=dashed, color="#555555"]
+    "X0_L_3_3":e -- "X0_F_3_0":w [style=dashed, color="#555555"]
+    "X0_F_3_3":e -- "X0_R_3_0":w [style=dashed, color="#555555"]
+    "X0_R_3_3":e -- "X0_B_3_0":w [style=dashed, color="#555555"]
+
+    // === Cross 1 (Base=0x40, BCD=0x0089168123456789) ===
+    "X1_U_0_0" [label="X1:Uu0,0\n0x40[GL]", fillcolor="#FFFFFF", fontcolor="black", pos="1.72,3.92!"]
+    "X1_U_0_0":e -- "X1_U_0_1":w
+    "X1_U_0_0":s -- "X1_U_1_0":n
+    "X1_U_0_1" [label="X1:Uu0,1\n0x41[GL]", fillcolor="#FFFFFF", fontcolor="black", pos="2.06,3.92!"]
+    "X1_U_0_1":e -- "X1_U_0_2":w
+    "X1_U_0_1":s -- "X1_U_1_1":n
+    "X1_U_0_2" [label="X1:Uu0,2\n0x42[GL]", fillcolor="#FFFFFF", fontcolor="black", pos="2.42,3.92!"]
+    "X1_U_0_2":e -- "X1_U_0_3":w
+    "X1_U_0_2":s -- "X1_U_1_2":n
+    "X1_U_0_3" [label="X1:Uu0,3\n0x43[GL]", fillcolor="#FFFFFF", fontcolor="black", pos="2.77,3.92!"]
+    "X1_U_0_3":s -- "X1_U_1_3":n
+    "X1_U_1_0" [label="X1:Uu1,0\n0x44[GL]", fillcolor="#FFFFFF", fontcolor="black", pos="1.72,3.56!"]
+    "X1_U_1_0":e -- "X1_U_1_1":w
+    "X1_U_1_0":s -- "X1_U_2_0":n
+    "X1_U_1_1" [label="X1:Uu1,1\n0x45[GL]", fillcolor="#FFFFFF", fontcolor="black", pos="2.06,3.56!"]
+    "X1_U_1_1":e -- "X1_U_1_2":w
+    "X1_U_1_1":s -- "X1_U_2_1":n
+    "X1_U_1_2" [label="X1:Uu1,2\n0x46[GL]", fillcolor="#FFFFFF", fontcolor="black", pos="2.42,3.56!"]
+    "X1_U_1_2":e -- "X1_U_1_3":w
+    "X1_U_1_2":s -- "X1_U_2_2":n
+    "X1_U_1_3" [label="X1:Uu1,3\n0x47[GL]", fillcolor="#FFFFFF", fontcolor="black", pos="2.77,3.56!"]
+    "X1_U_1_3":s -- "X1_U_2_3":n
+    "X1_U_2_0" [label="X1:Uu2,0\n0x48[GL]", fillcolor="#FFFFFF", fontcolor="black", pos="1.72,3.21!"]
+    "X1_U_2_0":e -- "X1_U_2_1":w
+    "X1_U_2_0":s -- "X1_U_3_0":n
+    "X1_U_2_1" [label="X1:Uu2,1\n0x49[GL]", fillcolor="#FFFFFF", fontcolor="black", pos="2.06,3.21!"]
+    "X1_U_2_1":e -- "X1_U_2_2":w
+    "X1_U_2_1":s -- "X1_U_3_1":n
+    "X1_U_2_2" [label="X1:Uu2,2\n0x4A[GL]", fillcolor="#FFFFFF", fontcolor="black", pos="2.42,3.21!"]
+    "X1_U_2_2":e -- "X1_U_2_3":w
+    "X1_U_2_2":s -- "X1_U_3_2":n
+    "X1_U_2_3" [label="X1:Uu2,3\n0x4B[GL]", fillcolor="#FFFFFF", fontcolor="black", pos="2.77,3.21!"]
+    "X1_U_2_3":s -- "X1_U_3_3":n
+    "X1_U_3_0" [label="X1:Uu3,0\n0x4C[GL]", fillcolor="#FFFFFF", fontcolor="black", pos="1.72,2.86!"]
+    "X1_U_3_0":e -- "X1_U_3_1":w
+    "X1_U_3_1" [label="X1:Uu3,1\n0x4D[GL]", fillcolor="#FFFFFF", fontcolor="black", pos="2.06,2.86!"]
+    "X1_U_3_1":e -- "X1_U_3_2":w
+    "X1_U_3_2" [label="X1:Uu3,2\n0x4E[GL]", fillcolor="#FFFFFF", fontcolor="black", pos="2.42,2.86!"]
+    "X1_U_3_2":e -- "X1_U_3_3":w
+    "X1_U_3_3" [label="X1:Uu3,3\n0x4F[GL]", fillcolor="#FFFFFF", fontcolor="black", pos="2.77,2.86!"]
+    "X1_L_0_0" [label="X1:Ll0,0\n960:@(U+0040,1B)", fillcolor="#FF5800", fontcolor="black", pos="0.32,2.52!"]
+    "X1_L_0_0":e -- "X1_L_0_1":w
+    "X1_L_0_0":s -- "X1_L_1_0":n
+    "X1_L_0_1" [label="X1:Ll0,1\n960:A(U+0041,1B)", fillcolor="#FF5800", fontcolor="black", pos="0.67,2.52!"]
+    "X1_L_0_1":e -- "X1_L_0_2":w
+    "X1_L_0_1":s -- "X1_L_1_1":n
+    "X1_L_0_2" [label="X1:Ll0,2\n960:B(U+0042,1B)", fillcolor="#FF5800", fontcolor="black", pos="1.02,2.52!"]
+    "X1_L_0_2":e -- "X1_L_0_3":w
+    "X1_L_0_2":s -- "X1_L_1_2":n
+    "X1_L_0_3" [label="X1:Ll0,3\n960:C(U+0043,1B)", fillcolor="#FF5800", fontcolor="black", pos="1.36,2.52!"]
+    "X1_L_0_3":s -- "X1_L_1_3":n
+    "X1_L_1_0" [label="X1:Ll1,0\n960:D(U+0044,1B)", fillcolor="#FF5800", fontcolor="black", pos="0.32,2.17!"]
+    "X1_L_1_0":e -- "X1_L_1_1":w
+    "X1_L_1_0":s -- "X1_L_2_0":n
+    "X1_L_1_1" [label="X1:Ll1,1\n960:E(U+0045,1B)", fillcolor="#FF5800", fontcolor="black", pos="0.67,2.17!"]
+    "X1_L_1_1":e -- "X1_L_1_2":w
+    "X1_L_1_1":s -- "X1_L_2_1":n
+    "X1_L_1_2" [label="X1:Ll1,2\n960:F(U+0046,1B)", fillcolor="#FF5800", fontcolor="black", pos="1.02,2.17!"]
+    "X1_L_1_2":e -- "X1_L_1_3":w
+    "X1_L_1_2":s -- "X1_L_2_2":n
+    "X1_L_1_3" [label="X1:Ll1,3\n960:G(U+0047,1B)", fillcolor="#FF5800", fontcolor="black", pos="1.36,2.17!"]
+    "X1_L_1_3":s -- "X1_L_2_3":n
+    "X1_L_2_0" [label="X1:Ll2,0\n960:H(U+0048,1B)", fillcolor="#FF5800", fontcolor="black", pos="0.32,1.81!"]
+    "X1_L_2_0":e -- "X1_L_2_1":w
+    "X1_L_2_0":s -- "X1_L_3_0":n
+    "X1_L_2_1" [label="X1:Ll2,1\n960:I(U+0049,1B)", fillcolor="#FF5800", fontcolor="black", pos="0.67,1.81!"]
+    "X1_L_2_1":e -- "X1_L_2_2":w
+    "X1_L_2_1":s -- "X1_L_3_1":n
+    "X1_L_2_2" [label="X1:Ll2,2\n960:J(U+004A,1B)", fillcolor="#FF5800", fontcolor="black", pos="1.02,1.81!"]
+    "X1_L_2_2":e -- "X1_L_2_3":w
+    "X1_L_2_2":s -- "X1_L_3_2":n
+    "X1_L_2_3" [label="X1:Ll2,3\n960:K(U+004B,1B)", fillcolor="#FF5800", fontcolor="black", pos="1.36,1.81!"]
+    "X1_L_2_3":s -- "X1_L_3_3":n
+    "X1_L_3_0" [label="X1:Ll3,0\n960:L(U+004C,1B)", fillcolor="#FF5800", fontcolor="black", pos="0.32,1.47!"]
+    "X1_L_3_0":e -- "X1_L_3_1":w
+    "X1_L_3_1" [label="X1:Ll3,1\n960:M(U+004D,1B)", fillcolor="#FF5800", fontcolor="black", pos="0.67,1.47!"]
+    "X1_L_3_1":e -- "X1_L_3_2":w
+    "X1_L_3_2" [label="X1:Ll3,2\n960:N(U+004E,1B)", fillcolor="#FF5800", fontcolor="black", pos="1.02,1.47!"]
+    "X1_L_3_2":e -- "X1_L_3_3":w
+    "X1_L_3_3" [label="X1:Ll3,3\n960:O(U+004F,1B)", fillcolor="#FF5800", fontcolor="black", pos="1.36,1.47!"]
+    "X1_F_0_0" [label="X1:Ff0,0\n437:@(U+0040,1B)", fillcolor="#009B48", fontcolor="white", pos="1.72,2.52!"]
+    "X1_F_0_0":e -- "X1_F_0_1":w
+    "X1_F_0_0":s -- "X1_F_1_0":n
+    "X1_F_0_1" [label="X1:Ff0,1\n437:A(U+0041,1B)", fillcolor="#009B48", fontcolor="white", pos="2.06,2.52!"]
+    "X1_F_0_1":e -- "X1_F_0_2":w
+    "X1_F_0_1":s -- "X1_F_1_1":n
+    "X1_F_0_2" [label="X1:Ff0,2\n437:B(U+0042,1B)", fillcolor="#009B48", fontcolor="white", pos="2.42,2.52!"]
+    "X1_F_0_2":e -- "X1_F_0_3":w
+    "X1_F_0_2":s -- "X1_F_1_2":n
+    "X1_F_0_3" [label="X1:Ff0,3\n437:C(U+0043,1B)", fillcolor="#009B48", fontcolor="white", pos="2.77,2.52!"]
+    "X1_F_0_3":s -- "X1_F_1_3":n
+    "X1_F_1_0" [label="X1:Ff1,0\n437:D(U+0044,1B)", fillcolor="#009B48", fontcolor="white", pos="1.72,2.17!"]
+    "X1_F_1_0":e -- "X1_F_1_1":w
+    "X1_F_1_0":s -- "X1_F_2_0":n
+    "X1_F_1_1" [label="X1:Ff1,1\n437:E(U+0045,1B)", fillcolor="#009B48", fontcolor="white", pos="2.06,2.17!"]
+    "X1_F_1_1":e -- "X1_F_1_2":w
+    "X1_F_1_1":s -- "X1_F_2_1":n
+    "X1_F_1_2" [label="X1:Ff1,2\n437:F(U+0046,1B)", fillcolor="#009B48", fontcolor="white", pos="2.42,2.17!"]
+    "X1_F_1_2":e -- "X1_F_1_3":w
+    "X1_F_1_2":s -- "X1_F_2_2":n
+    "X1_F_1_3" [label="X1:Ff1,3\n437:G(U+0047,1B)", fillcolor="#009B48", fontcolor="white", pos="2.77,2.17!"]
+    "X1_F_1_3":s -- "X1_F_2_3":n
+    "X1_F_2_0" [label="X1:Ff2,0\n437:H(U+0048,1B)", fillcolor="#009B48", fontcolor="white", pos="1.72,1.81!"]
+    "X1_F_2_0":e -- "X1_F_2_1":w
+    "X1_F_2_0":s -- "X1_F_3_0":n
+    "X1_F_2_1" [label="X1:Ff2,1\n437:I(U+0049,1B)", fillcolor="#009B48", fontcolor="white", pos="2.06,1.81!"]
+    "X1_F_2_1":e -- "X1_F_2_2":w
+    "X1_F_2_1":s -- "X1_F_3_1":n
+    "X1_F_2_2" [label="X1:Ff2,2\n437:J(U+004A,1B)", fillcolor="#009B48", fontcolor="white", pos="2.42,1.81!"]
+    "X1_F_2_2":e -- "X1_F_2_3":w
+    "X1_F_2_2":s -- "X1_F_3_2":n
+    "X1_F_2_3" [label="X1:Ff2,3\n437:K(U+004B,1B)", fillcolor="#009B48", fontcolor="white", pos="2.77,1.81!"]
+    "X1_F_2_3":s -- "X1_F_3_3":n
+    "X1_F_3_0" [label="X1:Ff3,0\n437:L(U+004C,1B)", fillcolor="#009B48", fontcolor="white", pos="1.72,1.47!"]
+    "X1_F_3_0":e -- "X1_F_3_1":w
+    "X1_F_3_1" [label="X1:Ff3,1\n437:M(U+004D,1B)", fillcolor="#009B48", fontcolor="white", pos="2.06,1.47!"]
+    "X1_F_3_1":e -- "X1_F_3_2":w
+    "X1_F_3_2" [label="X1:Ff3,2\n437:N(U+004E,1B)", fillcolor="#009B48", fontcolor="white", pos="2.42,1.47!"]
+    "X1_F_3_2":e -- "X1_F_3_3":w
+    "X1_F_3_3" [label="X1:Ff3,3\n437:O(U+004F,1B)", fillcolor="#009B48", fontcolor="white", pos="2.77,1.47!"]
+    "X1_R_0_0" [label="X1:Rr0,0\n646:§(U+00A7,2B)⌘", fillcolor="#FF758F", fontcolor="white", pos="3.11,2.52!"]
+    "X1_R_0_0":e -- "X1_R_0_1":w
+    "X1_R_0_0":s -- "X1_R_1_0":n
+    "X1_R_0_1" [label="X1:Rr0,1\n646:A(U+0041,1B)", fillcolor="#B71234", fontcolor="white", pos="3.46,2.52!"]
+    "X1_R_0_1":e -- "X1_R_0_2":w
+    "X1_R_0_1":s -- "X1_R_1_1":n
+    "X1_R_0_2" [label="X1:Rr0,2\n646:B(U+0042,1B)", fillcolor="#B71234", fontcolor="white", pos="3.81,2.52!"]
+    "X1_R_0_2":e -- "X1_R_0_3":w
+    "X1_R_0_2":s -- "X1_R_1_2":n
+    "X1_R_0_3" [label="X1:Rr0,3\n646:C(U+0043,1B)", fillcolor="#B71234", fontcolor="white", pos="4.16,2.52!"]
+    "X1_R_0_3":s -- "X1_R_1_3":n
+    "X1_R_1_0" [label="X1:Rr1,0\n646:D(U+0044,1B)", fillcolor="#B71234", fontcolor="white", pos="3.11,2.17!"]
+    "X1_R_1_0":e -- "X1_R_1_1":w
+    "X1_R_1_0":s -- "X1_R_2_0":n
+    "X1_R_1_1" [label="X1:Rr1,1\n646:E(U+0045,1B)", fillcolor="#B71234", fontcolor="white", pos="3.46,2.17!"]
+    "X1_R_1_1":e -- "X1_R_1_2":w
+    "X1_R_1_1":s -- "X1_R_2_1":n
+    "X1_R_1_2" [label="X1:Rr1,2\n646:F(U+0046,1B)", fillcolor="#B71234", fontcolor="white", pos="3.81,2.17!"]
+    "X1_R_1_2":e -- "X1_R_1_3":w
+    "X1_R_1_2":s -- "X1_R_2_2":n
+    "X1_R_1_3" [label="X1:Rr1,3\n646:G(U+0047,1B)", fillcolor="#B71234", fontcolor="white", pos="4.16,2.17!"]
+    "X1_R_1_3":s -- "X1_R_2_3":n
+    "X1_R_2_0" [label="X1:Rr2,0\n646:H(U+0048,1B)", fillcolor="#B71234", fontcolor="white", pos="3.11,1.81!"]
+    "X1_R_2_0":e -- "X1_R_2_1":w
+    "X1_R_2_0":s -- "X1_R_3_0":n
+    "X1_R_2_1" [label="X1:Rr2,1\n646:I(U+0049,1B)", fillcolor="#B71234", fontcolor="white", pos="3.46,1.81!"]
+    "X1_R_2_1":e -- "X1_R_2_2":w
+    "X1_R_2_1":s -- "X1_R_3_1":n
+    "X1_R_2_2" [label="X1:Rr2,2\n646:J(U+004A,1B)", fillcolor="#B71234", fontcolor="white", pos="3.81,1.81!"]
+    "X1_R_2_2":e -- "X1_R_2_3":w
+    "X1_R_2_2":s -- "X1_R_3_2":n
+    "X1_R_2_3" [label="X1:Rr2,3\n646:K(U+004B,1B)", fillcolor="#B71234", fontcolor="white", pos="4.16,1.81!"]
+    "X1_R_2_3":s -- "X1_R_3_3":n
+    "X1_R_3_0" [label="X1:Rr3,0\n646:L(U+004C,1B)", fillcolor="#B71234", fontcolor="white", pos="3.11,1.47!"]
+    "X1_R_3_0":e -- "X1_R_3_1":w
+    "X1_R_3_1" [label="X1:Rr3,1\n646:M(U+004D,1B)", fillcolor="#B71234", fontcolor="white", pos="3.46,1.47!"]
+    "X1_R_3_1":e -- "X1_R_3_2":w
+    "X1_R_3_2" [label="X1:Rr3,2\n646:N(U+004E,1B)", fillcolor="#B71234", fontcolor="white", pos="3.81,1.47!"]
+    "X1_R_3_2":e -- "X1_R_3_3":w
+    "X1_R_3_3" [label="X1:Rr3,3\n646:O(U+004F,1B)", fillcolor="#B71234", fontcolor="white", pos="4.16,1.47!"]
+    "X1_B_0_0" [label="X1:Bb0,0\nHEAD:§|U+00A7(2B)⌘", fillcolor="#FFD3A5", fontcolor="white", pos="4.51,2.52!"]
+    "X1_B_0_0":e -- "X1_B_0_1":w
+    "X1_B_0_0":s -- "X1_B_1_0":n
+    "X1_B_0_1" [label="X1:Bb0,1\nHEAD:A|U+0041(1B)", fillcolor="#0046AD", fontcolor="white", pos="4.86,2.52!"]
+    "X1_B_0_1":e -- "X1_B_0_2":w
+    "X1_B_0_1":s -- "X1_B_1_1":n
+    "X1_B_0_2" [label="X1:Bb0,2\nHEAD:B|U+0042(1B)", fillcolor="#0046AD", fontcolor="white", pos="5.21,2.52!"]
+    "X1_B_0_2":e -- "X1_B_0_3":w
+    "X1_B_0_2":s -- "X1_B_1_2":n
+    "X1_B_0_3" [label="X1:Bb0,3\nHEAD:C|U+0043(1B)", fillcolor="#0046AD", fontcolor="white", pos="5.56,2.52!"]
+    "X1_B_0_3":s -- "X1_B_1_3":n
+    "X1_B_1_0" [label="X1:Bb1,0\nHEAD:D|U+0044(1B)", fillcolor="#0046AD", fontcolor="white", pos="4.51,2.17!"]
+    "X1_B_1_0":e -- "X1_B_1_1":w
+    "X1_B_1_0":s -- "X1_B_2_0":n
+    "X1_B_1_1" [label="X1:Bb1,1\nHEAD:E|U+0045(1B)", fillcolor="#0046AD", fontcolor="white", pos="4.86,2.17!"]
+    "X1_B_1_1":e -- "X1_B_1_2":w
+    "X1_B_1_1":s -- "X1_B_2_1":n
+    "X1_B_1_2" [label="X1:Bb1,2\nHEAD:F|U+0046(1B)", fillcolor="#0046AD", fontcolor="white", pos="5.21,2.17!"]
+    "X1_B_1_2":e -- "X1_B_1_3":w
+    "X1_B_1_2":s -- "X1_B_2_2":n
+    "X1_B_1_3" [label="X1:Bb1,3\nHEAD:G|U+0047(1B)", fillcolor="#0046AD", fontcolor="white", pos="5.56,2.17!"]
+    "X1_B_1_3":s -- "X1_B_2_3":n
+    "X1_B_2_0" [label="X1:Bb2,0\nHEAD:H|U+0048(1B)", fillcolor="#0046AD", fontcolor="white", pos="4.51,1.81!"]
+    "X1_B_2_0":e -- "X1_B_2_1":w
+    "X1_B_2_0":s -- "X1_B_3_0":n
+    "X1_B_2_1" [label="X1:Bb2,1\nHEAD:I|U+0049(1B)", fillcolor="#0046AD", fontcolor="white", pos="4.86,1.81!"]
+    "X1_B_2_1":e -- "X1_B_2_2":w
+    "X1_B_2_1":s -- "X1_B_3_1":n
+    "X1_B_2_2" [label="X1:Bb2,2\nHEAD:J|U+004A(1B)", fillcolor="#0046AD", fontcolor="white", pos="5.21,1.81!"]
+    "X1_B_2_2":e -- "X1_B_2_3":w
+    "X1_B_2_2":s -- "X1_B_3_2":n
+    "X1_B_2_3" [label="X1:Bb2,3\nHEAD:K|U+004B(1B)", fillcolor="#0046AD", fontcolor="white", pos="5.56,1.81!"]
+    "X1_B_2_3":s -- "X1_B_3_3":n
+    "X1_B_3_0" [label="X1:Bb3,0\nHEAD:L|U+004C(1B)", fillcolor="#0046AD", fontcolor="white", pos="4.51,1.47!"]
+    "X1_B_3_0":e -- "X1_B_3_1":w
+    "X1_B_3_1" [label="X1:Bb3,1\nHEAD:M|U+004D(1B)", fillcolor="#0046AD", fontcolor="white", pos="4.86,1.47!"]
+    "X1_B_3_1":e -- "X1_B_3_2":w
+    "X1_B_3_2" [label="X1:Bb3,2\nHEAD:N|U+004E(1B)", fillcolor="#0046AD", fontcolor="white", pos="5.21,1.47!"]
+    "X1_B_3_2":e -- "X1_B_3_3":w
+    "X1_B_3_3" [label="X1:Bb3,3\nHEAD:O|U+004F(1B)", fillcolor="#0046AD", fontcolor="white", pos="5.56,1.47!"]
+    "X1_D_0_0" [label="X1:Dd0,0\n869:└(U+2514,3B)", fillcolor="#FFD500", fontcolor="black", pos="1.72,1.11!"]
+    "X1_D_0_0":e -- "X1_D_0_1":w
+    "X1_D_0_0":s -- "X1_D_1_0":n
+    "X1_D_0_1" [label="X1:Dd0,1\n869:┴(U+2534,3B)", fillcolor="#FFD500", fontcolor="black", pos="2.06,1.11!"]
+    "X1_D_0_1":e -- "X1_D_0_2":w
+    "X1_D_0_1":s -- "X1_D_1_1":n
+    "X1_D_0_2" [label="X1:Dd0,2\n869:┬(U+252C,3B)", fillcolor="#FFD500", fontcolor="black", pos="2.42,1.11!"]
+    "X1_D_0_2":e -- "X1_D_0_3":w
+    "X1_D_0_2":s -- "X1_D_1_2":n
+    "X1_D_0_3" [label="X1:Dd0,3\n869:├(U+251C,3B)", fillcolor="#FFD500", fontcolor="black", pos="2.77,1.11!"]
+    "X1_D_0_3":s -- "X1_D_1_3":n
+    "X1_D_1_0" [label="X1:Dd1,0\n869:─(U+2500,3B)", fillcolor="#FFD500", fontcolor="black", pos="1.72,0.77!"]
+    "X1_D_1_0":e -- "X1_D_1_1":w
+    "X1_D_1_0":s -- "X1_D_2_0":n
+    "X1_D_1_1" [label="X1:Dd1,1\n869:┼(U+253C,3B)", fillcolor="#FFD500", fontcolor="black", pos="2.06,0.77!"]
+    "X1_D_1_1":e -- "X1_D_1_2":w
+    "X1_D_1_1":s -- "X1_D_2_1":n
+    "X1_D_1_2" [label="X1:Dd1,2\n869:Π(U+03A0,2B)", fillcolor="#FFD500", fontcolor="black", pos="2.42,0.77!"]
+    "X1_D_1_2":e -- "X1_D_1_3":w
+    "X1_D_1_2":s -- "X1_D_2_2":n
+    "X1_D_1_3" [label="X1:Dd1,3\n869:Ρ(U+03A1,2B)", fillcolor="#FFD500", fontcolor="black", pos="2.77,0.77!"]
+    "X1_D_1_3":s -- "X1_D_2_3":n
+    "X1_D_2_0" [label="X1:Dd2,0\n869:╚(U+255A,3B)", fillcolor="#FFD500", fontcolor="black", pos="1.72,0.42!"]
+    "X1_D_2_0":e -- "X1_D_2_1":w
+    "X1_D_2_0":s -- "X1_D_3_0":n
+    "X1_D_2_1" [label="X1:Dd2,1\n869:╔(U+2554,3B)", fillcolor="#FFD500", fontcolor="black", pos="2.06,0.42!"]
+    "X1_D_2_1":e -- "X1_D_2_2":w
+    "X1_D_2_1":s -- "X1_D_3_1":n
+    "X1_D_2_2" [label="X1:Dd2,2\n869:╩(U+2569,3B)", fillcolor="#FFD500", fontcolor="black", pos="2.42,0.42!"]
+    "X1_D_2_2":e -- "X1_D_2_3":w
+    "X1_D_2_2":s -- "X1_D_3_2":n
+    "X1_D_2_3" [label="X1:Dd2,3\n869:╦(U+2566,3B)", fillcolor="#FFD500", fontcolor="black", pos="2.77,0.42!"]
+    "X1_D_2_3":s -- "X1_D_3_3":n
+    "X1_D_3_0" [label="X1:Dd3,0\n869:╠(U+2560,3B)", fillcolor="#FFD500", fontcolor="black", pos="1.72,0.07!"]
+    "X1_D_3_0":e -- "X1_D_3_1":w
+    "X1_D_3_1" [label="X1:Dd3,1\n869:═(U+2550,3B)", fillcolor="#FFD500", fontcolor="black", pos="2.06,0.07!"]
+    "X1_D_3_1":e -- "X1_D_3_2":w
+    "X1_D_3_2" [label="X1:Dd3,2\n869:╬(U+256C,3B)", fillcolor="#FFD500", fontcolor="black", pos="2.42,0.07!"]
+    "X1_D_3_2":e -- "X1_D_3_3":w
+    "X1_D_3_3" [label="X1:Dd3,3\n869:Σ(U+03A3,2B)", fillcolor="#FFD500", fontcolor="black", pos="2.77,0.07!"]
+    "X1_U_3_0":s -- "X1_F_0_0":n [style=dashed, color="#555555"]
+    "X1_F_3_0":s -- "X1_D_0_0":n [style=dashed, color="#555555"]
+    "X1_L_0_3":e -- "X1_F_0_0":w [style=dashed, color="#555555"]
+    "X1_F_0_3":e -- "X1_R_0_0":w [style=dashed, color="#555555"]
+    "X1_R_0_3":e -- "X1_B_0_0":w [style=dashed, color="#555555"]
+    "X1_U_3_1":s -- "X1_F_0_1":n [style=dashed, color="#555555"]
+    "X1_F_3_1":s -- "X1_D_0_1":n [style=dashed, color="#555555"]
+    "X1_L_1_3":e -- "X1_F_1_0":w [style=dashed, color="#555555"]
+    "X1_F_1_3":e -- "X1_R_1_0":w [style=dashed, color="#555555"]
+    "X1_R_1_3":e -- "X1_B_1_0":w [style=dashed, color="#555555"]
+    "X1_U_3_2":s -- "X1_F_0_2":n [style=dashed, color="#555555"]
+    "X1_F_3_2":s -- "X1_D_0_2":n [style=dashed, color="#555555"]
+    "X1_L_2_3":e -- "X1_F_2_0":w [style=dashed, color="#555555"]
+    "X1_F_2_3":e -- "X1_R_2_0":w [style=dashed, color="#555555"]
+    "X1_R_2_3":e -- "X1_B_2_0":w [style=dashed, color="#555555"]
+    "X1_U_3_3":s -- "X1_F_0_3":n [style=dashed, color="#555555"]
+    "X1_F_3_3":s -- "X1_D_0_3":n [style=dashed, color="#555555"]
+    "X1_L_3_3":e -- "X1_F_3_0":w [style=dashed, color="#555555"]
+    "X1_F_3_3":e -- "X1_R_3_0":w [style=dashed, color="#555555"]
+    "X1_R_3_3":e -- "X1_B_3_0":w [style=dashed, color="#555555"]
+
+    // === Cross 2 (Base=0x80, BCD=0x0089168146913578) ===
+    "X2_U_0_0" [label="X2:Uu0,0\n0x80[C1]", fillcolor="#FFFFFF", fontcolor="black", pos="-4.17,-0.57!"]
+    "X2_U_0_0":e -- "X2_U_0_1":w
+    "X2_U_0_0":s -- "X2_U_1_0":n
+    "X2_U_0_1" [label="X2:Uu0,1\n0x81[C1]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.81,-0.57!"]
+    "X2_U_0_1":e -- "X2_U_0_2":w
+    "X2_U_0_1":s -- "X2_U_1_1":n
+    "X2_U_0_2" [label="X2:Uu0,2\n0x82[C1]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.46,-0.57!"]
+    "X2_U_0_2":e -- "X2_U_0_3":w
+    "X2_U_0_2":s -- "X2_U_1_2":n
+    "X2_U_0_3" [label="X2:Uu0,3\n0x83[C1]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.11,-0.57!"]
+    "X2_U_0_3":s -- "X2_U_1_3":n
+    "X2_U_1_0" [label="X2:Uu1,0\n0x84[C1]", fillcolor="#FFFFFF", fontcolor="black", pos="-4.17,-0.92!"]
+    "X2_U_1_0":e -- "X2_U_1_1":w
+    "X2_U_1_0":s -- "X2_U_2_0":n
+    "X2_U_1_1" [label="X2:Uu1,1\n0x85[C1]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.81,-0.92!"]
+    "X2_U_1_1":e -- "X2_U_1_2":w
+    "X2_U_1_1":s -- "X2_U_2_1":n
+    "X2_U_1_2" [label="X2:Uu1,2\n0x86[C1]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.46,-0.92!"]
+    "X2_U_1_2":e -- "X2_U_1_3":w
+    "X2_U_1_2":s -- "X2_U_2_2":n
+    "X2_U_1_3" [label="X2:Uu1,3\n0x87[C1]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.11,-0.92!"]
+    "X2_U_1_3":s -- "X2_U_2_3":n
+    "X2_U_2_0" [label="X2:Uu2,0\n0x88[C1]", fillcolor="#FFFFFF", fontcolor="black", pos="-4.17,-1.27!"]
+    "X2_U_2_0":e -- "X2_U_2_1":w
+    "X2_U_2_0":s -- "X2_U_3_0":n
+    "X2_U_2_1" [label="X2:Uu2,1\n0x89[C1]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.81,-1.27!"]
+    "X2_U_2_1":e -- "X2_U_2_2":w
+    "X2_U_2_1":s -- "X2_U_3_1":n
+    "X2_U_2_2" [label="X2:Uu2,2\n0x8A[C1]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.46,-1.27!"]
+    "X2_U_2_2":e -- "X2_U_2_3":w
+    "X2_U_2_2":s -- "X2_U_3_2":n
+    "X2_U_2_3" [label="X2:Uu2,3\n0x8B[C1]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.11,-1.27!"]
+    "X2_U_2_3":s -- "X2_U_3_3":n
+    "X2_U_3_0" [label="X2:Uu3,0\n0x8C[C1]", fillcolor="#FFFFFF", fontcolor="black", pos="-4.17,-1.61!"]
+    "X2_U_3_0":e -- "X2_U_3_1":w
+    "X2_U_3_1" [label="X2:Uu3,1\n0x8D[C1]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.81,-1.61!"]
+    "X2_U_3_1":e -- "X2_U_3_2":w
+    "X2_U_3_2" [label="X2:Uu3,2\n0x8E[C1]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.46,-1.61!"]
+    "X2_U_3_2":e -- "X2_U_3_3":w
+    "X2_U_3_3" [label="X2:Uu3,3\n0x8F[C1]", fillcolor="#FFFFFF", fontcolor="black", pos="-3.11,-1.61!"]
+    "X2_L_0_0" [label="X2:Ll0,0\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-5.56,-1.97!"]
+    "X2_L_0_0":e -- "X2_L_0_1":w
+    "X2_L_0_0":s -- "X2_L_1_0":n
+    "X2_L_0_1" [label="X2:Ll0,1\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-5.21,-1.97!"]
+    "X2_L_0_1":e -- "X2_L_0_2":w
+    "X2_L_0_1":s -- "X2_L_1_1":n
+    "X2_L_0_2" [label="X2:Ll0,2\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-4.87,-1.97!"]
+    "X2_L_0_2":e -- "X2_L_0_3":w
+    "X2_L_0_2":s -- "X2_L_1_2":n
+    "X2_L_0_3" [label="X2:Ll0,3\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-4.51,-1.97!"]
+    "X2_L_0_3":s -- "X2_L_1_3":n
+    "X2_L_1_0" [label="X2:Ll1,0\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-5.56,-2.31!"]
+    "X2_L_1_0":e -- "X2_L_1_1":w
+    "X2_L_1_0":s -- "X2_L_2_0":n
+    "X2_L_1_1" [label="X2:Ll1,1\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-5.21,-2.31!"]
+    "X2_L_1_1":e -- "X2_L_1_2":w
+    "X2_L_1_1":s -- "X2_L_2_1":n
+    "X2_L_1_2" [label="X2:Ll1,2\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-4.87,-2.31!"]
+    "X2_L_1_2":e -- "X2_L_1_3":w
+    "X2_L_1_2":s -- "X2_L_2_2":n
+    "X2_L_1_3" [label="X2:Ll1,3\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-4.51,-2.31!"]
+    "X2_L_1_3":s -- "X2_L_2_3":n
+    "X2_L_2_0" [label="X2:Ll2,0\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-5.56,-2.67!"]
+    "X2_L_2_0":e -- "X2_L_2_1":w
+    "X2_L_2_0":s -- "X2_L_3_0":n
+    "X2_L_2_1" [label="X2:Ll2,1\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-5.21,-2.67!"]
+    "X2_L_2_1":e -- "X2_L_2_2":w
+    "X2_L_2_1":s -- "X2_L_3_1":n
+    "X2_L_2_2" [label="X2:Ll2,2\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-4.87,-2.67!"]
+    "X2_L_2_2":e -- "X2_L_2_3":w
+    "X2_L_2_2":s -- "X2_L_3_2":n
+    "X2_L_2_3" [label="X2:Ll2,3\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-4.51,-2.67!"]
+    "X2_L_2_3":s -- "X2_L_3_3":n
+    "X2_L_3_0" [label="X2:Ll3,0\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-5.56,-3.02!"]
+    "X2_L_3_0":e -- "X2_L_3_1":w
+    "X2_L_3_1" [label="X2:Ll3,1\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-5.21,-3.02!"]
+    "X2_L_3_1":e -- "X2_L_3_2":w
+    "X2_L_3_2" [label="X2:Ll3,2\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-4.87,-3.02!"]
+    "X2_L_3_2":e -- "X2_L_3_3":w
+    "X2_L_3_3" [label="X2:Ll3,3\n960:·(U+00B7,2B)", fillcolor="#FF5800", fontcolor="black", pos="-4.51,-3.02!"]
+    "X2_F_0_0" [label="X2:Ff0,0\n437:Ç(U+00C7,2B)", fillcolor="#009B48", fontcolor="white", pos="-4.17,-1.97!"]
+    "X2_F_0_0":e -- "X2_F_0_1":w
+    "X2_F_0_0":s -- "X2_F_1_0":n
+    "X2_F_0_1" [label="X2:Ff0,1\n437:ü(U+00FC,2B)", fillcolor="#009B48", fontcolor="white", pos="-3.81,-1.97!"]
+    "X2_F_0_1":e -- "X2_F_0_2":w
+    "X2_F_0_1":s -- "X2_F_1_1":n
+    "X2_F_0_2" [label="X2:Ff0,2\n437:é(U+00E9,2B)", fillcolor="#009B48", fontcolor="white", pos="-3.46,-1.97!"]
+    "X2_F_0_2":e -- "X2_F_0_3":w
+    "X2_F_0_2":s -- "X2_F_1_2":n
+    "X2_F_0_3" [label="X2:Ff0,3\n437:â(U+00E2,2B)", fillcolor="#009B48", fontcolor="white", pos="-3.11,-1.97!"]
+    "X2_F_0_3":s -- "X2_F_1_3":n
+    "X2_F_1_0" [label="X2:Ff1,0\n437:ä(U+00E4,2B)", fillcolor="#009B48", fontcolor="white", pos="-4.17,-2.31!"]
+    "X2_F_1_0":e -- "X2_F_1_1":w
+    "X2_F_1_0":s -- "X2_F_2_0":n
+    "X2_F_1_1" [label="X2:Ff1,1\n437:à(U+00E0,2B)", fillcolor="#009B48", fontcolor="white", pos="-3.81,-2.31!"]
+    "X2_F_1_1":e -- "X2_F_1_2":w
+    "X2_F_1_1":s -- "X2_F_2_1":n
+    "X2_F_1_2" [label="X2:Ff1,2\n437:å(U+00E5,2B)", fillcolor="#009B48", fontcolor="white", pos="-3.46,-2.31!"]
+    "X2_F_1_2":e -- "X2_F_1_3":w
+    "X2_F_1_2":s -- "X2_F_2_2":n
+    "X2_F_1_3" [label="X2:Ff1,3\n437:ç(U+00E7,2B)", fillcolor="#009B48", fontcolor="white", pos="-3.11,-2.31!"]
+    "X2_F_1_3":s -- "X2_F_2_3":n
+    "X2_F_2_0" [label="X2:Ff2,0\n437:ê(U+00EA,2B)", fillcolor="#009B48", fontcolor="white", pos="-4.17,-2.67!"]
+    "X2_F_2_0":e -- "X2_F_2_1":w
+    "X2_F_2_0":s -- "X2_F_3_0":n
+    "X2_F_2_1" [label="X2:Ff2,1\n437:ë(U+00EB,2B)", fillcolor="#009B48", fontcolor="white", pos="-3.81,-2.67!"]
+    "X2_F_2_1":e -- "X2_F_2_2":w
+    "X2_F_2_1":s -- "X2_F_3_1":n
+    "X2_F_2_2" [label="X2:Ff2,2\n437:è(U+00E8,2B)", fillcolor="#009B48", fontcolor="white", pos="-3.46,-2.67!"]
+    "X2_F_2_2":e -- "X2_F_2_3":w
+    "X2_F_2_2":s -- "X2_F_3_2":n
+    "X2_F_2_3" [label="X2:Ff2,3\n437:ï(U+00EF,2B)", fillcolor="#009B48", fontcolor="white", pos="-3.11,-2.67!"]
+    "X2_F_2_3":s -- "X2_F_3_3":n
+    "X2_F_3_0" [label="X2:Ff3,0\n437:î(U+00EE,2B)", fillcolor="#009B48", fontcolor="white", pos="-4.17,-3.02!"]
+    "X2_F_3_0":e -- "X2_F_3_1":w
+    "X2_F_3_1" [label="X2:Ff3,1\n437:ì(U+00EC,2B)", fillcolor="#009B48", fontcolor="white", pos="-3.81,-3.02!"]
+    "X2_F_3_1":e -- "X2_F_3_2":w
+    "X2_F_3_2" [label="X2:Ff3,2\n437:Ä(U+00C4,2B)", fillcolor="#009B48", fontcolor="white", pos="-3.46,-3.02!"]
+    "X2_F_3_2":e -- "X2_F_3_3":w
+    "X2_F_3_3" [label="X2:Ff3,3\n437:Å(U+00C5,2B)", fillcolor="#009B48", fontcolor="white", pos="-3.11,-3.02!"]
+    "X2_R_0_0" [label="X2:Rr0,0\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.77,-1.97!"]
+    "X2_R_0_0":e -- "X2_R_0_1":w
+    "X2_R_0_0":s -- "X2_R_1_0":n
+    "X2_R_0_1" [label="X2:Rr0,1\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.42,-1.97!"]
+    "X2_R_0_1":e -- "X2_R_0_2":w
+    "X2_R_0_1":s -- "X2_R_1_1":n
+    "X2_R_0_2" [label="X2:Rr0,2\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.06,-1.97!"]
+    "X2_R_0_2":e -- "X2_R_0_3":w
+    "X2_R_0_2":s -- "X2_R_1_2":n
+    "X2_R_0_3" [label="X2:Rr0,3\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-1.72,-1.97!"]
+    "X2_R_0_3":s -- "X2_R_1_3":n
+    "X2_R_1_0" [label="X2:Rr1,0\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.77,-2.31!"]
+    "X2_R_1_0":e -- "X2_R_1_1":w
+    "X2_R_1_0":s -- "X2_R_2_0":n
+    "X2_R_1_1" [label="X2:Rr1,1\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.42,-2.31!"]
+    "X2_R_1_1":e -- "X2_R_1_2":w
+    "X2_R_1_1":s -- "X2_R_2_1":n
+    "X2_R_1_2" [label="X2:Rr1,2\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.06,-2.31!"]
+    "X2_R_1_2":e -- "X2_R_1_3":w
+    "X2_R_1_2":s -- "X2_R_2_2":n
+    "X2_R_1_3" [label="X2:Rr1,3\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-1.72,-2.31!"]
+    "X2_R_1_3":s -- "X2_R_2_3":n
+    "X2_R_2_0" [label="X2:Rr2,0\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.77,-2.67!"]
+    "X2_R_2_0":e -- "X2_R_2_1":w
+    "X2_R_2_0":s -- "X2_R_3_0":n
+    "X2_R_2_1" [label="X2:Rr2,1\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.42,-2.67!"]
+    "X2_R_2_1":e -- "X2_R_2_2":w
+    "X2_R_2_1":s -- "X2_R_3_1":n
+    "X2_R_2_2" [label="X2:Rr2,2\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.06,-2.67!"]
+    "X2_R_2_2":e -- "X2_R_2_3":w
+    "X2_R_2_2":s -- "X2_R_3_2":n
+    "X2_R_2_3" [label="X2:Rr2,3\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-1.72,-2.67!"]
+    "X2_R_2_3":s -- "X2_R_3_3":n
+    "X2_R_3_0" [label="X2:Rr3,0\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.77,-3.02!"]
+    "X2_R_3_0":e -- "X2_R_3_1":w
+    "X2_R_3_1" [label="X2:Rr3,1\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.42,-3.02!"]
+    "X2_R_3_1":e -- "X2_R_3_2":w
+    "X2_R_3_2" [label="X2:Rr3,2\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-2.06,-3.02!"]
+    "X2_R_3_2":e -- "X2_R_3_3":w
+    "X2_R_3_3" [label="X2:Rr3,3\n646:·(U+00B7,2B)", fillcolor="#B71234", fontcolor="white", pos="-1.72,-3.02!"]
+    "X2_B_0_0" [label="X2:Bb0,0\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-1.36,-1.97!"]
+    "X2_B_0_0":e -- "X2_B_0_1":w
+    "X2_B_0_0":s -- "X2_B_1_0":n
+    "X2_B_0_1" [label="X2:Bb0,1\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-1.02,-1.97!"]
+    "X2_B_0_1":e -- "X2_B_0_2":w
+    "X2_B_0_1":s -- "X2_B_1_1":n
+    "X2_B_0_2" [label="X2:Bb0,2\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-0.67,-1.97!"]
+    "X2_B_0_2":e -- "X2_B_0_3":w
+    "X2_B_0_2":s -- "X2_B_1_2":n
+    "X2_B_0_3" [label="X2:Bb0,3\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-0.32,-1.97!"]
+    "X2_B_0_3":s -- "X2_B_1_3":n
+    "X2_B_1_0" [label="X2:Bb1,0\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-1.36,-2.31!"]
+    "X2_B_1_0":e -- "X2_B_1_1":w
+    "X2_B_1_0":s -- "X2_B_2_0":n
+    "X2_B_1_1" [label="X2:Bb1,1\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-1.02,-2.31!"]
+    "X2_B_1_1":e -- "X2_B_1_2":w
+    "X2_B_1_1":s -- "X2_B_2_1":n
+    "X2_B_1_2" [label="X2:Bb1,2\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-0.67,-2.31!"]
+    "X2_B_1_2":e -- "X2_B_1_3":w
+    "X2_B_1_2":s -- "X2_B_2_2":n
+    "X2_B_1_3" [label="X2:Bb1,3\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-0.32,-2.31!"]
+    "X2_B_1_3":s -- "X2_B_2_3":n
+    "X2_B_2_0" [label="X2:Bb2,0\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-1.36,-2.67!"]
+    "X2_B_2_0":e -- "X2_B_2_1":w
+    "X2_B_2_0":s -- "X2_B_3_0":n
+    "X2_B_2_1" [label="X2:Bb2,1\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-1.02,-2.67!"]
+    "X2_B_2_1":e -- "X2_B_2_2":w
+    "X2_B_2_1":s -- "X2_B_3_1":n
+    "X2_B_2_2" [label="X2:Bb2,2\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-0.67,-2.67!"]
+    "X2_B_2_2":e -- "X2_B_2_3":w
+    "X2_B_2_2":s -- "X2_B_3_2":n
+    "X2_B_2_3" [label="X2:Bb2,3\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-0.32,-2.67!"]
+    "X2_B_2_3":s -- "X2_B_3_3":n
+    "X2_B_3_0" [label="X2:Bb3,0\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-1.36,-3.02!"]
+    "X2_B_3_0":e -- "X2_B_3_1":w
+    "X2_B_3_1" [label="X2:Bb3,1\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-1.02,-3.02!"]
+    "X2_B_3_1":e -- "X2_B_3_2":w
+    "X2_B_3_2" [label="X2:Bb3,2\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-0.67,-3.02!"]
+    "X2_B_3_2":e -- "X2_B_3_3":w
+    "X2_B_3_3" [label="X2:Bb3,3\nHEAD:·|U+00B7(2B)", fillcolor="#0046AD", fontcolor="white", pos="-0.32,-3.02!"]
+    "X2_D_0_0" [label="X2:Dd0,0\n869:·(U+00B7,2B)", fillcolor="#FFD500", fontcolor="black", pos="-4.17,-3.36!"]
+    "X2_D_0_0":e -- "X2_D_0_1":w
+    "X2_D_0_0":s -- "X2_D_1_0":n
+    "X2_D_0_1" [label="X2:Dd0,1\n869:·(U+00B7,2B)", fillcolor="#FFD500", fontcolor="black", pos="-3.81,-3.36!"]
+    "X2_D_0_1":e -- "X2_D_0_2":w
+    "X2_D_0_1":s -- "X2_D_1_1":n
+    "X2_D_0_2" [label="X2:Dd0,2\n869:·(U+00B7,2B)", fillcolor="#FFD500", fontcolor="black", pos="-3.46,-3.36!"]
+    "X2_D_0_2":e -- "X2_D_0_3":w
+    "X2_D_0_2":s -- "X2_D_1_2":n
+    "X2_D_0_3" [label="X2:Dd0,3\n869:·(U+00B7,2B)", fillcolor="#FFD500", fontcolor="black", pos="-3.11,-3.36!"]
+    "X2_D_0_3":s -- "X2_D_1_3":n
+    "X2_D_1_0" [label="X2:Dd1,0\n869:·(U+00B7,2B)", fillcolor="#FFD500", fontcolor="black", pos="-4.17,-3.71!"]
+    "X2_D_1_0":e -- "X2_D_1_1":w
+    "X2_D_1_0":s -- "X2_D_2_0":n
+    "X2_D_1_1" [label="X2:Dd1,1\n869:·(U+00B7,2B)", fillcolor="#FFD500", fontcolor="black", pos="-3.81,-3.71!"]
+    "X2_D_1_1":e -- "X2_D_1_2":w
+    "X2_D_1_1":s -- "X2_D_2_1":n
+    "X2_D_1_2" [label="X2:Dd1,2\n869:Ά(U+0386,2B)", fillcolor="#FFD500", fontcolor="black", pos="-3.46,-3.71!"]
+    "X2_D_1_2":e -- "X2_D_1_3":w
+    "X2_D_1_2":s -- "X2_D_2_2":n
+    "X2_D_1_3" [label="X2:Dd1,3\n869:·(U+00B7,2B)", fillcolor="#FFD500", fontcolor="black", pos="-3.11,-3.71!"]
+    "X2_D_1_3":s -- "X2_D_2_3":n
+    "X2_D_2_0" [label="X2:Dd2,0\n869:·(U+00B7,2B)", fillcolor="#FFD500", fontcolor="black", pos="-4.17,-4.06!"]
+    "X2_D_2_0":e -- "X2_D_2_1":w
+    "X2_D_2_0":s -- "X2_D_3_0":n
+    "X2_D_2_1" [label="X2:Dd2,1\n869:¬(U+00AC,2B)", fillcolor="#FFD500", fontcolor="black", pos="-3.81,-4.06!"]
+    "X2_D_2_1":e -- "X2_D_2_2":w
+    "X2_D_2_1":s -- "X2_D_3_1":n
+    "X2_D_2_2" [label="X2:Dd2,2\n869:¦(U+00A6,2B)", fillcolor="#FFD500", fontcolor="black", pos="-3.46,-4.06!"]
+    "X2_D_2_2":e -- "X2_D_2_3":w
+    "X2_D_2_2":s -- "X2_D_3_2":n
+    "X2_D_2_3" [label="X2:Dd2,3\n869:‘(U+2018,3B)", fillcolor="#FFD500", fontcolor="black", pos="-3.11,-4.06!"]
+    "X2_D_2_3":s -- "X2_D_3_3":n
+    "X2_D_3_0" [label="X2:Dd3,0\n869:’(U+2019,3B)", fillcolor="#FFD500", fontcolor="black", pos="-4.17,-4.42!"]
+    "X2_D_3_0":e -- "X2_D_3_1":w
+    "X2_D_3_1" [label="X2:Dd3,1\n869:Έ(U+0388,2B)", fillcolor="#FFD500", fontcolor="black", pos="-3.81,-4.42!"]
+    "X2_D_3_1":e -- "X2_D_3_2":w
+    "X2_D_3_2" [label="X2:Dd3,2\n869:―(U+2015,3B)", fillcolor="#FFD500", fontcolor="black", pos="-3.46,-4.42!"]
+    "X2_D_3_2":e -- "X2_D_3_3":w
+    "X2_D_3_3" [label="X2:Dd3,3\n869:Ή(U+0389,2B)", fillcolor="#FFD500", fontcolor="black", pos="-3.11,-4.42!"]
+    "X2_U_3_0":s -- "X2_F_0_0":n [style=dashed, color="#555555"]
+    "X2_F_3_0":s -- "X2_D_0_0":n [style=dashed, color="#555555"]
+    "X2_L_0_3":e -- "X2_F_0_0":w [style=dashed, color="#555555"]
+    "X2_F_0_3":e -- "X2_R_0_0":w [style=dashed, color="#555555"]
+    "X2_R_0_3":e -- "X2_B_0_0":w [style=dashed, color="#555555"]
+    "X2_U_3_1":s -- "X2_F_0_1":n [style=dashed, color="#555555"]
+    "X2_F_3_1":s -- "X2_D_0_1":n [style=dashed, color="#555555"]
+    "X2_L_1_3":e -- "X2_F_1_0":w [style=dashed, color="#555555"]
+    "X2_F_1_3":e -- "X2_R_1_0":w [style=dashed, color="#555555"]
+    "X2_R_1_3":e -- "X2_B_1_0":w [style=dashed, color="#555555"]
+    "X2_U_3_2":s -- "X2_F_0_2":n [style=dashed, color="#555555"]
+    "X2_F_3_2":s -- "X2_D_0_2":n [style=dashed, color="#555555"]
+    "X2_L_2_3":e -- "X2_F_2_0":w [style=dashed, color="#555555"]
+    "X2_F_2_3":e -- "X2_R_2_0":w [style=dashed, color="#555555"]
+    "X2_R_2_3":e -- "X2_B_2_0":w [style=dashed, color="#555555"]
+    "X2_U_3_3":s -- "X2_F_0_3":n [style=dashed, color="#555555"]
+    "X2_F_3_3":s -- "X2_D_0_3":n [style=dashed, color="#555555"]
+    "X2_L_3_3":e -- "X2_F_3_0":w [style=dashed, color="#555555"]
+    "X2_F_3_3":e -- "X2_R_3_0":w [style=dashed, color="#555555"]
+    "X2_R_3_3":e -- "X2_B_3_0":w [style=dashed, color="#555555"]
+
+    // === Cross 3 (Base=0xC0, BCD=0x0089168170370367) ===
+    "X3_U_0_0" [label="X3:Uu0,0\n0xC0[GR]", fillcolor="#FFFFFF", fontcolor="black", pos="1.72,-0.57!"]
+    "X3_U_0_0":e -- "X3_U_0_1":w
+    "X3_U_0_0":s -- "X3_U_1_0":n
+    "X3_U_0_1" [label="X3:Uu0,1\n0xC1[GR]", fillcolor="#FFFFFF", fontcolor="black", pos="2.06,-0.57!"]
+    "X3_U_0_1":e -- "X3_U_0_2":w
+    "X3_U_0_1":s -- "X3_U_1_1":n
+    "X3_U_0_2" [label="X3:Uu0,2\n0xC2[GR]", fillcolor="#FFFFFF", fontcolor="black", pos="2.42,-0.57!"]
+    "X3_U_0_2":e -- "X3_U_0_3":w
+    "X3_U_0_2":s -- "X3_U_1_2":n
+    "X3_U_0_3" [label="X3:Uu0,3\n0xC3[GR]", fillcolor="#FFFFFF", fontcolor="black", pos="2.77,-0.57!"]
+    "X3_U_0_3":s -- "X3_U_1_3":n
+    "X3_U_1_0" [label="X3:Uu1,0\n0xC4[GR]", fillcolor="#FFFFFF", fontcolor="black", pos="1.72,-0.92!"]
+    "X3_U_1_0":e -- "X3_U_1_1":w
+    "X3_U_1_0":s -- "X3_U_2_0":n
+    "X3_U_1_1" [label="X3:Uu1,1\n0xC5[GR]", fillcolor="#FFFFFF", fontcolor="black", pos="2.06,-0.92!"]
+    "X3_U_1_1":e -- "X3_U_1_2":w
+    "X3_U_1_1":s -- "X3_U_2_1":n
+    "X3_U_1_2" [label="X3:Uu1,2\n0xC6[GR]", fillcolor="#FFFFFF", fontcolor="black", pos="2.42,-0.92!"]
+    "X3_U_1_2":e -- "X3_U_1_3":w
+    "X3_U_1_2":s -- "X3_U_2_2":n
+    "X3_U_1_3" [label="X3:Uu1,3\n0xC7[GR]", fillcolor="#FFFFFF", fontcolor="black", pos="2.77,-0.92!"]
+    "X3_U_1_3":s -- "X3_U_2_3":n
+    "X3_U_2_0" [label="X3:Uu2,0\n0xC8[GR]", fillcolor="#FFFFFF", fontcolor="black", pos="1.72,-1.27!"]
+    "X3_U_2_0":e -- "X3_U_2_1":w
+    "X3_U_2_0":s -- "X3_U_3_0":n
+    "X3_U_2_1" [label="X3:Uu2,1\n0xC9[GR]", fillcolor="#FFFFFF", fontcolor="black", pos="2.06,-1.27!"]
+    "X3_U_2_1":e -- "X3_U_2_2":w
+    "X3_U_2_1":s -- "X3_U_3_1":n
+    "X3_U_2_2" [label="X3:Uu2,2\n0xCA[GR]", fillcolor="#FFFFFF", fontcolor="black", pos="2.42,-1.27!"]
+    "X3_U_2_2":e -- "X3_U_2_3":w
+    "X3_U_2_2":s -- "X3_U_3_2":n
+    "X3_U_2_3" [label="X3:Uu2,3\n0xCB[GR]", fillcolor="#FFFFFF", fontcolor="black", pos="2.77,-1.27!"]
+    "X3_U_2_3":s -- "X3_U_3_3":n
+    "X3_U_3_0" [label="X3:Uu3,0\n0xCC[GR]", fillcolor="#FFFFFF", fontcolor="black", pos="1.72,-1.61!"]
+    "X3_U_3_0":e -- "X3_U_3_1":w
+    "X3_U_3_1" [label="X3:Uu3,1\n0xCD[GR]", fillcolor="#FFFFFF", fontcolor="black", pos="2.06,-1.61!"]
+    "X3_U_3_1":e -- "X3_U_3_2":w
+    "X3_U_3_2" [label="X3:Uu3,2\n0xCE[GR]", fillcolor="#FFFFFF", fontcolor="black", pos="2.42,-1.61!"]
+    "X3_U_3_2":e -- "X3_U_3_3":w
+    "X3_U_3_3" [label="X3:Uu3,3\n0xCF[GR]", fillcolor="#FFFFFF", fontcolor="black", pos="2.77,-1.61!"]
+    "X3_L_0_0" [label="X3:Ll0,0\n960:@(U+0040,1B)", fillcolor="#FF5800", fontcolor="black", pos="0.32,-1.97!"]
+    "X3_L_0_0":e -- "X3_L_0_1":w
+    "X3_L_0_0":s -- "X3_L_1_0":n
+    "X3_L_0_1" [label="X3:Ll0,1\n960:A(U+0041,1B)", fillcolor="#FF5800", fontcolor="black", pos="0.67,-1.97!"]
+    "X3_L_0_1":e -- "X3_L_0_2":w
+    "X3_L_0_1":s -- "X3_L_1_1":n
+    "X3_L_0_2" [label="X3:Ll0,2\n960:B(U+0042,1B)", fillcolor="#FF5800", fontcolor="black", pos="1.02,-1.97!"]
+    "X3_L_0_2":e -- "X3_L_0_3":w
+    "X3_L_0_2":s -- "X3_L_1_2":n
+    "X3_L_0_3" [label="X3:Ll0,3\n960:C(U+0043,1B)", fillcolor="#FF5800", fontcolor="black", pos="1.36,-1.97!"]
+    "X3_L_0_3":s -- "X3_L_1_3":n
+    "X3_L_1_0" [label="X3:Ll1,0\n960:D(U+0044,1B)", fillcolor="#FF5800", fontcolor="black", pos="0.32,-2.31!"]
+    "X3_L_1_0":e -- "X3_L_1_1":w
+    "X3_L_1_0":s -- "X3_L_2_0":n
+    "X3_L_1_1" [label="X3:Ll1,1\n960:E(U+0045,1B)", fillcolor="#FF5800", fontcolor="black", pos="0.67,-2.31!"]
+    "X3_L_1_1":e -- "X3_L_1_2":w
+    "X3_L_1_1":s -- "X3_L_2_1":n
+    "X3_L_1_2" [label="X3:Ll1,2\n960:F(U+0046,1B)", fillcolor="#FF5800", fontcolor="black", pos="1.02,-2.31!"]
+    "X3_L_1_2":e -- "X3_L_1_3":w
+    "X3_L_1_2":s -- "X3_L_2_2":n
+    "X3_L_1_3" [label="X3:Ll1,3\n960:G(U+0047,1B)", fillcolor="#FF5800", fontcolor="black", pos="1.36,-2.31!"]
+    "X3_L_1_3":s -- "X3_L_2_3":n
+    "X3_L_2_0" [label="X3:Ll2,0\n960:H(U+0048,1B)", fillcolor="#FF5800", fontcolor="black", pos="0.32,-2.67!"]
+    "X3_L_2_0":e -- "X3_L_2_1":w
+    "X3_L_2_0":s -- "X3_L_3_0":n
+    "X3_L_2_1" [label="X3:Ll2,1\n960:I(U+0049,1B)", fillcolor="#FF5800", fontcolor="black", pos="0.67,-2.67!"]
+    "X3_L_2_1":e -- "X3_L_2_2":w
+    "X3_L_2_1":s -- "X3_L_3_1":n
+    "X3_L_2_2" [label="X3:Ll2,2\n960:J(U+004A,1B)", fillcolor="#FF5800", fontcolor="black", pos="1.02,-2.67!"]
+    "X3_L_2_2":e -- "X3_L_2_3":w
+    "X3_L_2_2":s -- "X3_L_3_2":n
+    "X3_L_2_3" [label="X3:Ll2,3\n960:K(U+004B,1B)", fillcolor="#FF5800", fontcolor="black", pos="1.36,-2.67!"]
+    "X3_L_2_3":s -- "X3_L_3_3":n
+    "X3_L_3_0" [label="X3:Ll3,0\n960:L(U+004C,1B)", fillcolor="#FF5800", fontcolor="black", pos="0.32,-3.02!"]
+    "X3_L_3_0":e -- "X3_L_3_1":w
+    "X3_L_3_1" [label="X3:Ll3,1\n960:M(U+004D,1B)", fillcolor="#FF5800", fontcolor="black", pos="0.67,-3.02!"]
+    "X3_L_3_1":e -- "X3_L_3_2":w
+    "X3_L_3_2" [label="X3:Ll3,2\n960:N(U+004E,1B)", fillcolor="#FF5800", fontcolor="black", pos="1.02,-3.02!"]
+    "X3_L_3_2":e -- "X3_L_3_3":w
+    "X3_L_3_3" [label="X3:Ll3,3\n960:O(U+004F,1B)", fillcolor="#FF5800", fontcolor="black", pos="1.36,-3.02!"]
+    "X3_F_0_0" [label="X3:Ff0,0\n437:└(U+2514,3B)", fillcolor="#009B48", fontcolor="white", pos="1.72,-1.97!"]
+    "X3_F_0_0":e -- "X3_F_0_1":w
+    "X3_F_0_0":s -- "X3_F_1_0":n
+    "X3_F_0_1" [label="X3:Ff0,1\n437:┴(U+2534,3B)", fillcolor="#009B48", fontcolor="white", pos="2.06,-1.97!"]
+    "X3_F_0_1":e -- "X3_F_0_2":w
+    "X3_F_0_1":s -- "X3_F_1_1":n
+    "X3_F_0_2" [label="X3:Ff0,2\n437:┬(U+252C,3B)", fillcolor="#009B48", fontcolor="white", pos="2.42,-1.97!"]
+    "X3_F_0_2":e -- "X3_F_0_3":w
+    "X3_F_0_2":s -- "X3_F_1_2":n
+    "X3_F_0_3" [label="X3:Ff0,3\n437:├(U+251C,3B)", fillcolor="#009B48", fontcolor="white", pos="2.77,-1.97!"]
+    "X3_F_0_3":s -- "X3_F_1_3":n
+    "X3_F_1_0" [label="X3:Ff1,0\n437:─(U+2500,3B)", fillcolor="#009B48", fontcolor="white", pos="1.72,-2.31!"]
+    "X3_F_1_0":e -- "X3_F_1_1":w
+    "X3_F_1_0":s -- "X3_F_2_0":n
+    "X3_F_1_1" [label="X3:Ff1,1\n437:┼(U+253C,3B)", fillcolor="#009B48", fontcolor="white", pos="2.06,-2.31!"]
+    "X3_F_1_1":e -- "X3_F_1_2":w
+    "X3_F_1_1":s -- "X3_F_2_1":n
+    "X3_F_1_2" [label="X3:Ff1,2\n437:╞(U+255E,3B)", fillcolor="#009B48", fontcolor="white", pos="2.42,-2.31!"]
+    "X3_F_1_2":e -- "X3_F_1_3":w
+    "X3_F_1_2":s -- "X3_F_2_2":n
+    "X3_F_1_3" [label="X3:Ff1,3\n437:╟(U+255F,3B)", fillcolor="#009B48", fontcolor="white", pos="2.77,-2.31!"]
+    "X3_F_1_3":s -- "X3_F_2_3":n
+    "X3_F_2_0" [label="X3:Ff2,0\n437:╚(U+255A,3B)", fillcolor="#009B48", fontcolor="white", pos="1.72,-2.67!"]
+    "X3_F_2_0":e -- "X3_F_2_1":w
+    "X3_F_2_0":s -- "X3_F_3_0":n
+    "X3_F_2_1" [label="X3:Ff2,1\n437:╔(U+2554,3B)", fillcolor="#009B48", fontcolor="white", pos="2.06,-2.67!"]
+    "X3_F_2_1":e -- "X3_F_2_2":w
+    "X3_F_2_1":s -- "X3_F_3_1":n
+    "X3_F_2_2" [label="X3:Ff2,2\n437:╩(U+2569,3B)", fillcolor="#009B48", fontcolor="white", pos="2.42,-2.67!"]
+    "X3_F_2_2":e -- "X3_F_2_3":w
+    "X3_F_2_2":s -- "X3_F_3_2":n
+    "X3_F_2_3" [label="X3:Ff2,3\n437:╦(U+2566,3B)", fillcolor="#009B48", fontcolor="white", pos="2.77,-2.67!"]
+    "X3_F_2_3":s -- "X3_F_3_3":n
+    "X3_F_3_0" [label="X3:Ff3,0\n437:╠(U+2560,3B)", fillcolor="#009B48", fontcolor="white", pos="1.72,-3.02!"]
+    "X3_F_3_0":e -- "X3_F_3_1":w
+    "X3_F_3_1" [label="X3:Ff3,1\n437:═(U+2550,3B)", fillcolor="#009B48", fontcolor="white", pos="2.06,-3.02!"]
+    "X3_F_3_1":e -- "X3_F_3_2":w
+    "X3_F_3_2" [label="X3:Ff3,2\n437:╬(U+256C,3B)", fillcolor="#009B48", fontcolor="white", pos="2.42,-3.02!"]
+    "X3_F_3_2":e -- "X3_F_3_3":w
+    "X3_F_3_3" [label="X3:Ff3,3\n437:╧(U+2567,3B)", fillcolor="#009B48", fontcolor="white", pos="2.77,-3.02!"]
+    "X3_R_0_0" [label="X3:Rr0,0\n646:§(U+00A7,2B)⌘", fillcolor="#FF758F", fontcolor="white", pos="3.11,-1.97!"]
+    "X3_R_0_0":e -- "X3_R_0_1":w
+    "X3_R_0_0":s -- "X3_R_1_0":n
+    "X3_R_0_1" [label="X3:Rr0,1\n646:A(U+0041,1B)", fillcolor="#B71234", fontcolor="white", pos="3.46,-1.97!"]
+    "X3_R_0_1":e -- "X3_R_0_2":w
+    "X3_R_0_1":s -- "X3_R_1_1":n
+    "X3_R_0_2" [label="X3:Rr0,2\n646:B(U+0042,1B)", fillcolor="#B71234", fontcolor="white", pos="3.81,-1.97!"]
+    "X3_R_0_2":e -- "X3_R_0_3":w
+    "X3_R_0_2":s -- "X3_R_1_2":n
+    "X3_R_0_3" [label="X3:Rr0,3\n646:C(U+0043,1B)", fillcolor="#B71234", fontcolor="white", pos="4.16,-1.97!"]
+    "X3_R_0_3":s -- "X3_R_1_3":n
+    "X3_R_1_0" [label="X3:Rr1,0\n646:D(U+0044,1B)", fillcolor="#B71234", fontcolor="white", pos="3.11,-2.31!"]
+    "X3_R_1_0":e -- "X3_R_1_1":w
+    "X3_R_1_0":s -- "X3_R_2_0":n
+    "X3_R_1_1" [label="X3:Rr1,1\n646:E(U+0045,1B)", fillcolor="#B71234", fontcolor="white", pos="3.46,-2.31!"]
+    "X3_R_1_1":e -- "X3_R_1_2":w
+    "X3_R_1_1":s -- "X3_R_2_1":n
+    "X3_R_1_2" [label="X3:Rr1,2\n646:F(U+0046,1B)", fillcolor="#B71234", fontcolor="white", pos="3.81,-2.31!"]
+    "X3_R_1_2":e -- "X3_R_1_3":w
+    "X3_R_1_2":s -- "X3_R_2_2":n
+    "X3_R_1_3" [label="X3:Rr1,3\n646:G(U+0047,1B)", fillcolor="#B71234", fontcolor="white", pos="4.16,-2.31!"]
+    "X3_R_1_3":s -- "X3_R_2_3":n
+    "X3_R_2_0" [label="X3:Rr2,0\n646:H(U+0048,1B)", fillcolor="#B71234", fontcolor="white", pos="3.11,-2.67!"]
+    "X3_R_2_0":e -- "X3_R_2_1":w
+    "X3_R_2_0":s -- "X3_R_3_0":n
+    "X3_R_2_1" [label="X3:Rr2,1\n646:I(U+0049,1B)", fillcolor="#B71234", fontcolor="white", pos="3.46,-2.67!"]
+    "X3_R_2_1":e -- "X3_R_2_2":w
+    "X3_R_2_1":s -- "X3_R_3_1":n
+    "X3_R_2_2" [label="X3:Rr2,2\n646:J(U+004A,1B)", fillcolor="#B71234", fontcolor="white", pos="3.81,-2.67!"]
+    "X3_R_2_2":e -- "X3_R_2_3":w
+    "X3_R_2_2":s -- "X3_R_3_2":n
+    "X3_R_2_3" [label="X3:Rr2,3\n646:K(U+004B,1B)", fillcolor="#B71234", fontcolor="white", pos="4.16,-2.67!"]
+    "X3_R_2_3":s -- "X3_R_3_3":n
+    "X3_R_3_0" [label="X3:Rr3,0\n646:L(U+004C,1B)", fillcolor="#B71234", fontcolor="white", pos="3.11,-3.02!"]
+    "X3_R_3_0":e -- "X3_R_3_1":w
+    "X3_R_3_1" [label="X3:Rr3,1\n646:M(U+004D,1B)", fillcolor="#B71234", fontcolor="white", pos="3.46,-3.02!"]
+    "X3_R_3_1":e -- "X3_R_3_2":w
+    "X3_R_3_2" [label="X3:Rr3,2\n646:N(U+004E,1B)", fillcolor="#B71234", fontcolor="white", pos="3.81,-3.02!"]
+    "X3_R_3_2":e -- "X3_R_3_3":w
+    "X3_R_3_3" [label="X3:Rr3,3\n646:O(U+004F,1B)", fillcolor="#B71234", fontcolor="white", pos="4.16,-3.02!"]
+    "X3_B_0_0" [label="X3:Bb0,0\nHEAD:§|U+00A7(2B)⌘", fillcolor="#FFD3A5", fontcolor="white", pos="4.51,-1.97!"]
+    "X3_B_0_0":e -- "X3_B_0_1":w
+    "X3_B_0_0":s -- "X3_B_1_0":n
+    "X3_B_0_1" [label="X3:Bb0,1\nHEAD:A|U+0041(1B)", fillcolor="#0046AD", fontcolor="white", pos="4.86,-1.97!"]
+    "X3_B_0_1":e -- "X3_B_0_2":w
+    "X3_B_0_1":s -- "X3_B_1_1":n
+    "X3_B_0_2" [label="X3:Bb0,2\nHEAD:B|U+0042(1B)", fillcolor="#0046AD", fontcolor="white", pos="5.21,-1.97!"]
+    "X3_B_0_2":e -- "X3_B_0_3":w
+    "X3_B_0_2":s -- "X3_B_1_2":n
+    "X3_B_0_3" [label="X3:Bb0,3\nHEAD:C|U+0043(1B)", fillcolor="#0046AD", fontcolor="white", pos="5.56,-1.97!"]
+    "X3_B_0_3":s -- "X3_B_1_3":n
+    "X3_B_1_0" [label="X3:Bb1,0\nHEAD:D|U+0044(1B)", fillcolor="#0046AD", fontcolor="white", pos="4.51,-2.31!"]
+    "X3_B_1_0":e -- "X3_B_1_1":w
+    "X3_B_1_0":s -- "X3_B_2_0":n
+    "X3_B_1_1" [label="X3:Bb1,1\nHEAD:E|U+0045(1B)", fillcolor="#0046AD", fontcolor="white", pos="4.86,-2.31!"]
+    "X3_B_1_1":e -- "X3_B_1_2":w
+    "X3_B_1_1":s -- "X3_B_2_1":n
+    "X3_B_1_2" [label="X3:Bb1,2\nHEAD:F|U+0046(1B)", fillcolor="#0046AD", fontcolor="white", pos="5.21,-2.31!"]
+    "X3_B_1_2":e -- "X3_B_1_3":w
+    "X3_B_1_2":s -- "X3_B_2_2":n
+    "X3_B_1_3" [label="X3:Bb1,3\nHEAD:G|U+0047(1B)", fillcolor="#0046AD", fontcolor="white", pos="5.56,-2.31!"]
+    "X3_B_1_3":s -- "X3_B_2_3":n
+    "X3_B_2_0" [label="X3:Bb2,0\nHEAD:H|U+0048(1B)", fillcolor="#0046AD", fontcolor="white", pos="4.51,-2.67!"]
+    "X3_B_2_0":e -- "X3_B_2_1":w
+    "X3_B_2_0":s -- "X3_B_3_0":n
+    "X3_B_2_1" [label="X3:Bb2,1\nHEAD:I|U+0049(1B)", fillcolor="#0046AD", fontcolor="white", pos="4.86,-2.67!"]
+    "X3_B_2_1":e -- "X3_B_2_2":w
+    "X3_B_2_1":s -- "X3_B_3_1":n
+    "X3_B_2_2" [label="X3:Bb2,2\nHEAD:J|U+004A(1B)", fillcolor="#0046AD", fontcolor="white", pos="5.21,-2.67!"]
+    "X3_B_2_2":e -- "X3_B_2_3":w
+    "X3_B_2_2":s -- "X3_B_3_2":n
+    "X3_B_2_3" [label="X3:Bb2,3\nHEAD:K|U+004B(1B)", fillcolor="#0046AD", fontcolor="white", pos="5.56,-2.67!"]
+    "X3_B_2_3":s -- "X3_B_3_3":n
+    "X3_B_3_0" [label="X3:Bb3,0\nHEAD:L|U+004C(1B)", fillcolor="#0046AD", fontcolor="white", pos="4.51,-3.02!"]
+    "X3_B_3_0":e -- "X3_B_3_1":w
+    "X3_B_3_1" [label="X3:Bb3,1\nHEAD:M|U+004D(1B)", fillcolor="#0046AD", fontcolor="white", pos="4.86,-3.02!"]
+    "X3_B_3_1":e -- "X3_B_3_2":w
+    "X3_B_3_2" [label="X3:Bb3,2\nHEAD:N|U+004E(1B)", fillcolor="#0046AD", fontcolor="white", pos="5.21,-3.02!"]
+    "X3_B_3_2":e -- "X3_B_3_3":w
+    "X3_B_3_3" [label="X3:Bb3,3\nHEAD:O|U+004F(1B)", fillcolor="#0046AD", fontcolor="white", pos="5.56,-3.02!"]
+    "X3_D_0_0" [label="X3:Dd0,0\n869:└(U+2514,3B)", fillcolor="#FFD500", fontcolor="black", pos="1.72,-3.36!"]
+    "X3_D_0_0":e -- "X3_D_0_1":w
+    "X3_D_0_0":s -- "X3_D_1_0":n
+    "X3_D_0_1" [label="X3:Dd0,1\n869:┴(U+2534,3B)", fillcolor="#FFD500", fontcolor="black", pos="2.06,-3.36!"]
+    "X3_D_0_1":e -- "X3_D_0_2":w
+    "X3_D_0_1":s -- "X3_D_1_1":n
+    "X3_D_0_2" [label="X3:Dd0,2\n869:┬(U+252C,3B)", fillcolor="#FFD500", fontcolor="black", pos="2.42,-3.36!"]
+    "X3_D_0_2":e -- "X3_D_0_3":w
+    "X3_D_0_2":s -- "X3_D_1_2":n
+    "X3_D_0_3" [label="X3:Dd0,3\n869:├(U+251C,3B)", fillcolor="#FFD500", fontcolor="black", pos="2.77,-3.36!"]
+    "X3_D_0_3":s -- "X3_D_1_3":n
+    "X3_D_1_0" [label="X3:Dd1,0\n869:─(U+2500,3B)", fillcolor="#FFD500", fontcolor="black", pos="1.72,-3.71!"]
+    "X3_D_1_0":e -- "X3_D_1_1":w
+    "X3_D_1_0":s -- "X3_D_2_0":n
+    "X3_D_1_1" [label="X3:Dd1,1\n869:┼(U+253C,3B)", fillcolor="#FFD500", fontcolor="black", pos="2.06,-3.71!"]
+    "X3_D_1_1":e -- "X3_D_1_2":w
+    "X3_D_1_1":s -- "X3_D_2_1":n
+    "X3_D_1_2" [label="X3:Dd1,2\n869:Π(U+03A0,2B)", fillcolor="#FFD500", fontcolor="black", pos="2.42,-3.71!"]
+    "X3_D_1_2":e -- "X3_D_1_3":w
+    "X3_D_1_2":s -- "X3_D_2_2":n
+    "X3_D_1_3" [label="X3:Dd1,3\n869:Ρ(U+03A1,2B)", fillcolor="#FFD500", fontcolor="black", pos="2.77,-3.71!"]
+    "X3_D_1_3":s -- "X3_D_2_3":n
+    "X3_D_2_0" [label="X3:Dd2,0\n869:╚(U+255A,3B)", fillcolor="#FFD500", fontcolor="black", pos="1.72,-4.06!"]
+    "X3_D_2_0":e -- "X3_D_2_1":w
+    "X3_D_2_0":s -- "X3_D_3_0":n
+    "X3_D_2_1" [label="X3:Dd2,1\n869:╔(U+2554,3B)", fillcolor="#FFD500", fontcolor="black", pos="2.06,-4.06!"]
+    "X3_D_2_1":e -- "X3_D_2_2":w
+    "X3_D_2_1":s -- "X3_D_3_1":n
+    "X3_D_2_2" [label="X3:Dd2,2\n869:╩(U+2569,3B)", fillcolor="#FFD500", fontcolor="black", pos="2.42,-4.06!"]
+    "X3_D_2_2":e -- "X3_D_2_3":w
+    "X3_D_2_2":s -- "X3_D_3_2":n
+    "X3_D_2_3" [label="X3:Dd2,3\n869:╦(U+2566,3B)", fillcolor="#FFD500", fontcolor="black", pos="2.77,-4.06!"]
+    "X3_D_2_3":s -- "X3_D_3_3":n
+    "X3_D_3_0" [label="X3:Dd3,0\n869:╠(U+2560,3B)", fillcolor="#FFD500", fontcolor="black", pos="1.72,-4.42!"]
+    "X3_D_3_0":e -- "X3_D_3_1":w
+    "X3_D_3_1" [label="X3:Dd3,1\n869:═(U+2550,3B)", fillcolor="#FFD500", fontcolor="black", pos="2.06,-4.42!"]
+    "X3_D_3_1":e -- "X3_D_3_2":w
+    "X3_D_3_2" [label="X3:Dd3,2\n869:╬(U+256C,3B)", fillcolor="#FFD500", fontcolor="black", pos="2.42,-4.42!"]
+    "X3_D_3_2":e -- "X3_D_3_3":w
+    "X3_D_3_3" [label="X3:Dd3,3\n869:Σ(U+03A3,2B)", fillcolor="#FFD500", fontcolor="black", pos="2.77,-4.42!"]
+    "X3_U_3_0":s -- "X3_F_0_0":n [style=dashed, color="#555555"]
+    "X3_F_3_0":s -- "X3_D_0_0":n [style=dashed, color="#555555"]
+    "X3_L_0_3":e -- "X3_F_0_0":w [style=dashed, color="#555555"]
+    "X3_F_0_3":e -- "X3_R_0_0":w [style=dashed, color="#555555"]
+    "X3_R_0_3":e -- "X3_B_0_0":w [style=dashed, color="#555555"]
+    "X3_U_3_1":s -- "X3_F_0_1":n [style=dashed, color="#555555"]
+    "X3_F_3_1":s -- "X3_D_0_1":n [style=dashed, color="#555555"]
+    "X3_L_1_3":e -- "X3_F_1_0":w [style=dashed, color="#555555"]
+    "X3_F_1_3":e -- "X3_R_1_0":w [style=dashed, color="#555555"]
+    "X3_R_1_3":e -- "X3_B_1_0":w [style=dashed, color="#555555"]
+    "X3_U_3_2":s -- "X3_F_0_2":n [style=dashed, color="#555555"]
+    "X3_F_3_2":s -- "X3_D_0_2":n [style=dashed, color="#555555"]
+    "X3_L_2_3":e -- "X3_F_2_0":w [style=dashed, color="#555555"]
+    "X3_F_2_3":e -- "X3_R_2_0":w [style=dashed, color="#555555"]
+    "X3_R_2_3":e -- "X3_B_2_0":w [style=dashed, color="#555555"]
+    "X3_U_3_3":s -- "X3_F_0_3":n [style=dashed, color="#555555"]
+    "X3_F_3_3":s -- "X3_D_0_3":n [style=dashed, color="#555555"]
+    "X3_L_3_3":e -- "X3_F_3_0":w [style=dashed, color="#555555"]
+    "X3_F_3_3":e -- "X3_R_3_0":w [style=dashed, color="#555555"]
+    "X3_R_3_3":e -- "X3_B_3_0":w [style=dashed, color="#555555"]
+}

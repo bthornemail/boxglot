@@ -1,0 +1,2528 @@
+graph 0.99686 79.054 55.725
+node MODEL_Legend 39.704 55.1 5.2 1.25 "ALGORITHMIC BASE MODEL | N=12 | base=0x00 | head=B\nA_i:7bit/1p  B_i:8bit/2p  C_i:16bit/4p | unit=72u\nINDEX_f=(COL_i<<4)|ROW_i | \
+C0/GL/C1/GR | UTF8:1/2/3/4B" filled note black #FFFBE6
+node NW_1 0.85417 55.1 1 1 "NW\nCW" filled circle black #F4F4F4
+node NW_2 7.0542 50.75 1 1 "NW\nCCW" filled circle black #DCDCDC
+node NE_1 72.354 50.75 1 1 "NE\nCW" filled circle black #F4F4F4
+node NE_2 78.554 55.1 1 1 "NE\nCCW" filled circle black #DCDCDC
+node SW_1 0.85417 0.5 1 1 "SW\nCW" filled circle black #F4F4F4
+node SW_2 7.0542 4.85 1 1 "SW\nCCW" filled circle black #DCDCDC
+node SE_1 72.354 4.85 1 1 "SE\nCW" filled circle black #F4F4F4
+node SE_2 78.554 0.5 1 1 "SE\nCCW" filled circle black #DCDCDC
+node U_0_0 28.204 45.3 1 1 "Uu0,0" filled box black #FFFFFF
+node U_0_1 29.204 45.3 1 1 "Uu0,1" filled box black #FFFFFF
+node U_1_0 28.204 44.3 1 1 "Uu1,0" filled box black #FFFFFF
+node U_0_2 30.204 45.3 1 1 "Uu0,2" filled box black #FFFFFF
+node U_1_1 29.204 44.3 1 1 "Uu1,1" filled box black #FFFFFF
+node U_0_3 31.204 45.3 1 1 "Uu0,3" filled box black #FFFFFF
+node U_1_2 30.204 44.3 1 1 "Uu1,2" filled box black #FFFFFF
+node U_0_4 32.204 45.3 1 1 "Uu0,4" filled box black #FFFFFF
+node U_1_3 31.204 44.3 1 1 "Uu1,3" filled box black #FFFFFF
+node U_0_5 33.204 45.3 1 1 "Uu0,5" filled box black #FFFFFF
+node U_1_4 32.204 44.3 1 1 "Uu1,4" filled box black #FFFFFF
+node U_0_6 34.204 45.3 1 1 "Uu0,6" filled box black #FFFFFF
+node U_1_5 33.204 44.3 1 1 "Uu1,5" filled box black #FFFFFF
+node U_0_7 35.204 45.3 1 1 "Uu0,7" filled box black #FFFFFF
+node U_1_6 34.204 44.3 1 1 "Uu1,6" filled box black #FFFFFF
+node U_0_8 36.204 45.3 1 1 "Uu0,8" filled box black #FFFFFF
+node U_1_7 35.204 44.3 1 1 "Uu1,7" filled box black #FFFFFF
+node U_0_9 37.204 45.3 1 1 "Uu0,9" filled box black #FFFFFF
+node U_1_8 36.204 44.3 1 1 "Uu1,8" filled box black #FFFFFF
+node U_0_10 38.204 45.3 1 1 "Uu0,10" filled box black #FFFFFF
+node U_1_9 37.204 44.3 1 1 "Uu1,9" filled box black #FFFFFF
+node U_0_11 39.204 45.3 1 1 "Uu0,11" filled box black #FFFFFF
+node U_1_10 38.204 44.3 1 1 "Uu1,10" filled box black #FFFFFF
+node U_1_11 39.204 44.3 1 1 "Uu1,11" filled box black #FFFFFF
+node U_2_0 28.204 43.3 1 1 "Uu2,0" filled box black #FFFFFF
+node U_2_1 29.204 43.3 1 1 "Uu2,1" filled box black #FFFFFF
+node U_2_2 30.204 43.3 1 1 "Uu2,2" filled box black #FFFFFF
+node U_2_3 31.204 43.3 1 1 "Uu2,3" filled box black #FFFFFF
+node U_2_4 32.204 43.3 1 1 "Uu2,4" filled box black #FFFFFF
+node U_2_5 33.204 43.3 1 1 "Uu2,5" filled box black #FFFFFF
+node U_2_6 34.204 43.3 1 1 "Uu2,6" filled box black #FFFFFF
+node U_2_7 35.204 43.3 1 1 "Uu2,7" filled box black #FFFFFF
+node U_2_8 36.204 43.3 1 1 "Uu2,8" filled box black #FFFFFF
+node U_2_9 37.204 43.3 1 1 "Uu2,9" filled box black #FFFFFF
+node U_2_10 38.204 43.3 1 1 "Uu2,10" filled box black #FFFFFF
+node U_2_11 39.204 43.3 1 1 "Uu2,11" filled box black #FFFFFF
+node U_3_0 28.204 42.3 1 1 "Uu3,0" filled box black #FFFFFF
+node U_3_1 29.204 42.3 1 1 "Uu3,1" filled box black #FFFFFF
+node U_3_2 30.204 42.3 1 1 "Uu3,2" filled box black #FFFFFF
+node U_3_3 31.204 42.3 1 1 "Uu3,3" filled box black #FFFFFF
+node U_3_4 32.204 42.3 1 1 "Uu3,4" filled box black #FFFFFF
+node U_3_5 33.204 42.3 1 1 "Uu3,5" filled box black #FFFFFF
+node U_3_6 34.204 42.3 1 1 "Uu3,6" filled box black #FFFFFF
+node U_3_7 35.204 42.3 1 1 "Uu3,7" filled box black #FFFFFF
+node U_3_8 36.204 42.3 1 1 "Uu3,8" filled box black #FFFFFF
+node U_3_9 37.204 42.3 1 1 "Uu3,9" filled box black #FFFFFF
+node U_3_10 38.204 42.3 1 1 "Uu3,10" filled box black #FFFFFF
+node U_3_11 39.204 42.3 1 1 "Uu3,11" filled box black #FFFFFF
+node U_4_0 28.204 41.3 1 1 "Uu4,0" filled box black #FFFFFF
+node U_4_1 29.204 41.3 1 1 "Uu4,1" filled box black #FFFFFF
+node U_4_2 30.204 41.3 1 1 "Uu4,2" filled box black #FFFFFF
+node U_4_3 31.204 41.3 1 1 "Uu4,3" filled box black #FFFFFF
+node U_4_4 32.204 41.3 1 1 "Uu4,4" filled box black #FFFFFF
+node U_4_5 33.204 41.3 1 1 "Uu4,5" filled box black #FFFFFF
+node U_4_6 34.204 41.3 1 1 "Uu4,6" filled box black #FFFFFF
+node U_4_7 35.204 41.3 1 1 "Uu4,7" filled box black #FFFFFF
+node U_4_8 36.204 41.3 1 1 "Uu4,8" filled box black #FFFFFF
+node U_4_9 37.204 41.3 1 1 "Uu4,9" filled box black #FFFFFF
+node U_4_10 38.204 41.3 1 1 "Uu4,10" filled box black #FFFFFF
+node U_4_11 39.204 41.3 1 1 "Uu4,11" filled box black #FFFFFF
+node U_5_0 28.204 40.3 1 1 "Uu5,0" filled box black #FFFFFF
+node U_5_1 29.204 40.3 1 1 "Uu5,1" filled box black #FFFFFF
+node U_5_2 30.204 40.3 1 1 "Uu5,2" filled box black #FFFFFF
+node U_5_3 31.204 40.3 1 1 "Uu5,3" filled box black #FFFFFF
+node U_5_4 32.204 40.3 1 1 "Uu5,4" filled box black #FFFFFF
+node U_5_5 33.204 40.3 1 1 "Uu5,5" filled box black #FFFFFF
+node U_5_6 34.204 40.3 1 1 "Uu5,6" filled box black #FFFFFF
+node U_5_7 35.204 40.3 1 1 "Uu5,7" filled box black #FFFFFF
+node U_5_8 36.204 40.3 1 1 "Uu5,8" filled box black #FFFFFF
+node U_5_9 37.204 40.3 1 1 "Uu5,9" filled box black #FFFFFF
+node U_5_10 38.204 40.3 1 1 "Uu5,10" filled box black #FFFFFF
+node U_5_11 39.204 40.3 1 1 "Uu5,11" filled box black #FFFFFF
+node U_6_0 28.204 39.3 1 1 "Uu6,0" filled box black #FFFFFF
+node U_6_1 29.204 39.3 1 1 "Uu6,1" filled box black #FFFFFF
+node U_6_2 30.204 39.3 1 1 "Uu6,2" filled box black #FFFFFF
+node U_6_3 31.204 39.3 1 1 "Uu6,3" filled box black #FFFFFF
+node U_6_4 32.204 39.3 1 1 "Uu6,4" filled box black #FFFFFF
+node U_6_5 33.204 39.3 1 1 "Uu6,5" filled box black #FFFFFF
+node U_6_6 34.204 39.3 1 1 "Uu6,6" filled box black #FFFFFF
+node U_6_7 35.204 39.3 1 1 "Uu6,7" filled box black #FFFFFF
+node U_6_8 36.204 39.3 1 1 "Uu6,8" filled box black #FFFFFF
+node U_6_9 37.204 39.3 1 1 "Uu6,9" filled box black #FFFFFF
+node U_6_10 38.204 39.3 1 1 "Uu6,10" filled box black #FFFFFF
+node U_6_11 39.204 39.3 1 1 "Uu6,11" filled box black #FFFFFF
+node U_7_0 28.204 38.3 1 1 "Uu7,0" filled box black #FFFFFF
+node U_7_1 29.204 38.3 1 1 "Uu7,1" filled box black #FFFFFF
+node U_7_2 30.204 38.3 1 1 "Uu7,2" filled box black #FFFFFF
+node U_7_3 31.204 38.3 1 1 "Uu7,3" filled box black #FFFFFF
+node U_7_4 32.204 38.3 1 1 "Uu7,4" filled box black #FFFFFF
+node U_7_5 33.204 38.3 1 1 "Uu7,5" filled box black #FFFFFF
+node U_7_6 34.204 38.3 1 1 "Uu7,6" filled box black #FFFFFF
+node U_7_7 35.204 38.3 1 1 "Uu7,7" filled box black #FFFFFF
+node U_7_8 36.204 38.3 1 1 "Uu7,8" filled box black #FFFFFF
+node U_7_9 37.204 38.3 1 1 "Uu7,9" filled box black #FFFFFF
+node U_7_10 38.204 38.3 1 1 "Uu7,10" filled box black #FFFFFF
+node U_7_11 39.204 38.3 1 1 "Uu7,11" filled box black #FFFFFF
+node U_8_0 28.204 37.3 1 1 "Uu8,0" filled box black #FFFFFF
+node U_8_1 29.204 37.3 1 1 "Uu8,1" filled box black #FFFFFF
+node U_8_2 30.204 37.3 1 1 "Uu8,2" filled box black #FFFFFF
+node U_8_3 31.204 37.3 1 1 "Uu8,3" filled box black #FFFFFF
+node U_8_4 32.204 37.3 1 1 "Uu8,4" filled box black #FFFFFF
+node U_8_5 33.204 37.3 1 1 "Uu8,5" filled box black #FFFFFF
+node U_8_6 34.204 37.3 1 1 "Uu8,6" filled box black #FFFFFF
+node U_8_7 35.204 37.3 1 1 "Uu8,7" filled box black #FFFFFF
+node U_8_8 36.204 37.3 1 1 "Uu8,8" filled box black #FFFFFF
+node U_8_9 37.204 37.3 1 1 "Uu8,9" filled box black #FFFFFF
+node U_8_10 38.204 37.3 1 1 "Uu8,10" filled box black #FFFFFF
+node U_8_11 39.204 37.3 1 1 "Uu8,11" filled box black #FFFFFF
+node U_9_0 28.204 36.3 1 1 "Uu9,0" filled box black #FFFFFF
+node U_9_1 29.204 36.3 1 1 "Uu9,1" filled box black #FFFFFF
+node U_9_2 30.204 36.3 1 1 "Uu9,2" filled box black #FFFFFF
+node U_9_3 31.204 36.3 1 1 "Uu9,3" filled box black #FFFFFF
+node U_9_4 32.204 36.3 1 1 "Uu9,4" filled box black #FFFFFF
+node U_9_5 33.204 36.3 1 1 "Uu9,5" filled box black #FFFFFF
+node U_9_6 34.204 36.3 1 1 "Uu9,6" filled box black #FFFFFF
+node U_9_7 35.204 36.3 1 1 "Uu9,7" filled box black #FFFFFF
+node U_9_8 36.204 36.3 1 1 "Uu9,8" filled box black #FFFFFF
+node U_9_9 37.204 36.3 1 1 "Uu9,9" filled box black #FFFFFF
+node U_9_10 38.204 36.3 1 1 "Uu9,10" filled box black #FFFFFF
+node U_9_11 39.204 36.3 1 1 "Uu9,11" filled box black #FFFFFF
+node U_10_0 28.204 35.3 1 1 "Uu10,0" filled box black #FFFFFF
+node U_10_1 29.204 35.3 1 1 "Uu10,1" filled box black #FFFFFF
+node U_10_2 30.204 35.3 1 1 "Uu10,2" filled box black #FFFFFF
+node U_10_3 31.204 35.3 1 1 "Uu10,3" filled box black #FFFFFF
+node U_10_4 32.204 35.3 1 1 "Uu10,4" filled box black #FFFFFF
+node U_10_5 33.204 35.3 1 1 "Uu10,5" filled box black #FFFFFF
+node U_10_6 34.204 35.3 1 1 "Uu10,6" filled box black #FFFFFF
+node U_10_7 35.204 35.3 1 1 "Uu10,7" filled box black #FFFFFF
+node U_10_8 36.204 35.3 1 1 "Uu10,8" filled box black #FFFFFF
+node U_10_9 37.204 35.3 1 1 "Uu10,9" filled box black #FFFFFF
+node U_10_10 38.204 35.3 1 1 "Uu10,10" filled box black #FFFFFF
+node U_10_11 39.204 35.3 1 1 "Uu10,11" filled box black #FFFFFF
+node U_11_0 28.204 34.3 1 1 "Uu11,0" filled box black #FFFFFF
+node U_11_1 29.204 34.3 1 1 "Uu11,1" filled box black #FFFFFF
+node U_11_2 30.204 34.3 1 1 "Uu11,2" filled box black #FFFFFF
+node U_11_3 31.204 34.3 1 1 "Uu11,3" filled box black #FFFFFF
+node U_11_4 32.204 34.3 1 1 "Uu11,4" filled box black #FFFFFF
+node U_11_5 33.204 34.3 1 1 "Uu11,5" filled box black #FFFFFF
+node U_11_6 34.204 34.3 1 1 "Uu11,6" filled box black #FFFFFF
+node U_11_7 35.204 34.3 1 1 "Uu11,7" filled box black #FFFFFF
+node U_11_8 36.204 34.3 1 1 "Uu11,8" filled box black #FFFFFF
+node U_11_9 37.204 34.3 1 1 "Uu11,9" filled box black #FFFFFF
+node U_11_10 38.204 34.3 1 1 "Uu11,10" filled box black #FFFFFF
+node U_11_11 39.204 34.3 1 1 "Uu11,11" filled box black #FFFFFF
+node L_0_0 16.204 33.3 1 1 "Ll0,0" filled box black #FF5800
+node L_0_1 17.204 33.3 1 1 "Ll0,1" filled box black #FF5800
+node L_1_0 16.204 32.3 1 1 "Ll1,0" filled box black #FF5800
+node L_0_2 18.204 33.3 1 1 "Ll0,2" filled box black #FF5800
+node L_1_1 17.204 32.3 1 1 "Ll1,1" filled box black #FF5800
+node L_0_3 19.204 33.3 1 1 "Ll0,3" filled box black #FF5800
+node L_1_2 18.204 32.3 1 1 "Ll1,2" filled box black #FF5800
+node L_0_4 20.204 33.3 1 1 "Ll0,4" filled box black #FF5800
+node L_1_3 19.204 32.3 1 1 "Ll1,3" filled box black #FF5800
+node L_0_5 21.204 33.3 1 1 "Ll0,5" filled box black #FF5800
+node L_1_4 20.204 32.3 1 1 "Ll1,4" filled box black #FF5800
+node L_0_6 22.204 33.3 1 1 "Ll0,6" filled box black #FF5800
+node L_1_5 21.204 32.3 1 1 "Ll1,5" filled box black #FF5800
+node L_0_7 23.204 33.3 1 1 "Ll0,7" filled box black #FF5800
+node L_1_6 22.204 32.3 1 1 "Ll1,6" filled box black #FF5800
+node L_0_8 24.204 33.3 1 1 "Ll0,8" filled box black #FF5800
+node L_1_7 23.204 32.3 1 1 "Ll1,7" filled box black #FF5800
+node L_0_9 25.204 33.3 1 1 "Ll0,9" filled box black #FF5800
+node L_1_8 24.204 32.3 1 1 "Ll1,8" filled box black #FF5800
+node L_0_10 26.204 33.3 1 1 "Ll0,10" filled box black #FF5800
+node L_1_9 25.204 32.3 1 1 "Ll1,9" filled box black #FF5800
+node L_0_11 27.204 33.3 1 1 "Ll0,11" filled box black #FF5800
+node L_1_10 26.204 32.3 1 1 "Ll1,10" filled box black #FF5800
+node L_1_11 27.204 32.3 1 1 "Ll1,11" filled box black #FF5800
+node L_2_0 16.204 31.3 1 1 "Ll2,0" filled box black #FF5800
+node L_2_1 17.204 31.3 1 1 "Ll2,1" filled box black #FF5800
+node L_2_2 18.204 31.3 1 1 "Ll2,2" filled box black #FF5800
+node L_2_3 19.204 31.3 1 1 "Ll2,3" filled box black #FF5800
+node L_2_4 20.204 31.3 1 1 "Ll2,4" filled box black #FF5800
+node L_2_5 21.204 31.3 1 1 "Ll2,5" filled box black #FF5800
+node L_2_6 22.204 31.3 1 1 "Ll2,6" filled box black #FF5800
+node L_2_7 23.204 31.3 1 1 "Ll2,7" filled box black #FF5800
+node L_2_8 24.204 31.3 1 1 "Ll2,8" filled box black #FF5800
+node L_2_9 25.204 31.3 1 1 "Ll2,9" filled box black #FF5800
+node L_2_10 26.204 31.3 1 1 "Ll2,10" filled box black #FF5800
+node L_2_11 27.204 31.3 1 1 "Ll2,11" filled box black #FF5800
+node L_3_0 16.204 30.3 1 1 "Ll3,0" filled box black #FF5800
+node L_3_1 17.204 30.3 1 1 "Ll3,1" filled box black #FF5800
+node L_3_2 18.204 30.3 1 1 "Ll3,2" filled box black #FF5800
+node L_3_3 19.204 30.3 1 1 "Ll3,3" filled box black #FF5800
+node L_3_4 20.204 30.3 1 1 "Ll3,4" filled box black #FF5800
+node L_3_5 21.204 30.3 1 1 "Ll3,5" filled box black #FF5800
+node L_3_6 22.204 30.3 1 1 "Ll3,6" filled box black #FF5800
+node L_3_7 23.204 30.3 1 1 "Ll3,7" filled box black #FF5800
+node L_3_8 24.204 30.3 1 1 "Ll3,8" filled box black #FF5800
+node L_3_9 25.204 30.3 1 1 "Ll3,9" filled box black #FF5800
+node L_3_10 26.204 30.3 1 1 "Ll3,10" filled box black #FF5800
+node L_3_11 27.204 30.3 1 1 "Ll3,11" filled box black #FF5800
+node L_4_0 16.204 29.3 1 1 "Ll4,0" filled box black #FF5800
+node L_4_1 17.204 29.3 1 1 "Ll4,1" filled box black #FF5800
+node L_4_2 18.204 29.3 1 1 "Ll4,2" filled box black #FF5800
+node L_4_3 19.204 29.3 1 1 "Ll4,3" filled box black #FF5800
+node L_4_4 20.204 29.3 1 1 "Ll4,4" filled box black #FF5800
+node L_4_5 21.204 29.3 1 1 "Ll4,5" filled box black #FF5800
+node L_4_6 22.204 29.3 1 1 "Ll4,6" filled box black #FF5800
+node L_4_7 23.204 29.3 1 1 "Ll4,7" filled box black #FF5800
+node L_4_8 24.204 29.3 1 1 "Ll4,8" filled box black #FF5800
+node L_4_9 25.204 29.3 1 1 "Ll4,9" filled box black #FF5800
+node L_4_10 26.204 29.3 1 1 "Ll4,10" filled box black #FF5800
+node L_4_11 27.204 29.3 1 1 "Ll4,11" filled box black #FF5800
+node L_5_0 16.204 28.3 1 1 "Ll5,0" filled box black #FF5800
+node L_5_1 17.204 28.3 1 1 "Ll5,1" filled box black #FF5800
+node L_5_2 18.204 28.3 1 1 "Ll5,2" filled box black #FF5800
+node L_5_3 19.204 28.3 1 1 "Ll5,3" filled box black #FF5800
+node L_5_4 20.204 28.3 1 1 "Ll5,4" filled box black #FF5800
+node L_5_5 21.204 28.3 1 1 "Ll5,5" filled box black #FF5800
+node L_5_6 22.204 28.3 1 1 "Ll5,6" filled box black #FF5800
+node L_5_7 23.204 28.3 1 1 "Ll5,7" filled box black #FF5800
+node L_5_8 24.204 28.3 1 1 "Ll5,8" filled box black #FF5800
+node L_5_9 25.204 28.3 1 1 "Ll5,9" filled box black #FF5800
+node L_5_10 26.204 28.3 1 1 "Ll5,10" filled box black #FF5800
+node L_5_11 27.204 28.3 1 1 "Ll5,11" filled box black #FF5800
+node L_6_0 16.204 27.3 1 1 "Ll6,0" filled box black #FF5800
+node L_6_1 17.204 27.3 1 1 "Ll6,1" filled box black #FF5800
+node L_6_2 18.204 27.3 1 1 "Ll6,2" filled box black #FF5800
+node L_6_3 19.204 27.3 1 1 "Ll6,3" filled box black #FF5800
+node L_6_4 20.204 27.3 1 1 "Ll6,4" filled box black #FF5800
+node L_6_5 21.204 27.3 1 1 "Ll6,5" filled box black #FF5800
+node L_6_6 22.204 27.3 1 1 "Ll6,6" filled box black #FF5800
+node L_6_7 23.204 27.3 1 1 "Ll6,7" filled box black #FF5800
+node L_6_8 24.204 27.3 1 1 "Ll6,8" filled box black #FF5800
+node L_6_9 25.204 27.3 1 1 "Ll6,9" filled box black #FF5800
+node L_6_10 26.204 27.3 1 1 "Ll6,10" filled box black #FF5800
+node L_6_11 27.204 27.3 1 1 "Ll6,11" filled box black #FF5800
+node L_7_0 16.204 26.3 1 1 "Ll7,0" filled box black #FF5800
+node L_7_1 17.204 26.3 1 1 "Ll7,1" filled box black #FF5800
+node L_7_2 18.204 26.3 1 1 "Ll7,2" filled box black #FF5800
+node L_7_3 19.204 26.3 1 1 "Ll7,3" filled box black #FF5800
+node L_7_4 20.204 26.3 1 1 "Ll7,4" filled box black #FF5800
+node L_7_5 21.204 26.3 1 1 "Ll7,5" filled box black #FF5800
+node L_7_6 22.204 26.3 1 1 "Ll7,6" filled box black #FF5800
+node L_7_7 23.204 26.3 1 1 "Ll7,7" filled box black #FF5800
+node L_7_8 24.204 26.3 1 1 "Ll7,8" filled box black #FF5800
+node L_7_9 25.204 26.3 1 1 "Ll7,9" filled box black #FF5800
+node L_7_10 26.204 26.3 1 1 "Ll7,10" filled box black #FF5800
+node L_7_11 27.204 26.3 1 1 "Ll7,11" filled box black #FF5800
+node L_8_0 16.204 25.3 1 1 "Ll8,0" filled box black #FF5800
+node L_8_1 17.204 25.3 1 1 "Ll8,1" filled box black #FF5800
+node L_8_2 18.204 25.3 1 1 "Ll8,2" filled box black #FF5800
+node L_8_3 19.204 25.3 1 1 "Ll8,3" filled box black #FF5800
+node L_8_4 20.204 25.3 1 1 "Ll8,4" filled box black #FF5800
+node L_8_5 21.204 25.3 1 1 "Ll8,5" filled box black #FF5800
+node L_8_6 22.204 25.3 1 1 "Ll8,6" filled box black #FF5800
+node L_8_7 23.204 25.3 1 1 "Ll8,7" filled box black #FF5800
+node L_8_8 24.204 25.3 1 1 "Ll8,8" filled box black #FF5800
+node L_8_9 25.204 25.3 1 1 "Ll8,9" filled box black #FF5800
+node L_8_10 26.204 25.3 1 1 "Ll8,10" filled box black #FF5800
+node L_8_11 27.204 25.3 1 1 "Ll8,11" filled box black #FF5800
+node L_9_0 16.204 24.3 1 1 "Ll9,0" filled box black #FF5800
+node L_9_1 17.204 24.3 1 1 "Ll9,1" filled box black #FF5800
+node L_9_2 18.204 24.3 1 1 "Ll9,2" filled box black #FF5800
+node L_9_3 19.204 24.3 1 1 "Ll9,3" filled box black #FF5800
+node L_9_4 20.204 24.3 1 1 "Ll9,4" filled box black #FF5800
+node L_9_5 21.204 24.3 1 1 "Ll9,5" filled box black #FF5800
+node L_9_6 22.204 24.3 1 1 "Ll9,6" filled box black #FF5800
+node L_9_7 23.204 24.3 1 1 "Ll9,7" filled box black #FF5800
+node L_9_8 24.204 24.3 1 1 "Ll9,8" filled box black #FF5800
+node L_9_9 25.204 24.3 1 1 "Ll9,9" filled box black #FF5800
+node L_9_10 26.204 24.3 1 1 "Ll9,10" filled box black #FF5800
+node L_9_11 27.204 24.3 1 1 "Ll9,11" filled box black #FF5800
+node L_10_0 16.204 23.3 1 1 "Ll10,0" filled box black #FF5800
+node L_10_1 17.204 23.3 1 1 "Ll10,1" filled box black #FF5800
+node L_10_2 18.204 23.3 1 1 "Ll10,2" filled box black #FF5800
+node L_10_3 19.204 23.3 1 1 "Ll10,3" filled box black #FF5800
+node L_10_4 20.204 23.3 1 1 "Ll10,4" filled box black #FF5800
+node L_10_5 21.204 23.3 1 1 "Ll10,5" filled box black #FF5800
+node L_10_6 22.204 23.3 1 1 "Ll10,6" filled box black #FF5800
+node L_10_7 23.204 23.3 1 1 "Ll10,7" filled box black #FF5800
+node L_10_8 24.204 23.3 1 1 "Ll10,8" filled box black #FF5800
+node L_10_9 25.204 23.3 1 1 "Ll10,9" filled box black #FF5800
+node L_10_10 26.204 23.3 1 1 "Ll10,10" filled box black #FF5800
+node L_10_11 27.204 23.3 1 1 "Ll10,11" filled box black #FF5800
+node L_11_0 16.204 22.3 1 1 "Ll11,0" filled box black #FF5800
+node L_11_1 17.204 22.3 1 1 "Ll11,1" filled box black #FF5800
+node L_11_2 18.204 22.3 1 1 "Ll11,2" filled box black #FF5800
+node L_11_3 19.204 22.3 1 1 "Ll11,3" filled box black #FF5800
+node L_11_4 20.204 22.3 1 1 "Ll11,4" filled box black #FF5800
+node L_11_5 21.204 22.3 1 1 "Ll11,5" filled box black #FF5800
+node L_11_6 22.204 22.3 1 1 "Ll11,6" filled box black #FF5800
+node L_11_7 23.204 22.3 1 1 "Ll11,7" filled box black #FF5800
+node L_11_8 24.204 22.3 1 1 "Ll11,8" filled box black #FF5800
+node L_11_9 25.204 22.3 1 1 "Ll11,9" filled box black #FF5800
+node L_11_10 26.204 22.3 1 1 "Ll11,10" filled box black #FF5800
+node L_11_11 27.204 22.3 1 1 "Ll11,11" filled box black #FF5800
+node F_0_0 28.204 33.3 1 1 "Ff0,0" filled box black #009B48
+node F_0_1 29.204 33.3 1 1 "Ff0,1" filled box black #009B48
+node F_1_0 28.204 32.3 1 1 "Ff1,0" filled box black #009B48
+node F_0_2 30.204 33.3 1 1 "Ff0,2" filled box black #009B48
+node F_1_1 29.204 32.3 1 1 "Ff1,1" filled box black #74C69D
+node F_0_3 31.204 33.3 1 1 "Ff0,3" filled box black #009B48
+node F_1_2 30.204 32.3 1 1 "Ff1,2" filled box black #009B48
+node F_0_4 32.204 33.3 1 1 "Ff0,4" filled box black #009B48
+node F_1_3 31.204 32.3 1 1 "Ff1,3" filled box black #009B48
+node F_0_5 33.204 33.3 1 1 "Ff0,5" filled box black #009B48
+node F_1_4 32.204 32.3 1 1 "Ff1,4" filled box black #009B48
+node F_0_6 34.204 33.3 1 1 "Ff0,6" filled box black #009B48
+node F_1_5 33.204 32.3 1 1 "Ff1,5" filled box black #009B48
+node F_0_7 35.204 33.3 1 1 "Ff0,7" filled box black #009B48
+node F_1_6 34.204 32.3 1 1 "Ff1,6" filled box black #009B48
+node F_0_8 36.204 33.3 1 1 "Ff0,8" filled box black #009B48
+node F_1_7 35.204 32.3 1 1 "Ff1,7" filled box black #009B48
+node F_0_9 37.204 33.3 1 1 "Ff0,9" filled box black #74C69D
+node F_1_8 36.204 32.3 1 1 "Ff1,8" filled box black #009B48
+node F_0_10 38.204 33.3 1 1 "Ff0,10" filled box black #74C69D
+node F_1_9 37.204 32.3 1 1 "Ff1,9" filled box black #009B48
+node F_0_11 39.204 33.3 1 1 "Ff0,11" filled box black #009B48
+node F_1_10 38.204 32.3 1 1 "Ff1,10" filled box black #009B48
+node F_1_11 39.204 32.3 1 1 "Ff1,11" filled box black #009B48
+node F_2_0 28.204 31.3 1 1 "Ff2,0" filled box black #009B48
+node F_2_1 29.204 31.3 1 1 "Ff2,1" filled box black #009B48
+node F_2_2 30.204 31.3 1 1 "Ff2,2" filled box black #009B48
+node F_2_3 31.204 31.3 1 1 "Ff2,3" filled box black #009B48
+node F_2_4 32.204 31.3 1 1 "Ff2,4" filled box black #009B48
+node F_2_5 33.204 31.3 1 1 "Ff2,5" filled box black #009B48
+node F_2_6 34.204 31.3 1 1 "Ff2,6" filled box black #009B48
+node F_2_7 35.204 31.3 1 1 "Ff2,7" filled box black #009B48
+node F_2_8 36.204 31.3 1 1 "Ff2,8" filled box black #74C69D
+node F_2_9 37.204 31.3 1 1 "Ff2,9" filled box black #009B48
+node F_2_10 38.204 31.3 1 1 "Ff2,10" filled box black #009B48
+node F_2_11 39.204 31.3 1 1 "Ff2,11" filled box black #009B48
+node F_3_0 28.204 30.3 1 1 "Ff3,0" filled box black #009B48
+node F_3_1 29.204 30.3 1 1 "Ff3,1" filled box black #009B48
+node F_3_2 30.204 30.3 1 1 "Ff3,2" filled box black #009B48
+node F_3_3 31.204 30.3 1 1 "Ff3,3" filled box black #009B48
+node F_3_4 32.204 30.3 1 1 "Ff3,4" filled box black #009B48
+node F_3_5 33.204 30.3 1 1 "Ff3,5" filled box black #009B48
+node F_3_6 34.204 30.3 1 1 "Ff3,6" filled box black #009B48
+node F_3_7 35.204 30.3 1 1 "Ff3,7" filled box black #009B48
+node F_3_8 36.204 30.3 1 1 "Ff3,8" filled box black #009B48
+node F_3_9 37.204 30.3 1 1 "Ff3,9" filled box black #009B48
+node F_3_10 38.204 30.3 1 1 "Ff3,10" filled box black #009B48
+node F_3_11 39.204 30.3 1 1 "Ff3,11" filled box black #009B48
+node F_4_0 28.204 29.3 1 1 "Ff4,0" filled box black #009B48
+node F_4_1 29.204 29.3 1 1 "Ff4,1" filled box black #009B48
+node F_4_2 30.204 29.3 1 1 "Ff4,2" filled box black #009B48
+node F_4_3 31.204 29.3 1 1 "Ff4,3" filled box black #009B48
+node F_4_4 32.204 29.3 1 1 "Ff4,4" filled box black #009B48
+node F_4_5 33.204 29.3 1 1 "Ff4,5" filled box black #009B48
+node F_4_6 34.204 29.3 1 1 "Ff4,6" filled box black #009B48
+node F_4_7 35.204 29.3 1 1 "Ff4,7" filled box black #009B48
+node F_4_8 36.204 29.3 1 1 "Ff4,8" filled box black #009B48
+node F_4_9 37.204 29.3 1 1 "Ff4,9" filled box black #009B48
+node F_4_10 38.204 29.3 1 1 "Ff4,10" filled box black #009B48
+node F_4_11 39.204 29.3 1 1 "Ff4,11" filled box black #009B48
+node F_5_0 28.204 28.3 1 1 "Ff5,0" filled box black #009B48
+node F_5_1 29.204 28.3 1 1 "Ff5,1" filled box black #009B48
+node F_5_2 30.204 28.3 1 1 "Ff5,2" filled box black #009B48
+node F_5_3 31.204 28.3 1 1 "Ff5,3" filled box black #009B48
+node F_5_4 32.204 28.3 1 1 "Ff5,4" filled box black #009B48
+node F_5_5 33.204 28.3 1 1 "Ff5,5" filled box black #009B48
+node F_5_6 34.204 28.3 1 1 "Ff5,6" filled box black #009B48
+node F_5_7 35.204 28.3 1 1 "Ff5,7" filled box black #009B48
+node F_5_8 36.204 28.3 1 1 "Ff5,8" filled box black #009B48
+node F_5_9 37.204 28.3 1 1 "Ff5,9" filled box black #009B48
+node F_5_10 38.204 28.3 1 1 "Ff5,10" filled box black #009B48
+node F_5_11 39.204 28.3 1 1 "Ff5,11" filled box black #009B48
+node F_6_0 28.204 27.3 1 1 "Ff6,0" filled box black #009B48
+node F_6_1 29.204 27.3 1 1 "Ff6,1" filled box black #009B48
+node F_6_2 30.204 27.3 1 1 "Ff6,2" filled box black #009B48
+node F_6_3 31.204 27.3 1 1 "Ff6,3" filled box black #009B48
+node F_6_4 32.204 27.3 1 1 "Ff6,4" filled box black #009B48
+node F_6_5 33.204 27.3 1 1 "Ff6,5" filled box black #009B48
+node F_6_6 34.204 27.3 1 1 "Ff6,6" filled box black #009B48
+node F_6_7 35.204 27.3 1 1 "Ff6,7" filled box black #009B48
+node F_6_8 36.204 27.3 1 1 "Ff6,8" filled box black #009B48
+node F_6_9 37.204 27.3 1 1 "Ff6,9" filled box black #009B48
+node F_6_10 38.204 27.3 1 1 "Ff6,10" filled box black #009B48
+node F_6_11 39.204 27.3 1 1 "Ff6,11" filled box black #009B48
+node F_7_0 28.204 26.3 1 1 "Ff7,0" filled box black #009B48
+node F_7_1 29.204 26.3 1 1 "Ff7,1" filled box black #009B48
+node F_7_2 30.204 26.3 1 1 "Ff7,2" filled box black #009B48
+node F_7_3 31.204 26.3 1 1 "Ff7,3" filled box black #009B48
+node F_7_4 32.204 26.3 1 1 "Ff7,4" filled box black #009B48
+node F_7_5 33.204 26.3 1 1 "Ff7,5" filled box black #009B48
+node F_7_6 34.204 26.3 1 1 "Ff7,6" filled box black #009B48
+node F_7_7 35.204 26.3 1 1 "Ff7,7" filled box black #009B48
+node F_7_8 36.204 26.3 1 1 "Ff7,8" filled box black #009B48
+node F_7_9 37.204 26.3 1 1 "Ff7,9" filled box black #009B48
+node F_7_10 38.204 26.3 1 1 "Ff7,10" filled box black #009B48
+node F_7_11 39.204 26.3 1 1 "Ff7,11" filled box black #009B48
+node F_8_0 28.204 25.3 1 1 "Ff8,0" filled box black #009B48
+node F_8_1 29.204 25.3 1 1 "Ff8,1" filled box black #009B48
+node F_8_2 30.204 25.3 1 1 "Ff8,2" filled box black #009B48
+node F_8_3 31.204 25.3 1 1 "Ff8,3" filled box black #009B48
+node F_8_4 32.204 25.3 1 1 "Ff8,4" filled box black #009B48
+node F_8_5 33.204 25.3 1 1 "Ff8,5" filled box black #009B48
+node F_8_6 34.204 25.3 1 1 "Ff8,6" filled box black #009B48
+node F_8_7 35.204 25.3 1 1 "Ff8,7" filled box black #009B48
+node F_8_8 36.204 25.3 1 1 "Ff8,8" filled box black #009B48
+node F_8_9 37.204 25.3 1 1 "Ff8,9" filled box black #009B48
+node F_8_10 38.204 25.3 1 1 "Ff8,10" filled box black #009B48
+node F_8_11 39.204 25.3 1 1 "Ff8,11" filled box black #009B48
+node F_9_0 28.204 24.3 1 1 "Ff9,0" filled box black #009B48
+node F_9_1 29.204 24.3 1 1 "Ff9,1" filled box black #009B48
+node F_9_2 30.204 24.3 1 1 "Ff9,2" filled box black #009B48
+node F_9_3 31.204 24.3 1 1 "Ff9,3" filled box black #009B48
+node F_9_4 32.204 24.3 1 1 "Ff9,4" filled box black #009B48
+node F_9_5 33.204 24.3 1 1 "Ff9,5" filled box black #009B48
+node F_9_6 34.204 24.3 1 1 "Ff9,6" filled box black #009B48
+node F_9_7 35.204 24.3 1 1 "Ff9,7" filled box black #009B48
+node F_9_8 36.204 24.3 1 1 "Ff9,8" filled box black #009B48
+node F_9_9 37.204 24.3 1 1 "Ff9,9" filled box black #009B48
+node F_9_10 38.204 24.3 1 1 "Ff9,10" filled box black #009B48
+node F_9_11 39.204 24.3 1 1 "Ff9,11" filled box black #009B48
+node F_10_0 28.204 23.3 1 1 "Ff10,0" filled box black #009B48
+node F_10_1 29.204 23.3 1 1 "Ff10,1" filled box black #009B48
+node F_10_2 30.204 23.3 1 1 "Ff10,2" filled box black #009B48
+node F_10_3 31.204 23.3 1 1 "Ff10,3" filled box black #009B48
+node F_10_4 32.204 23.3 1 1 "Ff10,4" filled box black #009B48
+node F_10_5 33.204 23.3 1 1 "Ff10,5" filled box black #009B48
+node F_10_6 34.204 23.3 1 1 "Ff10,6" filled box black #009B48
+node F_10_7 35.204 23.3 1 1 "Ff10,7" filled box black #009B48
+node F_10_8 36.204 23.3 1 1 "Ff10,8" filled box black #009B48
+node F_10_9 37.204 23.3 1 1 "Ff10,9" filled box black #009B48
+node F_10_10 38.204 23.3 1 1 "Ff10,10" filled box black #009B48
+node F_10_11 39.204 23.3 1 1 "Ff10,11" filled box black #009B48
+node F_11_0 28.204 22.3 1 1 "Ff11,0" filled box black #009B48
+node F_11_1 29.204 22.3 1 1 "Ff11,1" filled box black #009B48
+node F_11_2 30.204 22.3 1 1 "Ff11,2" filled box black #009B48
+node F_11_3 31.204 22.3 1 1 "Ff11,3" filled box black #009B48
+node F_11_4 32.204 22.3 1 1 "Ff11,4" filled box black #009B48
+node F_11_5 33.204 22.3 1 1 "Ff11,5" filled box black #009B48
+node F_11_6 34.204 22.3 1 1 "Ff11,6" filled box black #009B48
+node F_11_7 35.204 22.3 1 1 "Ff11,7" filled box black #009B48
+node F_11_8 36.204 22.3 1 1 "Ff11,8" filled box black #009B48
+node F_11_9 37.204 22.3 1 1 "Ff11,9" filled box black #009B48
+node F_11_10 38.204 22.3 1 1 "Ff11,10" filled box black #009B48
+node F_11_11 39.204 22.3 1 1 "Ff11,11" filled box black #009B48
+node R_0_0 40.204 33.3 1 1 "Rr0,0" filled box black #B71234
+node R_0_1 41.204 33.3 1 1 "Rr0,1" filled box black #B71234
+node R_1_0 40.204 32.3 1 1 "Rr1,0" filled box black #B71234
+node R_0_2 42.204 33.3 1 1 "Rr0,2" filled box black #B71234
+node R_1_1 41.204 32.3 1 1 "Rr1,1" filled box black #B71234
+node R_0_3 43.204 33.3 1 1 "Rr0,3" filled box black #B71234
+node R_1_2 42.204 32.3 1 1 "Rr1,2" filled box black #B71234
+node R_0_4 44.204 33.3 1 1 "Rr0,4" filled box black #B71234
+node R_1_3 43.204 32.3 1 1 "Rr1,3" filled box black #B71234
+node R_0_5 45.204 33.3 1 1 "Rr0,5" filled box black #B71234
+node R_1_4 44.204 32.3 1 1 "Rr1,4" filled box black #B71234
+node R_0_6 46.204 33.3 1 1 "Rr0,6" filled box black #B71234
+node R_1_5 45.204 32.3 1 1 "Rr1,5" filled box black #B71234
+node R_0_7 47.204 33.3 1 1 "Rr0,7" filled box black #B71234
+node R_1_6 46.204 32.3 1 1 "Rr1,6" filled box black #B71234
+node R_0_8 48.204 33.3 1 1 "Rr0,8" filled box black #B71234
+node R_1_7 47.204 32.3 1 1 "Rr1,7" filled box black #B71234
+node R_0_9 49.204 33.3 1 1 "Rr0,9" filled box black #B71234
+node R_1_8 48.204 32.3 1 1 "Rr1,8" filled box black #B71234
+node R_0_10 50.204 33.3 1 1 "Rr0,10" filled box black #B71234
+node R_1_9 49.204 32.3 1 1 "Rr1,9" filled box black #B71234
+node R_0_11 51.204 33.3 1 1 "Rr0,11" filled box black #B71234
+node R_1_10 50.204 32.3 1 1 "Rr1,10" filled box black #B71234
+node R_1_11 51.204 32.3 1 1 "Rr1,11" filled box black #B71234
+node R_2_0 40.204 31.3 1 1 "Rr2,0" filled box black #B71234
+node R_2_1 41.204 31.3 1 1 "Rr2,1" filled box black #B71234
+node R_2_2 42.204 31.3 1 1 "Rr2,2" filled box black #B71234
+node R_2_3 43.204 31.3 1 1 "Rr2,3" filled box black #B71234
+node R_2_4 44.204 31.3 1 1 "Rr2,4" filled box black #B71234
+node R_2_5 45.204 31.3 1 1 "Rr2,5" filled box black #B71234
+node R_2_6 46.204 31.3 1 1 "Rr2,6" filled box black #B71234
+node R_2_7 47.204 31.3 1 1 "Rr2,7" filled box black #B71234
+node R_2_8 48.204 31.3 1 1 "Rr2,8" filled box black #B71234
+node R_2_9 49.204 31.3 1 1 "Rr2,9" filled box black #B71234
+node R_2_10 50.204 31.3 1 1 "Rr2,10" filled box black #B71234
+node R_2_11 51.204 31.3 1 1 "Rr2,11" filled box black #FF758F
+node R_3_0 40.204 30.3 1 1 "Rr3,0" filled box black #FF758F
+node R_3_1 41.204 30.3 1 1 "Rr3,1" filled box black #B71234
+node R_3_2 42.204 30.3 1 1 "Rr3,2" filled box black #B71234
+node R_3_3 43.204 30.3 1 1 "Rr3,3" filled box black #B71234
+node R_3_4 44.204 30.3 1 1 "Rr3,4" filled box black #B71234
+node R_3_5 45.204 30.3 1 1 "Rr3,5" filled box black #B71234
+node R_3_6 46.204 30.3 1 1 "Rr3,6" filled box black #B71234
+node R_3_7 47.204 30.3 1 1 "Rr3,7" filled box black #B71234
+node R_3_8 48.204 30.3 1 1 "Rr3,8" filled box black #B71234
+node R_3_9 49.204 30.3 1 1 "Rr3,9" filled box black #B71234
+node R_3_10 50.204 30.3 1 1 "Rr3,10" filled box black #B71234
+node R_3_11 51.204 30.3 1 1 "Rr3,11" filled box black #B71234
+node R_4_0 40.204 29.3 1 1 "Rr4,0" filled box black #B71234
+node R_4_1 41.204 29.3 1 1 "Rr4,1" filled box black #B71234
+node R_4_2 42.204 29.3 1 1 "Rr4,2" filled box black #B71234
+node R_4_3 43.204 29.3 1 1 "Rr4,3" filled box black #B71234
+node R_4_4 44.204 29.3 1 1 "Rr4,4" filled box black #B71234
+node R_4_5 45.204 29.3 1 1 "Rr4,5" filled box black #B71234
+node R_4_6 46.204 29.3 1 1 "Rr4,6" filled box black #B71234
+node R_4_7 47.204 29.3 1 1 "Rr4,7" filled box black #B71234
+node R_4_8 48.204 29.3 1 1 "Rr4,8" filled box black #B71234
+node R_4_9 49.204 29.3 1 1 "Rr4,9" filled box black #B71234
+node R_4_10 50.204 29.3 1 1 "Rr4,10" filled box black #B71234
+node R_4_11 51.204 29.3 1 1 "Rr4,11" filled box black #B71234
+node R_5_0 40.204 28.3 1 1 "Rr5,0" filled box black #B71234
+node R_5_1 41.204 28.3 1 1 "Rr5,1" filled box black #B71234
+node R_5_2 42.204 28.3 1 1 "Rr5,2" filled box black #B71234
+node R_5_3 43.204 28.3 1 1 "Rr5,3" filled box black #B71234
+node R_5_4 44.204 28.3 1 1 "Rr5,4" filled box black #FF758F
+node R_5_5 45.204 28.3 1 1 "Rr5,5" filled box black #B71234
+node R_5_6 46.204 28.3 1 1 "Rr5,6" filled box black #B71234
+node R_5_7 47.204 28.3 1 1 "Rr5,7" filled box black #B71234
+node R_5_8 48.204 28.3 1 1 "Rr5,8" filled box black #B71234
+node R_5_9 49.204 28.3 1 1 "Rr5,9" filled box black #B71234
+node R_5_10 50.204 28.3 1 1 "Rr5,10" filled box black #B71234
+node R_5_11 51.204 28.3 1 1 "Rr5,11" filled box black #B71234
+node R_6_0 40.204 27.3 1 1 "Rr6,0" filled box black #B71234
+node R_6_1 41.204 27.3 1 1 "Rr6,1" filled box black #B71234
+node R_6_2 42.204 27.3 1 1 "Rr6,2" filled box black #B71234
+node R_6_3 43.204 27.3 1 1 "Rr6,3" filled box black #B71234
+node R_6_4 44.204 27.3 1 1 "Rr6,4" filled box black #B71234
+node R_6_5 45.204 27.3 1 1 "Rr6,5" filled box black #B71234
+node R_6_6 46.204 27.3 1 1 "Rr6,6" filled box black #B71234
+node R_6_7 47.204 27.3 1 1 "Rr6,7" filled box black #B71234
+node R_6_8 48.204 27.3 1 1 "Rr6,8" filled box black #B71234
+node R_6_9 49.204 27.3 1 1 "Rr6,9" filled box black #B71234
+node R_6_10 50.204 27.3 1 1 "Rr6,10" filled box black #B71234
+node R_6_11 51.204 27.3 1 1 "Rr6,11" filled box black #B71234
+node R_7_0 40.204 26.3 1 1 "Rr7,0" filled box black #B71234
+node R_7_1 41.204 26.3 1 1 "Rr7,1" filled box black #B71234
+node R_7_2 42.204 26.3 1 1 "Rr7,2" filled box black #B71234
+node R_7_3 43.204 26.3 1 1 "Rr7,3" filled box black #B71234
+node R_7_4 44.204 26.3 1 1 "Rr7,4" filled box black #B71234
+node R_7_5 45.204 26.3 1 1 "Rr7,5" filled box black #B71234
+node R_7_6 46.204 26.3 1 1 "Rr7,6" filled box black #B71234
+node R_7_7 47.204 26.3 1 1 "Rr7,7" filled box black #FF758F
+node R_7_8 48.204 26.3 1 1 "Rr7,8" filled box black #FF758F
+node R_7_9 49.204 26.3 1 1 "Rr7,9" filled box black #FF758F
+node R_7_10 50.204 26.3 1 1 "Rr7,10" filled box black #FF758F
+node R_7_11 51.204 26.3 1 1 "Rr7,11" filled box black #B71234
+node R_8_0 40.204 25.3 1 1 "Rr8,0" filled box black #FF758F
+node R_8_1 41.204 25.3 1 1 "Rr8,1" filled box black #B71234
+node R_8_2 42.204 25.3 1 1 "Rr8,2" filled box black #B71234
+node R_8_3 43.204 25.3 1 1 "Rr8,3" filled box black #B71234
+node R_8_4 44.204 25.3 1 1 "Rr8,4" filled box black #B71234
+node R_8_5 45.204 25.3 1 1 "Rr8,5" filled box black #B71234
+node R_8_6 46.204 25.3 1 1 "Rr8,6" filled box black #B71234
+node R_8_7 47.204 25.3 1 1 "Rr8,7" filled box black #B71234
+node R_8_8 48.204 25.3 1 1 "Rr8,8" filled box black #B71234
+node R_8_9 49.204 25.3 1 1 "Rr8,9" filled box black #B71234
+node R_8_10 50.204 25.3 1 1 "Rr8,10" filled box black #B71234
+node R_8_11 51.204 25.3 1 1 "Rr8,11" filled box black #B71234
+node R_9_0 40.204 24.3 1 1 "Rr9,0" filled box black #B71234
+node R_9_1 41.204 24.3 1 1 "Rr9,1" filled box black #B71234
+node R_9_2 42.204 24.3 1 1 "Rr9,2" filled box black #B71234
+node R_9_3 43.204 24.3 1 1 "Rr9,3" filled box black #B71234
+node R_9_4 44.204 24.3 1 1 "Rr9,4" filled box black #B71234
+node R_9_5 45.204 24.3 1 1 "Rr9,5" filled box black #B71234
+node R_9_6 46.204 24.3 1 1 "Rr9,6" filled box black #B71234
+node R_9_7 47.204 24.3 1 1 "Rr9,7" filled box black #B71234
+node R_9_8 48.204 24.3 1 1 "Rr9,8" filled box black #B71234
+node R_9_9 49.204 24.3 1 1 "Rr9,9" filled box black #B71234
+node R_9_10 50.204 24.3 1 1 "Rr9,10" filled box black #B71234
+node R_9_11 51.204 24.3 1 1 "Rr9,11" filled box black #B71234
+node R_10_0 40.204 23.3 1 1 "Rr10,0" filled box black #B71234
+node R_10_1 41.204 23.3 1 1 "Rr10,1" filled box black #B71234
+node R_10_2 42.204 23.3 1 1 "Rr10,2" filled box black #B71234
+node R_10_3 43.204 23.3 1 1 "Rr10,3" filled box black #FF758F
+node R_10_4 44.204 23.3 1 1 "Rr10,4" filled box black #FF758F
+node R_10_5 45.204 23.3 1 1 "Rr10,5" filled box black #FF758F
+node R_10_6 46.204 23.3 1 1 "Rr10,6" filled box black #FF758F
+node R_10_7 47.204 23.3 1 1 "Rr10,7" filled box black #B71234
+node R_10_8 48.204 23.3 1 1 "Rr10,8" filled box black #B71234
+node R_10_9 49.204 23.3 1 1 "Rr10,9" filled box black #B71234
+node R_10_10 50.204 23.3 1 1 "Rr10,10" filled box black #B71234
+node R_10_11 51.204 23.3 1 1 "Rr10,11" filled box black #B71234
+node R_11_0 40.204 22.3 1 1 "Rr11,0" filled box black #B71234
+node R_11_1 41.204 22.3 1 1 "Rr11,1" filled box black #B71234
+node R_11_2 42.204 22.3 1 1 "Rr11,2" filled box black #B71234
+node R_11_3 43.204 22.3 1 1 "Rr11,3" filled box black #B71234
+node R_11_4 44.204 22.3 1 1 "Rr11,4" filled box black #B71234
+node R_11_5 45.204 22.3 1 1 "Rr11,5" filled box black #B71234
+node R_11_6 46.204 22.3 1 1 "Rr11,6" filled box black #B71234
+node R_11_7 47.204 22.3 1 1 "Rr11,7" filled box black #B71234
+node R_11_8 48.204 22.3 1 1 "Rr11,8" filled box black #B71234
+node R_11_9 49.204 22.3 1 1 "Rr11,9" filled box black #B71234
+node R_11_10 50.204 22.3 1 1 "Rr11,10" filled box black #B71234
+node R_11_11 51.204 22.3 1 1 "Rr11,11" filled box black #B71234
+node B_0_0 52.204 33.3 1 1 "Bb0,0" filled box black #0046AD
+node B_0_1 53.204 33.3 1 1 "Bb0,1" filled box black #0046AD
+node B_1_0 52.204 32.3 1 1 "Bb1,0" filled box black #0046AD
+node B_0_2 54.204 33.3 1 1 "Bb0,2" filled box black #0046AD
+node B_1_1 53.204 32.3 1 1 "Bb1,1" filled box black #0046AD
+node B_0_3 55.204 33.3 1 1 "Bb0,3" filled box black #0046AD
+node B_1_2 54.204 32.3 1 1 "Bb1,2" filled box black #0046AD
+node B_0_4 56.204 33.3 1 1 "Bb0,4" filled box black #0046AD
+node B_1_3 55.204 32.3 1 1 "Bb1,3" filled box black #0046AD
+node B_0_5 57.204 33.3 1 1 "Bb0,5" filled box black #0046AD
+node B_1_4 56.204 32.3 1 1 "Bb1,4" filled box black #0046AD
+node B_0_6 58.204 33.3 1 1 "Bb0,6" filled box black #0046AD
+node B_1_5 57.204 32.3 1 1 "Bb1,5" filled box black #0046AD
+node B_0_7 59.204 33.3 1 1 "Bb0,7" filled box black #0046AD
+node B_1_6 58.204 32.3 1 1 "Bb1,6" filled box black #0046AD
+node B_0_8 60.204 33.3 1 1 "Bb0,8" filled box black #0046AD
+node B_1_7 59.204 32.3 1 1 "Bb1,7" filled box black #0046AD
+node B_0_9 61.204 33.3 1 1 "Bb0,9" filled box black #0046AD
+node B_1_8 60.204 32.3 1 1 "Bb1,8" filled box black #0046AD
+node B_0_10 62.204 33.3 1 1 "Bb0,10" filled box black #0046AD
+node B_1_9 61.204 32.3 1 1 "Bb1,9" filled box black #0046AD
+node B_0_11 63.204 33.3 1 1 "Bb0,11" filled box black #0046AD
+node B_1_10 62.204 32.3 1 1 "Bb1,10" filled box black #0046AD
+node B_1_11 63.204 32.3 1 1 "Bb1,11" filled box black #0046AD
+node B_2_0 52.204 31.3 1 1 "Bb2,0" filled box black #0046AD
+node B_2_1 53.204 31.3 1 1 "Bb2,1" filled box black #0046AD
+node B_2_2 54.204 31.3 1 1 "Bb2,2" filled box black #0046AD
+node B_2_3 55.204 31.3 1 1 "Bb2,3" filled box black #0046AD
+node B_2_4 56.204 31.3 1 1 "Bb2,4" filled box black #0046AD
+node B_2_5 57.204 31.3 1 1 "Bb2,5" filled box black #0046AD
+node B_2_6 58.204 31.3 1 1 "Bb2,6" filled box black #0046AD
+node B_2_7 59.204 31.3 1 1 "Bb2,7" filled box black #0046AD
+node B_2_8 60.204 31.3 1 1 "Bb2,8" filled box black #0046AD
+node B_2_9 61.204 31.3 1 1 "Bb2,9" filled box black #0046AD
+node B_2_10 62.204 31.3 1 1 "Bb2,10" filled box black #0046AD
+node B_2_11 63.204 31.3 1 1 "Bb2,11" filled box black #FFD3A5
+node B_3_0 52.204 30.3 1 1 "Bb3,0" filled box black #FFD3A5
+node B_3_1 53.204 30.3 1 1 "Bb3,1" filled box black #0046AD
+node B_3_2 54.204 30.3 1 1 "Bb3,2" filled box black #0046AD
+node B_3_3 55.204 30.3 1 1 "Bb3,3" filled box black #0046AD
+node B_3_4 56.204 30.3 1 1 "Bb3,4" filled box black #0046AD
+node B_3_5 57.204 30.3 1 1 "Bb3,5" filled box black #0046AD
+node B_3_6 58.204 30.3 1 1 "Bb3,6" filled box black #0046AD
+node B_3_7 59.204 30.3 1 1 "Bb3,7" filled box black #0046AD
+node B_3_8 60.204 30.3 1 1 "Bb3,8" filled box black #0046AD
+node B_3_9 61.204 30.3 1 1 "Bb3,9" filled box black #0046AD
+node B_3_10 62.204 30.3 1 1 "Bb3,10" filled box black #0046AD
+node B_3_11 63.204 30.3 1 1 "Bb3,11" filled box black #0046AD
+node B_4_0 52.204 29.3 1 1 "Bb4,0" filled box black #0046AD
+node B_4_1 53.204 29.3 1 1 "Bb4,1" filled box black #0046AD
+node B_4_2 54.204 29.3 1 1 "Bb4,2" filled box black #0046AD
+node B_4_3 55.204 29.3 1 1 "Bb4,3" filled box black #0046AD
+node B_4_4 56.204 29.3 1 1 "Bb4,4" filled box black #0046AD
+node B_4_5 57.204 29.3 1 1 "Bb4,5" filled box black #0046AD
+node B_4_6 58.204 29.3 1 1 "Bb4,6" filled box black #0046AD
+node B_4_7 59.204 29.3 1 1 "Bb4,7" filled box black #0046AD
+node B_4_8 60.204 29.3 1 1 "Bb4,8" filled box black #0046AD
+node B_4_9 61.204 29.3 1 1 "Bb4,9" filled box black #0046AD
+node B_4_10 62.204 29.3 1 1 "Bb4,10" filled box black #0046AD
+node B_4_11 63.204 29.3 1 1 "Bb4,11" filled box black #0046AD
+node B_5_0 52.204 28.3 1 1 "Bb5,0" filled box black #0046AD
+node B_5_1 53.204 28.3 1 1 "Bb5,1" filled box black #0046AD
+node B_5_2 54.204 28.3 1 1 "Bb5,2" filled box black #0046AD
+node B_5_3 55.204 28.3 1 1 "Bb5,3" filled box black #0046AD
+node B_5_4 56.204 28.3 1 1 "Bb5,4" filled box black #FFD3A5
+node B_5_5 57.204 28.3 1 1 "Bb5,5" filled box black #0046AD
+node B_5_6 58.204 28.3 1 1 "Bb5,6" filled box black #0046AD
+node B_5_7 59.204 28.3 1 1 "Bb5,7" filled box black #0046AD
+node B_5_8 60.204 28.3 1 1 "Bb5,8" filled box black #0046AD
+node B_5_9 61.204 28.3 1 1 "Bb5,9" filled box black #0046AD
+node B_5_10 62.204 28.3 1 1 "Bb5,10" filled box black #0046AD
+node B_5_11 63.204 28.3 1 1 "Bb5,11" filled box black #0046AD
+node B_6_0 52.204 27.3 1 1 "Bb6,0" filled box black #0046AD
+node B_6_1 53.204 27.3 1 1 "Bb6,1" filled box black #0046AD
+node B_6_2 54.204 27.3 1 1 "Bb6,2" filled box black #0046AD
+node B_6_3 55.204 27.3 1 1 "Bb6,3" filled box black #0046AD
+node B_6_4 56.204 27.3 1 1 "Bb6,4" filled box black #0046AD
+node B_6_5 57.204 27.3 1 1 "Bb6,5" filled box black #0046AD
+node B_6_6 58.204 27.3 1 1 "Bb6,6" filled box black #0046AD
+node B_6_7 59.204 27.3 1 1 "Bb6,7" filled box black #0046AD
+node B_6_8 60.204 27.3 1 1 "Bb6,8" filled box black #0046AD
+node B_6_9 61.204 27.3 1 1 "Bb6,9" filled box black #0046AD
+node B_6_10 62.204 27.3 1 1 "Bb6,10" filled box black #0046AD
+node B_6_11 63.204 27.3 1 1 "Bb6,11" filled box black #0046AD
+node B_7_0 52.204 26.3 1 1 "Bb7,0" filled box black #0046AD
+node B_7_1 53.204 26.3 1 1 "Bb7,1" filled box black #0046AD
+node B_7_2 54.204 26.3 1 1 "Bb7,2" filled box black #0046AD
+node B_7_3 55.204 26.3 1 1 "Bb7,3" filled box black #0046AD
+node B_7_4 56.204 26.3 1 1 "Bb7,4" filled box black #0046AD
+node B_7_5 57.204 26.3 1 1 "Bb7,5" filled box black #0046AD
+node B_7_6 58.204 26.3 1 1 "Bb7,6" filled box black #0046AD
+node B_7_7 59.204 26.3 1 1 "Bb7,7" filled box black #FFD3A5
+node B_7_8 60.204 26.3 1 1 "Bb7,8" filled box black #FFD3A5
+node B_7_9 61.204 26.3 1 1 "Bb7,9" filled box black #FFD3A5
+node B_7_10 62.204 26.3 1 1 "Bb7,10" filled box black #FFD3A5
+node B_7_11 63.204 26.3 1 1 "Bb7,11" filled box black #0046AD
+node B_8_0 52.204 25.3 1 1 "Bb8,0" filled box black #FFD3A5
+node B_8_1 53.204 25.3 1 1 "Bb8,1" filled box black #0046AD
+node B_8_2 54.204 25.3 1 1 "Bb8,2" filled box black #0046AD
+node B_8_3 55.204 25.3 1 1 "Bb8,3" filled box black #0046AD
+node B_8_4 56.204 25.3 1 1 "Bb8,4" filled box black #0046AD
+node B_8_5 57.204 25.3 1 1 "Bb8,5" filled box black #0046AD
+node B_8_6 58.204 25.3 1 1 "Bb8,6" filled box black #0046AD
+node B_8_7 59.204 25.3 1 1 "Bb8,7" filled box black #0046AD
+node B_8_8 60.204 25.3 1 1 "Bb8,8" filled box black #0046AD
+node B_8_9 61.204 25.3 1 1 "Bb8,9" filled box black #0046AD
+node B_8_10 62.204 25.3 1 1 "Bb8,10" filled box black #0046AD
+node B_8_11 63.204 25.3 1 1 "Bb8,11" filled box black #0046AD
+node B_9_0 52.204 24.3 1 1 "Bb9,0" filled box black #0046AD
+node B_9_1 53.204 24.3 1 1 "Bb9,1" filled box black #0046AD
+node B_9_2 54.204 24.3 1 1 "Bb9,2" filled box black #0046AD
+node B_9_3 55.204 24.3 1 1 "Bb9,3" filled box black #0046AD
+node B_9_4 56.204 24.3 1 1 "Bb9,4" filled box black #0046AD
+node B_9_5 57.204 24.3 1 1 "Bb9,5" filled box black #0046AD
+node B_9_6 58.204 24.3 1 1 "Bb9,6" filled box black #0046AD
+node B_9_7 59.204 24.3 1 1 "Bb9,7" filled box black #0046AD
+node B_9_8 60.204 24.3 1 1 "Bb9,8" filled box black #0046AD
+node B_9_9 61.204 24.3 1 1 "Bb9,9" filled box black #0046AD
+node B_9_10 62.204 24.3 1 1 "Bb9,10" filled box black #0046AD
+node B_9_11 63.204 24.3 1 1 "Bb9,11" filled box black #0046AD
+node B_10_0 52.204 23.3 1 1 "Bb10,0" filled box black #0046AD
+node B_10_1 53.204 23.3 1 1 "Bb10,1" filled box black #0046AD
+node B_10_2 54.204 23.3 1 1 "Bb10,2" filled box black #0046AD
+node B_10_3 55.204 23.3 1 1 "Bb10,3" filled box black #FFD3A5
+node B_10_4 56.204 23.3 1 1 "Bb10,4" filled box black #FFD3A5
+node B_10_5 57.204 23.3 1 1 "Bb10,5" filled box black #FFD3A5
+node B_10_6 58.204 23.3 1 1 "Bb10,6" filled box black #FFD3A5
+node B_10_7 59.204 23.3 1 1 "Bb10,7" filled box black #0046AD
+node B_10_8 60.204 23.3 1 1 "Bb10,8" filled box black #0046AD
+node B_10_9 61.204 23.3 1 1 "Bb10,9" filled box black #0046AD
+node B_10_10 62.204 23.3 1 1 "Bb10,10" filled box black #0046AD
+node B_10_11 63.204 23.3 1 1 "Bb10,11" filled box black #0046AD
+node B_11_0 52.204 22.3 1 1 "Bb11,0" filled box black #0046AD
+node B_11_1 53.204 22.3 1 1 "Bb11,1" filled box black #0046AD
+node B_11_2 54.204 22.3 1 1 "Bb11,2" filled box black #0046AD
+node B_11_3 55.204 22.3 1 1 "Bb11,3" filled box black #0046AD
+node B_11_4 56.204 22.3 1 1 "Bb11,4" filled box black #0046AD
+node B_11_5 57.204 22.3 1 1 "Bb11,5" filled box black #0046AD
+node B_11_6 58.204 22.3 1 1 "Bb11,6" filled box black #0046AD
+node B_11_7 59.204 22.3 1 1 "Bb11,7" filled box black #0046AD
+node B_11_8 60.204 22.3 1 1 "Bb11,8" filled box black #0046AD
+node B_11_9 61.204 22.3 1 1 "Bb11,9" filled box black #0046AD
+node B_11_10 62.204 22.3 1 1 "Bb11,10" filled box black #0046AD
+node B_11_11 63.204 22.3 1 1 "Bb11,11" filled box black #0046AD
+node D_0_0 28.204 21.3 1 1 "Dd0,0" filled box black #FFD500
+node D_0_1 29.204 21.3 1 1 "Dd0,1" filled box black #FFD500
+node D_1_0 28.204 20.3 1 1 "Dd1,0" filled box black #FFD500
+node D_0_2 30.204 21.3 1 1 "Dd0,2" filled box black #FFD500
+node D_1_1 29.204 20.3 1 1 "Dd1,1" filled box black #FFD500
+node D_0_3 31.204 21.3 1 1 "Dd0,3" filled box black #FFD500
+node D_1_2 30.204 20.3 1 1 "Dd1,2" filled box black #FFD500
+node D_0_4 32.204 21.3 1 1 "Dd0,4" filled box black #FFD500
+node D_1_3 31.204 20.3 1 1 "Dd1,3" filled box black #FFD500
+node D_0_5 33.204 21.3 1 1 "Dd0,5" filled box black #FFD500
+node D_1_4 32.204 20.3 1 1 "Dd1,4" filled box black #FFD500
+node D_0_6 34.204 21.3 1 1 "Dd0,6" filled box black #FFD500
+node D_1_5 33.204 20.3 1 1 "Dd1,5" filled box black #FFD500
+node D_0_7 35.204 21.3 1 1 "Dd0,7" filled box black #FFD500
+node D_1_6 34.204 20.3 1 1 "Dd1,6" filled box black #FFD500
+node D_0_8 36.204 21.3 1 1 "Dd0,8" filled box black #FFD500
+node D_1_7 35.204 20.3 1 1 "Dd1,7" filled box black #FFD500
+node D_0_9 37.204 21.3 1 1 "Dd0,9" filled box black #FFD500
+node D_1_8 36.204 20.3 1 1 "Dd1,8" filled box black #FFD500
+node D_0_10 38.204 21.3 1 1 "Dd0,10" filled box black #FFD500
+node D_1_9 37.204 20.3 1 1 "Dd1,9" filled box black #FFD500
+node D_0_11 39.204 21.3 1 1 "Dd0,11" filled box black #FFD500
+node D_1_10 38.204 20.3 1 1 "Dd1,10" filled box black #FFD500
+node D_1_11 39.204 20.3 1 1 "Dd1,11" filled box black #FFD500
+node D_2_0 28.204 19.3 1 1 "Dd2,0" filled box black #FFD500
+node D_2_1 29.204 19.3 1 1 "Dd2,1" filled box black #FFD500
+node D_2_2 30.204 19.3 1 1 "Dd2,2" filled box black #FFD500
+node D_2_3 31.204 19.3 1 1 "Dd2,3" filled box black #FFD500
+node D_2_4 32.204 19.3 1 1 "Dd2,4" filled box black #FFD500
+node D_2_5 33.204 19.3 1 1 "Dd2,5" filled box black #FFD500
+node D_2_6 34.204 19.3 1 1 "Dd2,6" filled box black #FFD500
+node D_2_7 35.204 19.3 1 1 "Dd2,7" filled box black #FFD500
+node D_2_8 36.204 19.3 1 1 "Dd2,8" filled box black #FFD500
+node D_2_9 37.204 19.3 1 1 "Dd2,9" filled box black #FFD500
+node D_2_10 38.204 19.3 1 1 "Dd2,10" filled box black #FFD500
+node D_2_11 39.204 19.3 1 1 "Dd2,11" filled box black #FFD500
+node D_3_0 28.204 18.3 1 1 "Dd3,0" filled box black #FFD500
+node D_3_1 29.204 18.3 1 1 "Dd3,1" filled box black #FFD500
+node D_3_2 30.204 18.3 1 1 "Dd3,2" filled box black #FFD500
+node D_3_3 31.204 18.3 1 1 "Dd3,3" filled box black #FFD500
+node D_3_4 32.204 18.3 1 1 "Dd3,4" filled box black #FFD500
+node D_3_5 33.204 18.3 1 1 "Dd3,5" filled box black #FFD500
+node D_3_6 34.204 18.3 1 1 "Dd3,6" filled box black #FFD500
+node D_3_7 35.204 18.3 1 1 "Dd3,7" filled box black #FFD500
+node D_3_8 36.204 18.3 1 1 "Dd3,8" filled box black #FFD500
+node D_3_9 37.204 18.3 1 1 "Dd3,9" filled box black #FFD500
+node D_3_10 38.204 18.3 1 1 "Dd3,10" filled box black #FFD500
+node D_3_11 39.204 18.3 1 1 "Dd3,11" filled box black #FFD500
+node D_4_0 28.204 17.3 1 1 "Dd4,0" filled box black #FFD500
+node D_4_1 29.204 17.3 1 1 "Dd4,1" filled box black #FFD500
+node D_4_2 30.204 17.3 1 1 "Dd4,2" filled box black #FFD500
+node D_4_3 31.204 17.3 1 1 "Dd4,3" filled box black #FFD500
+node D_4_4 32.204 17.3 1 1 "Dd4,4" filled box black #FFD500
+node D_4_5 33.204 17.3 1 1 "Dd4,5" filled box black #FFD500
+node D_4_6 34.204 17.3 1 1 "Dd4,6" filled box black #FFD500
+node D_4_7 35.204 17.3 1 1 "Dd4,7" filled box black #FFD500
+node D_4_8 36.204 17.3 1 1 "Dd4,8" filled box black #FFD500
+node D_4_9 37.204 17.3 1 1 "Dd4,9" filled box black #FFD500
+node D_4_10 38.204 17.3 1 1 "Dd4,10" filled box black #FFD500
+node D_4_11 39.204 17.3 1 1 "Dd4,11" filled box black #FFD500
+node D_5_0 28.204 16.3 1 1 "Dd5,0" filled box black #FFD500
+node D_5_1 29.204 16.3 1 1 "Dd5,1" filled box black #FFD500
+node D_5_2 30.204 16.3 1 1 "Dd5,2" filled box black #FFD500
+node D_5_3 31.204 16.3 1 1 "Dd5,3" filled box black #FFD500
+node D_5_4 32.204 16.3 1 1 "Dd5,4" filled box black #FFD500
+node D_5_5 33.204 16.3 1 1 "Dd5,5" filled box black #FFD500
+node D_5_6 34.204 16.3 1 1 "Dd5,6" filled box black #FFD500
+node D_5_7 35.204 16.3 1 1 "Dd5,7" filled box black #FFD500
+node D_5_8 36.204 16.3 1 1 "Dd5,8" filled box black #FFD500
+node D_5_9 37.204 16.3 1 1 "Dd5,9" filled box black #FFD500
+node D_5_10 38.204 16.3 1 1 "Dd5,10" filled box black #FFD500
+node D_5_11 39.204 16.3 1 1 "Dd5,11" filled box black #FFD500
+node D_6_0 28.204 15.3 1 1 "Dd6,0" filled box black #FFD500
+node D_6_1 29.204 15.3 1 1 "Dd6,1" filled box black #FFD500
+node D_6_2 30.204 15.3 1 1 "Dd6,2" filled box black #FFD500
+node D_6_3 31.204 15.3 1 1 "Dd6,3" filled box black #FFD500
+node D_6_4 32.204 15.3 1 1 "Dd6,4" filled box black #FFD500
+node D_6_5 33.204 15.3 1 1 "Dd6,5" filled box black #FFD500
+node D_6_6 34.204 15.3 1 1 "Dd6,6" filled box black #FFD500
+node D_6_7 35.204 15.3 1 1 "Dd6,7" filled box black #FFD500
+node D_6_8 36.204 15.3 1 1 "Dd6,8" filled box black #FFD500
+node D_6_9 37.204 15.3 1 1 "Dd6,9" filled box black #FFD500
+node D_6_10 38.204 15.3 1 1 "Dd6,10" filled box black #FFD500
+node D_6_11 39.204 15.3 1 1 "Dd6,11" filled box black #FFD500
+node D_7_0 28.204 14.3 1 1 "Dd7,0" filled box black #FFD500
+node D_7_1 29.204 14.3 1 1 "Dd7,1" filled box black #FFD500
+node D_7_2 30.204 14.3 1 1 "Dd7,2" filled box black #FFD500
+node D_7_3 31.204 14.3 1 1 "Dd7,3" filled box black #FFD500
+node D_7_4 32.204 14.3 1 1 "Dd7,4" filled box black #FFD500
+node D_7_5 33.204 14.3 1 1 "Dd7,5" filled box black #FFD500
+node D_7_6 34.204 14.3 1 1 "Dd7,6" filled box black #FFD500
+node D_7_7 35.204 14.3 1 1 "Dd7,7" filled box black #FFD500
+node D_7_8 36.204 14.3 1 1 "Dd7,8" filled box black #FFD500
+node D_7_9 37.204 14.3 1 1 "Dd7,9" filled box black #FFD500
+node D_7_10 38.204 14.3 1 1 "Dd7,10" filled box black #FFD500
+node D_7_11 39.204 14.3 1 1 "Dd7,11" filled box black #FFD500
+node D_8_0 28.204 13.3 1 1 "Dd8,0" filled box black #FFD500
+node D_8_1 29.204 13.3 1 1 "Dd8,1" filled box black #FFD500
+node D_8_2 30.204 13.3 1 1 "Dd8,2" filled box black #FFD500
+node D_8_3 31.204 13.3 1 1 "Dd8,3" filled box black #FFD500
+node D_8_4 32.204 13.3 1 1 "Dd8,4" filled box black #FFD500
+node D_8_5 33.204 13.3 1 1 "Dd8,5" filled box black #FFD500
+node D_8_6 34.204 13.3 1 1 "Dd8,6" filled box black #FFD500
+node D_8_7 35.204 13.3 1 1 "Dd8,7" filled box black #FFD500
+node D_8_8 36.204 13.3 1 1 "Dd8,8" filled box black #FFD500
+node D_8_9 37.204 13.3 1 1 "Dd8,9" filled box black #FFD500
+node D_8_10 38.204 13.3 1 1 "Dd8,10" filled box black #FFD500
+node D_8_11 39.204 13.3 1 1 "Dd8,11" filled box black #FFD500
+node D_9_0 28.204 12.3 1 1 "Dd9,0" filled box black #FFD500
+node D_9_1 29.204 12.3 1 1 "Dd9,1" filled box black #FFD500
+node D_9_2 30.204 12.3 1 1 "Dd9,2" filled box black #FFD500
+node D_9_3 31.204 12.3 1 1 "Dd9,3" filled box black #FFD500
+node D_9_4 32.204 12.3 1 1 "Dd9,4" filled box black #FFD500
+node D_9_5 33.204 12.3 1 1 "Dd9,5" filled box black #FFD500
+node D_9_6 34.204 12.3 1 1 "Dd9,6" filled box black #FFD500
+node D_9_7 35.204 12.3 1 1 "Dd9,7" filled box black #FFD500
+node D_9_8 36.204 12.3 1 1 "Dd9,8" filled box black #FFD500
+node D_9_9 37.204 12.3 1 1 "Dd9,9" filled box black #FFD500
+node D_9_10 38.204 12.3 1 1 "Dd9,10" filled box black #FFD500
+node D_9_11 39.204 12.3 1 1 "Dd9,11" filled box black #FFD500
+node D_10_0 28.204 11.3 1 1 "Dd10,0" filled box black #FFD500
+node D_10_1 29.204 11.3 1 1 "Dd10,1" filled box black #FFD500
+node D_10_2 30.204 11.3 1 1 "Dd10,2" filled box black #FFD500
+node D_10_3 31.204 11.3 1 1 "Dd10,3" filled box black #FFD500
+node D_10_4 32.204 11.3 1 1 "Dd10,4" filled box black #FFD500
+node D_10_5 33.204 11.3 1 1 "Dd10,5" filled box black #FFD500
+node D_10_6 34.204 11.3 1 1 "Dd10,6" filled box black #FFD500
+node D_10_7 35.204 11.3 1 1 "Dd10,7" filled box black #FFD500
+node D_10_8 36.204 11.3 1 1 "Dd10,8" filled box black #FFD500
+node D_10_9 37.204 11.3 1 1 "Dd10,9" filled box black #FFD500
+node D_10_10 38.204 11.3 1 1 "Dd10,10" filled box black #FFD500
+node D_10_11 39.204 11.3 1 1 "Dd10,11" filled box black #FFD500
+node D_11_0 28.204 10.3 1 1 "Dd11,0" filled box black #FFD500
+node D_11_1 29.204 10.3 1 1 "Dd11,1" filled box black #FFD500
+node D_11_2 30.204 10.3 1 1 "Dd11,2" filled box black #FFD500
+node D_11_3 31.204 10.3 1 1 "Dd11,3" filled box black #FFD500
+node D_11_4 32.204 10.3 1 1 "Dd11,4" filled box black #FFD500
+node D_11_5 33.204 10.3 1 1 "Dd11,5" filled box black #FFD500
+node D_11_6 34.204 10.3 1 1 "Dd11,6" filled box black #FFD500
+node D_11_7 35.204 10.3 1 1 "Dd11,7" filled box black #FFD500
+node D_11_8 36.204 10.3 1 1 "Dd11,8" filled box black #FFD500
+node D_11_9 37.204 10.3 1 1 "Dd11,9" filled box black #FFD500
+node D_11_10 38.204 10.3 1 1 "Dd11,10" filled box black #FFD500
+node D_11_11 39.204 10.3 1 1 "Dd11,11" filled box black #FFD500
+edge NW_1 NW_2 4 1.2117 54.742 1.2117 54.742 6.6966 51.108 6.6966 51.108 solid #222222
+edge NW_1 NE_2 4 1.3589 55.1 1.3589 55.1 78.049 55.1 78.049 55.1 "C_i North / Head: NRCS||UNICODE" 37.949 55.22 dashed #888888
+edge NE_1 NE_2 4 72.712 51.108 72.712 51.108 78.197 54.742 78.197 54.742 solid #222222
+edge NE_2 SE_2 4 78.554 54.595 78.554 54.595 78.554 1.0047 78.554 1.0047 "C_i East" 78.148 27.92 dashed #888888
+edge SW_1 NW_1 4 0.85417 1.0047 0.85417 1.0047 0.85417 54.595 0.85417 54.595 "C_i West" 0.42708 27.92 dashed #888888
+edge SW_1 SW_2 4 1.2117 0.85756 1.2117 0.85756 6.6966 4.4924 6.6966 4.4924 solid #222222
+edge SE_1 SE_2 4 72.712 4.4924 72.712 4.4924 78.197 0.85756 78.197 0.85756 solid #222222
+edge SE_2 SW_1 4 78.049 0.5 78.049 0.5 1.3589 0.5 1.3589 0.5 "C_i South / Tail: 437,646,869,960 || C0,C1" 37.626 0.61979 dashed #888888
+edge U_0_0 U_0_1 4 28.704 45.3 28.704 45.3 28.704 45.3 28.704 45.3 solid black
+edge U_0_0 U_1_0 4 28.204 44.8 28.204 44.8 28.204 44.8 28.204 44.8 solid black
+edge U_0_1 U_0_2 4 29.704 45.3 29.704 45.3 29.704 45.3 29.704 45.3 solid black
+edge U_0_1 U_1_1 4 29.204 44.8 29.204 44.8 29.204 44.8 29.204 44.8 solid black
+edge U_1_0 U_1_1 4 28.704 44.3 28.704 44.3 28.704 44.3 28.704 44.3 solid black
+edge U_1_0 U_2_0 4 28.204 43.8 28.204 43.8 28.204 43.8 28.204 43.8 solid black
+edge U_0_2 U_0_3 4 30.704 45.3 30.704 45.3 30.704 45.3 30.704 45.3 solid black
+edge U_0_2 U_1_2 4 30.204 44.8 30.204 44.8 30.204 44.8 30.204 44.8 solid black
+edge U_1_1 U_1_2 4 29.704 44.3 29.704 44.3 29.704 44.3 29.704 44.3 solid black
+edge U_1_1 U_2_1 4 29.204 43.8 29.204 43.8 29.204 43.8 29.204 43.8 solid black
+edge U_0_3 U_0_4 4 31.704 45.3 31.704 45.3 31.704 45.3 31.704 45.3 solid black
+edge U_0_3 U_1_3 4 31.204 44.8 31.204 44.8 31.204 44.8 31.204 44.8 solid black
+edge U_1_2 U_1_3 4 30.704 44.3 30.704 44.3 30.704 44.3 30.704 44.3 solid black
+edge U_1_2 U_2_2 4 30.204 43.8 30.204 43.8 30.204 43.8 30.204 43.8 solid black
+edge U_0_4 U_0_5 4 32.704 45.3 32.704 45.3 32.704 45.3 32.704 45.3 solid black
+edge U_0_4 U_1_4 4 32.204 44.8 32.204 44.8 32.204 44.8 32.204 44.8 solid black
+edge U_1_3 U_1_4 4 31.704 44.3 31.704 44.3 31.704 44.3 31.704 44.3 solid black
+edge U_1_3 U_2_3 4 31.204 43.8 31.204 43.8 31.204 43.8 31.204 43.8 solid black
+edge U_0_5 U_0_6 4 33.704 45.3 33.704 45.3 33.704 45.3 33.704 45.3 solid black
+edge U_0_5 U_1_5 4 33.204 44.8 33.204 44.8 33.204 44.8 33.204 44.8 solid black
+edge U_1_4 U_1_5 4 32.704 44.3 32.704 44.3 32.704 44.3 32.704 44.3 solid black
+edge U_1_4 U_2_4 4 32.204 43.8 32.204 43.8 32.204 43.8 32.204 43.8 solid black
+edge U_0_6 U_0_7 4 34.704 45.3 34.704 45.3 34.704 45.3 34.704 45.3 solid black
+edge U_0_6 U_1_6 4 34.204 44.8 34.204 44.8 34.204 44.8 34.204 44.8 solid black
+edge U_1_5 U_1_6 4 33.704 44.3 33.704 44.3 33.704 44.3 33.704 44.3 solid black
+edge U_1_5 U_2_5 4 33.204 43.8 33.204 43.8 33.204 43.8 33.204 43.8 solid black
+edge U_0_7 U_0_8 4 35.704 45.3 35.704 45.3 35.704 45.3 35.704 45.3 solid black
+edge U_0_7 U_1_7 4 35.204 44.8 35.204 44.8 35.204 44.8 35.204 44.8 solid black
+edge U_1_6 U_1_7 4 34.704 44.3 34.704 44.3 34.704 44.3 34.704 44.3 solid black
+edge U_1_6 U_2_6 4 34.204 43.8 34.204 43.8 34.204 43.8 34.204 43.8 solid black
+edge U_0_8 U_0_9 4 36.704 45.3 36.704 45.3 36.704 45.3 36.704 45.3 solid black
+edge U_0_8 U_1_8 4 36.204 44.8 36.204 44.8 36.204 44.8 36.204 44.8 solid black
+edge U_1_7 U_1_8 4 35.704 44.3 35.704 44.3 35.704 44.3 35.704 44.3 solid black
+edge U_1_7 U_2_7 4 35.204 43.8 35.204 43.8 35.204 43.8 35.204 43.8 solid black
+edge U_0_9 U_0_10 4 37.704 45.3 37.704 45.3 37.704 45.3 37.704 45.3 solid black
+edge U_0_9 U_1_9 4 37.204 44.8 37.204 44.8 37.204 44.8 37.204 44.8 solid black
+edge U_1_8 U_1_9 4 36.704 44.3 36.704 44.3 36.704 44.3 36.704 44.3 solid black
+edge U_1_8 U_2_8 4 36.204 43.8 36.204 43.8 36.204 43.8 36.204 43.8 solid black
+edge U_0_10 U_0_11 4 38.704 45.3 38.704 45.3 38.704 45.3 38.704 45.3 solid black
+edge U_0_10 U_1_10 4 38.204 44.8 38.204 44.8 38.204 44.8 38.204 44.8 solid black
+edge U_1_9 U_1_10 4 37.704 44.3 37.704 44.3 37.704 44.3 37.704 44.3 solid black
+edge U_1_9 U_2_9 4 37.204 43.8 37.204 43.8 37.204 43.8 37.204 43.8 solid black
+edge U_0_11 U_1_11 4 39.204 44.8 39.204 44.8 39.204 44.8 39.204 44.8 solid black
+edge U_1_10 U_1_11 4 38.704 44.3 38.704 44.3 38.704 44.3 38.704 44.3 solid black
+edge U_1_10 U_2_10 4 38.204 43.8 38.204 43.8 38.204 43.8 38.204 43.8 solid black
+edge U_1_11 U_2_11 4 39.204 43.8 39.204 43.8 39.204 43.8 39.204 43.8 solid black
+edge U_2_0 U_2_1 4 28.704 43.3 28.704 43.3 28.704 43.3 28.704 43.3 solid black
+edge U_2_0 U_3_0 4 28.204 42.8 28.204 42.8 28.204 42.8 28.204 42.8 solid black
+edge U_2_1 U_2_2 4 29.704 43.3 29.704 43.3 29.704 43.3 29.704 43.3 solid black
+edge U_2_1 U_3_1 4 29.204 42.8 29.204 42.8 29.204 42.8 29.204 42.8 solid black
+edge U_2_2 U_2_3 4 30.704 43.3 30.704 43.3 30.704 43.3 30.704 43.3 solid black
+edge U_2_2 U_3_2 4 30.204 42.8 30.204 42.8 30.204 42.8 30.204 42.8 solid black
+edge U_2_3 U_2_4 4 31.704 43.3 31.704 43.3 31.704 43.3 31.704 43.3 solid black
+edge U_2_3 U_3_3 4 31.204 42.8 31.204 42.8 31.204 42.8 31.204 42.8 solid black
+edge U_2_4 U_2_5 4 32.704 43.3 32.704 43.3 32.704 43.3 32.704 43.3 solid black
+edge U_2_4 U_3_4 4 32.204 42.8 32.204 42.8 32.204 42.8 32.204 42.8 solid black
+edge U_2_5 U_2_6 4 33.704 43.3 33.704 43.3 33.704 43.3 33.704 43.3 solid black
+edge U_2_5 U_3_5 4 33.204 42.8 33.204 42.8 33.204 42.8 33.204 42.8 solid black
+edge U_2_6 U_2_7 4 34.704 43.3 34.704 43.3 34.704 43.3 34.704 43.3 solid black
+edge U_2_6 U_3_6 4 34.204 42.8 34.204 42.8 34.204 42.8 34.204 42.8 solid black
+edge U_2_7 U_2_8 4 35.704 43.3 35.704 43.3 35.704 43.3 35.704 43.3 solid black
+edge U_2_7 U_3_7 4 35.204 42.8 35.204 42.8 35.204 42.8 35.204 42.8 solid black
+edge U_2_8 U_2_9 4 36.704 43.3 36.704 43.3 36.704 43.3 36.704 43.3 solid black
+edge U_2_8 U_3_8 4 36.204 42.8 36.204 42.8 36.204 42.8 36.204 42.8 solid black
+edge U_2_9 U_2_10 4 37.704 43.3 37.704 43.3 37.704 43.3 37.704 43.3 solid black
+edge U_2_9 U_3_9 4 37.204 42.8 37.204 42.8 37.204 42.8 37.204 42.8 solid black
+edge U_2_10 U_2_11 4 38.704 43.3 38.704 43.3 38.704 43.3 38.704 43.3 solid black
+edge U_2_10 U_3_10 4 38.204 42.8 38.204 42.8 38.204 42.8 38.204 42.8 solid black
+edge U_2_11 U_3_11 4 39.204 42.8 39.204 42.8 39.204 42.8 39.204 42.8 solid black
+edge U_3_0 U_3_1 4 28.704 42.3 28.704 42.3 28.704 42.3 28.704 42.3 solid black
+edge U_3_0 U_4_0 4 28.204 41.8 28.204 41.8 28.204 41.8 28.204 41.8 solid black
+edge U_3_1 U_3_2 4 29.704 42.3 29.704 42.3 29.704 42.3 29.704 42.3 solid black
+edge U_3_1 U_4_1 4 29.204 41.8 29.204 41.8 29.204 41.8 29.204 41.8 solid black
+edge U_3_2 U_3_3 4 30.704 42.3 30.704 42.3 30.704 42.3 30.704 42.3 solid black
+edge U_3_2 U_4_2 4 30.204 41.8 30.204 41.8 30.204 41.8 30.204 41.8 solid black
+edge U_3_3 U_3_4 4 31.704 42.3 31.704 42.3 31.704 42.3 31.704 42.3 solid black
+edge U_3_3 U_4_3 4 31.204 41.8 31.204 41.8 31.204 41.8 31.204 41.8 solid black
+edge U_3_4 U_3_5 4 32.704 42.3 32.704 42.3 32.704 42.3 32.704 42.3 solid black
+edge U_3_4 U_4_4 4 32.204 41.8 32.204 41.8 32.204 41.8 32.204 41.8 solid black
+edge U_3_5 U_3_6 4 33.704 42.3 33.704 42.3 33.704 42.3 33.704 42.3 solid black
+edge U_3_5 U_4_5 4 33.204 41.8 33.204 41.8 33.204 41.8 33.204 41.8 solid black
+edge U_3_6 U_3_7 4 34.704 42.3 34.704 42.3 34.704 42.3 34.704 42.3 solid black
+edge U_3_6 U_4_6 4 34.204 41.8 34.204 41.8 34.204 41.8 34.204 41.8 solid black
+edge U_3_7 U_3_8 4 35.704 42.3 35.704 42.3 35.704 42.3 35.704 42.3 solid black
+edge U_3_7 U_4_7 4 35.204 41.8 35.204 41.8 35.204 41.8 35.204 41.8 solid black
+edge U_3_8 U_3_9 4 36.704 42.3 36.704 42.3 36.704 42.3 36.704 42.3 solid black
+edge U_3_8 U_4_8 4 36.204 41.8 36.204 41.8 36.204 41.8 36.204 41.8 solid black
+edge U_3_9 U_3_10 4 37.704 42.3 37.704 42.3 37.704 42.3 37.704 42.3 solid black
+edge U_3_9 U_4_9 4 37.204 41.8 37.204 41.8 37.204 41.8 37.204 41.8 solid black
+edge U_3_10 U_3_11 4 38.704 42.3 38.704 42.3 38.704 42.3 38.704 42.3 solid black
+edge U_3_10 U_4_10 4 38.204 41.8 38.204 41.8 38.204 41.8 38.204 41.8 solid black
+edge U_3_11 U_4_11 4 39.204 41.8 39.204 41.8 39.204 41.8 39.204 41.8 solid black
+edge U_4_0 U_4_1 4 28.704 41.3 28.704 41.3 28.704 41.3 28.704 41.3 solid black
+edge U_4_0 U_5_0 4 28.204 40.8 28.204 40.8 28.204 40.8 28.204 40.8 solid black
+edge U_4_1 U_4_2 4 29.704 41.3 29.704 41.3 29.704 41.3 29.704 41.3 solid black
+edge U_4_1 U_5_1 4 29.204 40.8 29.204 40.8 29.204 40.8 29.204 40.8 solid black
+edge U_4_2 U_4_3 4 30.704 41.3 30.704 41.3 30.704 41.3 30.704 41.3 solid black
+edge U_4_2 U_5_2 4 30.204 40.8 30.204 40.8 30.204 40.8 30.204 40.8 solid black
+edge U_4_3 U_4_4 4 31.704 41.3 31.704 41.3 31.704 41.3 31.704 41.3 solid black
+edge U_4_3 U_5_3 4 31.204 40.8 31.204 40.8 31.204 40.8 31.204 40.8 solid black
+edge U_4_4 U_4_5 4 32.704 41.3 32.704 41.3 32.704 41.3 32.704 41.3 solid black
+edge U_4_4 U_5_4 4 32.204 40.8 32.204 40.8 32.204 40.8 32.204 40.8 solid black
+edge U_4_5 U_4_6 4 33.704 41.3 33.704 41.3 33.704 41.3 33.704 41.3 solid black
+edge U_4_5 U_5_5 4 33.204 40.8 33.204 40.8 33.204 40.8 33.204 40.8 solid black
+edge U_4_6 U_4_7 4 34.704 41.3 34.704 41.3 34.704 41.3 34.704 41.3 solid black
+edge U_4_6 U_5_6 4 34.204 40.8 34.204 40.8 34.204 40.8 34.204 40.8 solid black
+edge U_4_7 U_4_8 4 35.704 41.3 35.704 41.3 35.704 41.3 35.704 41.3 solid black
+edge U_4_7 U_5_7 4 35.204 40.8 35.204 40.8 35.204 40.8 35.204 40.8 solid black
+edge U_4_8 U_4_9 4 36.704 41.3 36.704 41.3 36.704 41.3 36.704 41.3 solid black
+edge U_4_8 U_5_8 4 36.204 40.8 36.204 40.8 36.204 40.8 36.204 40.8 solid black
+edge U_4_9 U_4_10 4 37.704 41.3 37.704 41.3 37.704 41.3 37.704 41.3 solid black
+edge U_4_9 U_5_9 4 37.204 40.8 37.204 40.8 37.204 40.8 37.204 40.8 solid black
+edge U_4_10 U_4_11 4 38.704 41.3 38.704 41.3 38.704 41.3 38.704 41.3 solid black
+edge U_4_10 U_5_10 4 38.204 40.8 38.204 40.8 38.204 40.8 38.204 40.8 solid black
+edge U_4_11 U_5_11 4 39.204 40.8 39.204 40.8 39.204 40.8 39.204 40.8 solid black
+edge U_5_0 U_5_1 4 28.704 40.3 28.704 40.3 28.704 40.3 28.704 40.3 solid black
+edge U_5_0 U_6_0 4 28.204 39.8 28.204 39.8 28.204 39.8 28.204 39.8 solid black
+edge U_5_1 U_5_2 4 29.704 40.3 29.704 40.3 29.704 40.3 29.704 40.3 solid black
+edge U_5_1 U_6_1 4 29.204 39.8 29.204 39.8 29.204 39.8 29.204 39.8 solid black
+edge U_5_2 U_5_3 4 30.704 40.3 30.704 40.3 30.704 40.3 30.704 40.3 solid black
+edge U_5_2 U_6_2 4 30.204 39.8 30.204 39.8 30.204 39.8 30.204 39.8 solid black
+edge U_5_3 U_5_4 4 31.704 40.3 31.704 40.3 31.704 40.3 31.704 40.3 solid black
+edge U_5_3 U_6_3 4 31.204 39.8 31.204 39.8 31.204 39.8 31.204 39.8 solid black
+edge U_5_4 U_5_5 4 32.704 40.3 32.704 40.3 32.704 40.3 32.704 40.3 solid black
+edge U_5_4 U_6_4 4 32.204 39.8 32.204 39.8 32.204 39.8 32.204 39.8 solid black
+edge U_5_5 U_5_6 4 33.704 40.3 33.704 40.3 33.704 40.3 33.704 40.3 solid black
+edge U_5_5 U_6_5 4 33.204 39.8 33.204 39.8 33.204 39.8 33.204 39.8 solid black
+edge U_5_6 U_5_7 4 34.704 40.3 34.704 40.3 34.704 40.3 34.704 40.3 solid black
+edge U_5_6 U_6_6 4 34.204 39.8 34.204 39.8 34.204 39.8 34.204 39.8 solid black
+edge U_5_7 U_5_8 4 35.704 40.3 35.704 40.3 35.704 40.3 35.704 40.3 solid black
+edge U_5_7 U_6_7 4 35.204 39.8 35.204 39.8 35.204 39.8 35.204 39.8 solid black
+edge U_5_8 U_5_9 4 36.704 40.3 36.704 40.3 36.704 40.3 36.704 40.3 solid black
+edge U_5_8 U_6_8 4 36.204 39.8 36.204 39.8 36.204 39.8 36.204 39.8 solid black
+edge U_5_9 U_5_10 4 37.704 40.3 37.704 40.3 37.704 40.3 37.704 40.3 solid black
+edge U_5_9 U_6_9 4 37.204 39.8 37.204 39.8 37.204 39.8 37.204 39.8 solid black
+edge U_5_10 U_5_11 4 38.704 40.3 38.704 40.3 38.704 40.3 38.704 40.3 solid black
+edge U_5_10 U_6_10 4 38.204 39.8 38.204 39.8 38.204 39.8 38.204 39.8 solid black
+edge U_5_11 U_6_11 4 39.204 39.8 39.204 39.8 39.204 39.8 39.204 39.8 solid black
+edge U_6_0 U_6_1 4 28.704 39.3 28.704 39.3 28.704 39.3 28.704 39.3 solid black
+edge U_6_0 U_7_0 4 28.204 38.8 28.204 38.8 28.204 38.8 28.204 38.8 solid black
+edge U_6_1 U_6_2 4 29.704 39.3 29.704 39.3 29.704 39.3 29.704 39.3 solid black
+edge U_6_1 U_7_1 4 29.204 38.8 29.204 38.8 29.204 38.8 29.204 38.8 solid black
+edge U_6_2 U_6_3 4 30.704 39.3 30.704 39.3 30.704 39.3 30.704 39.3 solid black
+edge U_6_2 U_7_2 4 30.204 38.8 30.204 38.8 30.204 38.8 30.204 38.8 solid black
+edge U_6_3 U_6_4 4 31.704 39.3 31.704 39.3 31.704 39.3 31.704 39.3 solid black
+edge U_6_3 U_7_3 4 31.204 38.8 31.204 38.8 31.204 38.8 31.204 38.8 solid black
+edge U_6_4 U_6_5 4 32.704 39.3 32.704 39.3 32.704 39.3 32.704 39.3 solid black
+edge U_6_4 U_7_4 4 32.204 38.8 32.204 38.8 32.204 38.8 32.204 38.8 solid black
+edge U_6_5 U_6_6 4 33.704 39.3 33.704 39.3 33.704 39.3 33.704 39.3 solid black
+edge U_6_5 U_7_5 4 33.204 38.8 33.204 38.8 33.204 38.8 33.204 38.8 solid black
+edge U_6_6 U_6_7 4 34.704 39.3 34.704 39.3 34.704 39.3 34.704 39.3 solid black
+edge U_6_6 U_7_6 4 34.204 38.8 34.204 38.8 34.204 38.8 34.204 38.8 solid black
+edge U_6_7 U_6_8 4 35.704 39.3 35.704 39.3 35.704 39.3 35.704 39.3 solid black
+edge U_6_7 U_7_7 4 35.204 38.8 35.204 38.8 35.204 38.8 35.204 38.8 solid black
+edge U_6_8 U_6_9 4 36.704 39.3 36.704 39.3 36.704 39.3 36.704 39.3 solid black
+edge U_6_8 U_7_8 4 36.204 38.8 36.204 38.8 36.204 38.8 36.204 38.8 solid black
+edge U_6_9 U_6_10 4 37.704 39.3 37.704 39.3 37.704 39.3 37.704 39.3 solid black
+edge U_6_9 U_7_9 4 37.204 38.8 37.204 38.8 37.204 38.8 37.204 38.8 solid black
+edge U_6_10 U_6_11 4 38.704 39.3 38.704 39.3 38.704 39.3 38.704 39.3 solid black
+edge U_6_10 U_7_10 4 38.204 38.8 38.204 38.8 38.204 38.8 38.204 38.8 solid black
+edge U_6_11 U_7_11 4 39.204 38.8 39.204 38.8 39.204 38.8 39.204 38.8 solid black
+edge U_7_0 U_7_1 4 28.704 38.3 28.704 38.3 28.704 38.3 28.704 38.3 solid black
+edge U_7_0 U_8_0 4 28.204 37.8 28.204 37.8 28.204 37.8 28.204 37.8 solid black
+edge U_7_1 U_7_2 4 29.704 38.3 29.704 38.3 29.704 38.3 29.704 38.3 solid black
+edge U_7_1 U_8_1 4 29.204 37.8 29.204 37.8 29.204 37.8 29.204 37.8 solid black
+edge U_7_2 U_7_3 4 30.704 38.3 30.704 38.3 30.704 38.3 30.704 38.3 solid black
+edge U_7_2 U_8_2 4 30.204 37.8 30.204 37.8 30.204 37.8 30.204 37.8 solid black
+edge U_7_3 U_7_4 4 31.704 38.3 31.704 38.3 31.704 38.3 31.704 38.3 solid black
+edge U_7_3 U_8_3 4 31.204 37.8 31.204 37.8 31.204 37.8 31.204 37.8 solid black
+edge U_7_4 U_7_5 4 32.704 38.3 32.704 38.3 32.704 38.3 32.704 38.3 solid black
+edge U_7_4 U_8_4 4 32.204 37.8 32.204 37.8 32.204 37.8 32.204 37.8 solid black
+edge U_7_5 U_7_6 4 33.704 38.3 33.704 38.3 33.704 38.3 33.704 38.3 solid black
+edge U_7_5 U_8_5 4 33.204 37.8 33.204 37.8 33.204 37.8 33.204 37.8 solid black
+edge U_7_6 U_7_7 4 34.704 38.3 34.704 38.3 34.704 38.3 34.704 38.3 solid black
+edge U_7_6 U_8_6 4 34.204 37.8 34.204 37.8 34.204 37.8 34.204 37.8 solid black
+edge U_7_7 U_7_8 4 35.704 38.3 35.704 38.3 35.704 38.3 35.704 38.3 solid black
+edge U_7_7 U_8_7 4 35.204 37.8 35.204 37.8 35.204 37.8 35.204 37.8 solid black
+edge U_7_8 U_7_9 4 36.704 38.3 36.704 38.3 36.704 38.3 36.704 38.3 solid black
+edge U_7_8 U_8_8 4 36.204 37.8 36.204 37.8 36.204 37.8 36.204 37.8 solid black
+edge U_7_9 U_7_10 4 37.704 38.3 37.704 38.3 37.704 38.3 37.704 38.3 solid black
+edge U_7_9 U_8_9 4 37.204 37.8 37.204 37.8 37.204 37.8 37.204 37.8 solid black
+edge U_7_10 U_7_11 4 38.704 38.3 38.704 38.3 38.704 38.3 38.704 38.3 solid black
+edge U_7_10 U_8_10 4 38.204 37.8 38.204 37.8 38.204 37.8 38.204 37.8 solid black
+edge U_7_11 U_8_11 4 39.204 37.8 39.204 37.8 39.204 37.8 39.204 37.8 solid black
+edge U_8_0 U_8_1 4 28.704 37.3 28.704 37.3 28.704 37.3 28.704 37.3 solid black
+edge U_8_0 U_9_0 4 28.204 36.8 28.204 36.8 28.204 36.8 28.204 36.8 solid black
+edge U_8_1 U_8_2 4 29.704 37.3 29.704 37.3 29.704 37.3 29.704 37.3 solid black
+edge U_8_1 U_9_1 4 29.204 36.8 29.204 36.8 29.204 36.8 29.204 36.8 solid black
+edge U_8_2 U_8_3 4 30.704 37.3 30.704 37.3 30.704 37.3 30.704 37.3 solid black
+edge U_8_2 U_9_2 4 30.204 36.8 30.204 36.8 30.204 36.8 30.204 36.8 solid black
+edge U_8_3 U_8_4 4 31.704 37.3 31.704 37.3 31.704 37.3 31.704 37.3 solid black
+edge U_8_3 U_9_3 4 31.204 36.8 31.204 36.8 31.204 36.8 31.204 36.8 solid black
+edge U_8_4 U_8_5 4 32.704 37.3 32.704 37.3 32.704 37.3 32.704 37.3 solid black
+edge U_8_4 U_9_4 4 32.204 36.8 32.204 36.8 32.204 36.8 32.204 36.8 solid black
+edge U_8_5 U_8_6 4 33.704 37.3 33.704 37.3 33.704 37.3 33.704 37.3 solid black
+edge U_8_5 U_9_5 4 33.204 36.8 33.204 36.8 33.204 36.8 33.204 36.8 solid black
+edge U_8_6 U_8_7 4 34.704 37.3 34.704 37.3 34.704 37.3 34.704 37.3 solid black
+edge U_8_6 U_9_6 4 34.204 36.8 34.204 36.8 34.204 36.8 34.204 36.8 solid black
+edge U_8_7 U_8_8 4 35.704 37.3 35.704 37.3 35.704 37.3 35.704 37.3 solid black
+edge U_8_7 U_9_7 4 35.204 36.8 35.204 36.8 35.204 36.8 35.204 36.8 solid black
+edge U_8_8 U_8_9 4 36.704 37.3 36.704 37.3 36.704 37.3 36.704 37.3 solid black
+edge U_8_8 U_9_8 4 36.204 36.8 36.204 36.8 36.204 36.8 36.204 36.8 solid black
+edge U_8_9 U_8_10 4 37.704 37.3 37.704 37.3 37.704 37.3 37.704 37.3 solid black
+edge U_8_9 U_9_9 4 37.204 36.8 37.204 36.8 37.204 36.8 37.204 36.8 solid black
+edge U_8_10 U_8_11 4 38.704 37.3 38.704 37.3 38.704 37.3 38.704 37.3 solid black
+edge U_8_10 U_9_10 4 38.204 36.8 38.204 36.8 38.204 36.8 38.204 36.8 solid black
+edge U_8_11 U_9_11 4 39.204 36.8 39.204 36.8 39.204 36.8 39.204 36.8 solid black
+edge U_9_0 U_9_1 4 28.704 36.3 28.704 36.3 28.704 36.3 28.704 36.3 solid black
+edge U_9_0 U_10_0 4 28.204 35.8 28.204 35.8 28.204 35.8 28.204 35.8 solid black
+edge U_9_1 U_9_2 4 29.704 36.3 29.704 36.3 29.704 36.3 29.704 36.3 solid black
+edge U_9_1 U_10_1 4 29.204 35.8 29.204 35.8 29.204 35.8 29.204 35.8 solid black
+edge U_9_2 U_9_3 4 30.704 36.3 30.704 36.3 30.704 36.3 30.704 36.3 solid black
+edge U_9_2 U_10_2 4 30.204 35.8 30.204 35.8 30.204 35.8 30.204 35.8 solid black
+edge U_9_3 U_9_4 4 31.704 36.3 31.704 36.3 31.704 36.3 31.704 36.3 solid black
+edge U_9_3 U_10_3 4 31.204 35.8 31.204 35.8 31.204 35.8 31.204 35.8 solid black
+edge U_9_4 U_9_5 4 32.704 36.3 32.704 36.3 32.704 36.3 32.704 36.3 solid black
+edge U_9_4 U_10_4 4 32.204 35.8 32.204 35.8 32.204 35.8 32.204 35.8 solid black
+edge U_9_5 U_9_6 4 33.704 36.3 33.704 36.3 33.704 36.3 33.704 36.3 solid black
+edge U_9_5 U_10_5 4 33.204 35.8 33.204 35.8 33.204 35.8 33.204 35.8 solid black
+edge U_9_6 U_9_7 4 34.704 36.3 34.704 36.3 34.704 36.3 34.704 36.3 solid black
+edge U_9_6 U_10_6 4 34.204 35.8 34.204 35.8 34.204 35.8 34.204 35.8 solid black
+edge U_9_7 U_9_8 4 35.704 36.3 35.704 36.3 35.704 36.3 35.704 36.3 solid black
+edge U_9_7 U_10_7 4 35.204 35.8 35.204 35.8 35.204 35.8 35.204 35.8 solid black
+edge U_9_8 U_9_9 4 36.704 36.3 36.704 36.3 36.704 36.3 36.704 36.3 solid black
+edge U_9_8 U_10_8 4 36.204 35.8 36.204 35.8 36.204 35.8 36.204 35.8 solid black
+edge U_9_9 U_9_10 4 37.704 36.3 37.704 36.3 37.704 36.3 37.704 36.3 solid black
+edge U_9_9 U_10_9 4 37.204 35.8 37.204 35.8 37.204 35.8 37.204 35.8 solid black
+edge U_9_10 U_9_11 4 38.704 36.3 38.704 36.3 38.704 36.3 38.704 36.3 solid black
+edge U_9_10 U_10_10 4 38.204 35.8 38.204 35.8 38.204 35.8 38.204 35.8 solid black
+edge U_9_11 U_10_11 4 39.204 35.8 39.204 35.8 39.204 35.8 39.204 35.8 solid black
+edge U_10_0 U_10_1 4 28.704 35.3 28.704 35.3 28.704 35.3 28.704 35.3 solid black
+edge U_10_0 U_11_0 4 28.204 34.8 28.204 34.8 28.204 34.8 28.204 34.8 solid black
+edge U_10_1 U_10_2 4 29.704 35.3 29.704 35.3 29.704 35.3 29.704 35.3 solid black
+edge U_10_1 U_11_1 4 29.204 34.8 29.204 34.8 29.204 34.8 29.204 34.8 solid black
+edge U_10_2 U_10_3 4 30.704 35.3 30.704 35.3 30.704 35.3 30.704 35.3 solid black
+edge U_10_2 U_11_2 4 30.204 34.8 30.204 34.8 30.204 34.8 30.204 34.8 solid black
+edge U_10_3 U_10_4 4 31.704 35.3 31.704 35.3 31.704 35.3 31.704 35.3 solid black
+edge U_10_3 U_11_3 4 31.204 34.8 31.204 34.8 31.204 34.8 31.204 34.8 solid black
+edge U_10_4 U_10_5 4 32.704 35.3 32.704 35.3 32.704 35.3 32.704 35.3 solid black
+edge U_10_4 U_11_4 4 32.204 34.8 32.204 34.8 32.204 34.8 32.204 34.8 solid black
+edge U_10_5 U_10_6 4 33.704 35.3 33.704 35.3 33.704 35.3 33.704 35.3 solid black
+edge U_10_5 U_11_5 4 33.204 34.8 33.204 34.8 33.204 34.8 33.204 34.8 solid black
+edge U_10_6 U_10_7 4 34.704 35.3 34.704 35.3 34.704 35.3 34.704 35.3 solid black
+edge U_10_6 U_11_6 4 34.204 34.8 34.204 34.8 34.204 34.8 34.204 34.8 solid black
+edge U_10_7 U_10_8 4 35.704 35.3 35.704 35.3 35.704 35.3 35.704 35.3 solid black
+edge U_10_7 U_11_7 4 35.204 34.8 35.204 34.8 35.204 34.8 35.204 34.8 solid black
+edge U_10_8 U_10_9 4 36.704 35.3 36.704 35.3 36.704 35.3 36.704 35.3 solid black
+edge U_10_8 U_11_8 4 36.204 34.8 36.204 34.8 36.204 34.8 36.204 34.8 solid black
+edge U_10_9 U_10_10 4 37.704 35.3 37.704 35.3 37.704 35.3 37.704 35.3 solid black
+edge U_10_9 U_11_9 4 37.204 34.8 37.204 34.8 37.204 34.8 37.204 34.8 solid black
+edge U_10_10 U_10_11 4 38.704 35.3 38.704 35.3 38.704 35.3 38.704 35.3 solid black
+edge U_10_10 U_11_10 4 38.204 34.8 38.204 34.8 38.204 34.8 38.204 34.8 solid black
+edge U_10_11 U_11_11 4 39.204 34.8 39.204 34.8 39.204 34.8 39.204 34.8 solid black
+edge U_11_0 U_11_1 4 28.704 34.3 28.704 34.3 28.704 34.3 28.704 34.3 solid black
+edge U_11_0 F_0_0 4 28.204 33.8 28.204 33.8 28.204 33.8 28.204 33.8 dashed #555555
+edge U_11_1 U_11_2 4 29.704 34.3 29.704 34.3 29.704 34.3 29.704 34.3 solid black
+edge U_11_1 F_0_1 4 29.204 33.8 29.204 33.8 29.204 33.8 29.204 33.8 dashed #555555
+edge U_11_2 U_11_3 4 30.704 34.3 30.704 34.3 30.704 34.3 30.704 34.3 solid black
+edge U_11_2 F_0_2 4 30.204 33.8 30.204 33.8 30.204 33.8 30.204 33.8 dashed #555555
+edge U_11_3 U_11_4 4 31.704 34.3 31.704 34.3 31.704 34.3 31.704 34.3 solid black
+edge U_11_3 F_0_3 4 31.204 33.8 31.204 33.8 31.204 33.8 31.204 33.8 dashed #555555
+edge U_11_4 U_11_5 4 32.704 34.3 32.704 34.3 32.704 34.3 32.704 34.3 solid black
+edge U_11_4 F_0_4 4 32.204 33.8 32.204 33.8 32.204 33.8 32.204 33.8 dashed #555555
+edge U_11_5 U_11_6 4 33.704 34.3 33.704 34.3 33.704 34.3 33.704 34.3 solid black
+edge U_11_5 F_0_5 4 33.204 33.8 33.204 33.8 33.204 33.8 33.204 33.8 dashed #555555
+edge U_11_6 U_11_7 4 34.704 34.3 34.704 34.3 34.704 34.3 34.704 34.3 solid black
+edge U_11_6 F_0_6 4 34.204 33.8 34.204 33.8 34.204 33.8 34.204 33.8 dashed #555555
+edge U_11_7 U_11_8 4 35.704 34.3 35.704 34.3 35.704 34.3 35.704 34.3 solid black
+edge U_11_7 F_0_7 4 35.204 33.8 35.204 33.8 35.204 33.8 35.204 33.8 dashed #555555
+edge U_11_8 U_11_9 4 36.704 34.3 36.704 34.3 36.704 34.3 36.704 34.3 solid black
+edge U_11_8 F_0_8 4 36.204 33.8 36.204 33.8 36.204 33.8 36.204 33.8 dashed #555555
+edge U_11_9 U_11_10 4 37.704 34.3 37.704 34.3 37.704 34.3 37.704 34.3 solid black
+edge U_11_9 F_0_9 4 37.204 33.8 37.204 33.8 37.204 33.8 37.204 33.8 dashed #555555
+edge U_11_10 U_11_11 4 38.704 34.3 38.704 34.3 38.704 34.3 38.704 34.3 solid black
+edge U_11_10 F_0_10 4 38.204 33.8 38.204 33.8 38.204 33.8 38.204 33.8 dashed #555555
+edge U_11_11 F_0_11 4 39.204 33.8 39.204 33.8 39.204 33.8 39.204 33.8 dashed #555555
+edge L_0_0 L_0_1 4 16.704 33.3 16.704 33.3 16.704 33.3 16.704 33.3 solid black
+edge L_0_0 L_1_0 4 16.204 32.8 16.204 32.8 16.204 32.8 16.204 32.8 solid black
+edge L_0_1 L_0_2 4 17.704 33.3 17.704 33.3 17.704 33.3 17.704 33.3 solid black
+edge L_0_1 L_1_1 4 17.204 32.8 17.204 32.8 17.204 32.8 17.204 32.8 solid black
+edge L_1_0 L_1_1 4 16.704 32.3 16.704 32.3 16.704 32.3 16.704 32.3 solid black
+edge L_1_0 L_2_0 4 16.204 31.8 16.204 31.8 16.204 31.8 16.204 31.8 solid black
+edge L_0_2 L_0_3 4 18.704 33.3 18.704 33.3 18.704 33.3 18.704 33.3 solid black
+edge L_0_2 L_1_2 4 18.204 32.8 18.204 32.8 18.204 32.8 18.204 32.8 solid black
+edge L_1_1 L_1_2 4 17.704 32.3 17.704 32.3 17.704 32.3 17.704 32.3 solid black
+edge L_1_1 L_2_1 4 17.204 31.8 17.204 31.8 17.204 31.8 17.204 31.8 solid black
+edge L_0_3 L_0_4 4 19.704 33.3 19.704 33.3 19.704 33.3 19.704 33.3 solid black
+edge L_0_3 L_1_3 4 19.204 32.8 19.204 32.8 19.204 32.8 19.204 32.8 solid black
+edge L_1_2 L_1_3 4 18.704 32.3 18.704 32.3 18.704 32.3 18.704 32.3 solid black
+edge L_1_2 L_2_2 4 18.204 31.8 18.204 31.8 18.204 31.8 18.204 31.8 solid black
+edge L_0_4 L_0_5 4 20.704 33.3 20.704 33.3 20.704 33.3 20.704 33.3 solid black
+edge L_0_4 L_1_4 4 20.204 32.8 20.204 32.8 20.204 32.8 20.204 32.8 solid black
+edge L_1_3 L_1_4 4 19.704 32.3 19.704 32.3 19.704 32.3 19.704 32.3 solid black
+edge L_1_3 L_2_3 4 19.204 31.8 19.204 31.8 19.204 31.8 19.204 31.8 solid black
+edge L_0_5 L_0_6 4 21.704 33.3 21.704 33.3 21.704 33.3 21.704 33.3 solid black
+edge L_0_5 L_1_5 4 21.204 32.8 21.204 32.8 21.204 32.8 21.204 32.8 solid black
+edge L_1_4 L_1_5 4 20.704 32.3 20.704 32.3 20.704 32.3 20.704 32.3 solid black
+edge L_1_4 L_2_4 4 20.204 31.8 20.204 31.8 20.204 31.8 20.204 31.8 solid black
+edge L_0_6 L_0_7 4 22.704 33.3 22.704 33.3 22.704 33.3 22.704 33.3 solid black
+edge L_0_6 L_1_6 4 22.204 32.8 22.204 32.8 22.204 32.8 22.204 32.8 solid black
+edge L_1_5 L_1_6 4 21.704 32.3 21.704 32.3 21.704 32.3 21.704 32.3 solid black
+edge L_1_5 L_2_5 4 21.204 31.8 21.204 31.8 21.204 31.8 21.204 31.8 solid black
+edge L_0_7 L_0_8 4 23.704 33.3 23.704 33.3 23.704 33.3 23.704 33.3 solid black
+edge L_0_7 L_1_7 4 23.204 32.8 23.204 32.8 23.204 32.8 23.204 32.8 solid black
+edge L_1_6 L_1_7 4 22.704 32.3 22.704 32.3 22.704 32.3 22.704 32.3 solid black
+edge L_1_6 L_2_6 4 22.204 31.8 22.204 31.8 22.204 31.8 22.204 31.8 solid black
+edge L_0_8 L_0_9 4 24.704 33.3 24.704 33.3 24.704 33.3 24.704 33.3 solid black
+edge L_0_8 L_1_8 4 24.204 32.8 24.204 32.8 24.204 32.8 24.204 32.8 solid black
+edge L_1_7 L_1_8 4 23.704 32.3 23.704 32.3 23.704 32.3 23.704 32.3 solid black
+edge L_1_7 L_2_7 4 23.204 31.8 23.204 31.8 23.204 31.8 23.204 31.8 solid black
+edge L_0_9 L_0_10 4 25.704 33.3 25.704 33.3 25.704 33.3 25.704 33.3 solid black
+edge L_0_9 L_1_9 4 25.204 32.8 25.204 32.8 25.204 32.8 25.204 32.8 solid black
+edge L_1_8 L_1_9 4 24.704 32.3 24.704 32.3 24.704 32.3 24.704 32.3 solid black
+edge L_1_8 L_2_8 4 24.204 31.8 24.204 31.8 24.204 31.8 24.204 31.8 solid black
+edge L_0_10 L_0_11 4 26.704 33.3 26.704 33.3 26.704 33.3 26.704 33.3 solid black
+edge L_0_10 L_1_10 4 26.204 32.8 26.204 32.8 26.204 32.8 26.204 32.8 solid black
+edge L_1_9 L_1_10 4 25.704 32.3 25.704 32.3 25.704 32.3 25.704 32.3 solid black
+edge L_1_9 L_2_9 4 25.204 31.8 25.204 31.8 25.204 31.8 25.204 31.8 solid black
+edge L_0_11 L_1_11 4 27.204 32.8 27.204 32.8 27.204 32.8 27.204 32.8 solid black
+edge L_0_11 F_0_0 4 27.704 33.3 27.704 33.3 27.704 33.3 27.704 33.3 dashed #555555
+edge L_1_10 L_1_11 4 26.704 32.3 26.704 32.3 26.704 32.3 26.704 32.3 solid black
+edge L_1_10 L_2_10 4 26.204 31.8 26.204 31.8 26.204 31.8 26.204 31.8 solid black
+edge L_1_11 L_2_11 4 27.204 31.8 27.204 31.8 27.204 31.8 27.204 31.8 solid black
+edge L_1_11 F_1_0 4 27.704 32.3 27.704 32.3 27.704 32.3 27.704 32.3 dashed #555555
+edge L_2_0 L_2_1 4 16.704 31.3 16.704 31.3 16.704 31.3 16.704 31.3 solid black
+edge L_2_0 L_3_0 4 16.204 30.8 16.204 30.8 16.204 30.8 16.204 30.8 solid black
+edge L_2_1 L_2_2 4 17.704 31.3 17.704 31.3 17.704 31.3 17.704 31.3 solid black
+edge L_2_1 L_3_1 4 17.204 30.8 17.204 30.8 17.204 30.8 17.204 30.8 solid black
+edge L_2_2 L_2_3 4 18.704 31.3 18.704 31.3 18.704 31.3 18.704 31.3 solid black
+edge L_2_2 L_3_2 4 18.204 30.8 18.204 30.8 18.204 30.8 18.204 30.8 solid black
+edge L_2_3 L_2_4 4 19.704 31.3 19.704 31.3 19.704 31.3 19.704 31.3 solid black
+edge L_2_3 L_3_3 4 19.204 30.8 19.204 30.8 19.204 30.8 19.204 30.8 solid black
+edge L_2_4 L_2_5 4 20.704 31.3 20.704 31.3 20.704 31.3 20.704 31.3 solid black
+edge L_2_4 L_3_4 4 20.204 30.8 20.204 30.8 20.204 30.8 20.204 30.8 solid black
+edge L_2_5 L_2_6 4 21.704 31.3 21.704 31.3 21.704 31.3 21.704 31.3 solid black
+edge L_2_5 L_3_5 4 21.204 30.8 21.204 30.8 21.204 30.8 21.204 30.8 solid black
+edge L_2_6 L_2_7 4 22.704 31.3 22.704 31.3 22.704 31.3 22.704 31.3 solid black
+edge L_2_6 L_3_6 4 22.204 30.8 22.204 30.8 22.204 30.8 22.204 30.8 solid black
+edge L_2_7 L_2_8 4 23.704 31.3 23.704 31.3 23.704 31.3 23.704 31.3 solid black
+edge L_2_7 L_3_7 4 23.204 30.8 23.204 30.8 23.204 30.8 23.204 30.8 solid black
+edge L_2_8 L_2_9 4 24.704 31.3 24.704 31.3 24.704 31.3 24.704 31.3 solid black
+edge L_2_8 L_3_8 4 24.204 30.8 24.204 30.8 24.204 30.8 24.204 30.8 solid black
+edge L_2_9 L_2_10 4 25.704 31.3 25.704 31.3 25.704 31.3 25.704 31.3 solid black
+edge L_2_9 L_3_9 4 25.204 30.8 25.204 30.8 25.204 30.8 25.204 30.8 solid black
+edge L_2_10 L_2_11 4 26.704 31.3 26.704 31.3 26.704 31.3 26.704 31.3 solid black
+edge L_2_10 L_3_10 4 26.204 30.8 26.204 30.8 26.204 30.8 26.204 30.8 solid black
+edge L_2_11 L_3_11 4 27.204 30.8 27.204 30.8 27.204 30.8 27.204 30.8 solid black
+edge L_2_11 F_2_0 4 27.704 31.3 27.704 31.3 27.704 31.3 27.704 31.3 dashed #555555
+edge L_3_0 L_3_1 4 16.704 30.3 16.704 30.3 16.704 30.3 16.704 30.3 solid black
+edge L_3_0 L_4_0 4 16.204 29.8 16.204 29.8 16.204 29.8 16.204 29.8 solid black
+edge L_3_1 L_3_2 4 17.704 30.3 17.704 30.3 17.704 30.3 17.704 30.3 solid black
+edge L_3_1 L_4_1 4 17.204 29.8 17.204 29.8 17.204 29.8 17.204 29.8 solid black
+edge L_3_2 L_3_3 4 18.704 30.3 18.704 30.3 18.704 30.3 18.704 30.3 solid black
+edge L_3_2 L_4_2 4 18.204 29.8 18.204 29.8 18.204 29.8 18.204 29.8 solid black
+edge L_3_3 L_3_4 4 19.704 30.3 19.704 30.3 19.704 30.3 19.704 30.3 solid black
+edge L_3_3 L_4_3 4 19.204 29.8 19.204 29.8 19.204 29.8 19.204 29.8 solid black
+edge L_3_4 L_3_5 4 20.704 30.3 20.704 30.3 20.704 30.3 20.704 30.3 solid black
+edge L_3_4 L_4_4 4 20.204 29.8 20.204 29.8 20.204 29.8 20.204 29.8 solid black
+edge L_3_5 L_3_6 4 21.704 30.3 21.704 30.3 21.704 30.3 21.704 30.3 solid black
+edge L_3_5 L_4_5 4 21.204 29.8 21.204 29.8 21.204 29.8 21.204 29.8 solid black
+edge L_3_6 L_3_7 4 22.704 30.3 22.704 30.3 22.704 30.3 22.704 30.3 solid black
+edge L_3_6 L_4_6 4 22.204 29.8 22.204 29.8 22.204 29.8 22.204 29.8 solid black
+edge L_3_7 L_3_8 4 23.704 30.3 23.704 30.3 23.704 30.3 23.704 30.3 solid black
+edge L_3_7 L_4_7 4 23.204 29.8 23.204 29.8 23.204 29.8 23.204 29.8 solid black
+edge L_3_8 L_3_9 4 24.704 30.3 24.704 30.3 24.704 30.3 24.704 30.3 solid black
+edge L_3_8 L_4_8 4 24.204 29.8 24.204 29.8 24.204 29.8 24.204 29.8 solid black
+edge L_3_9 L_3_10 4 25.704 30.3 25.704 30.3 25.704 30.3 25.704 30.3 solid black
+edge L_3_9 L_4_9 4 25.204 29.8 25.204 29.8 25.204 29.8 25.204 29.8 solid black
+edge L_3_10 L_3_11 4 26.704 30.3 26.704 30.3 26.704 30.3 26.704 30.3 solid black
+edge L_3_10 L_4_10 4 26.204 29.8 26.204 29.8 26.204 29.8 26.204 29.8 solid black
+edge L_3_11 L_4_11 4 27.204 29.8 27.204 29.8 27.204 29.8 27.204 29.8 solid black
+edge L_3_11 F_3_0 4 27.704 30.3 27.704 30.3 27.704 30.3 27.704 30.3 dashed #555555
+edge L_4_0 L_4_1 4 16.704 29.3 16.704 29.3 16.704 29.3 16.704 29.3 solid black
+edge L_4_0 L_5_0 4 16.204 28.8 16.204 28.8 16.204 28.8 16.204 28.8 solid black
+edge L_4_1 L_4_2 4 17.704 29.3 17.704 29.3 17.704 29.3 17.704 29.3 solid black
+edge L_4_1 L_5_1 4 17.204 28.8 17.204 28.8 17.204 28.8 17.204 28.8 solid black
+edge L_4_2 L_4_3 4 18.704 29.3 18.704 29.3 18.704 29.3 18.704 29.3 solid black
+edge L_4_2 L_5_2 4 18.204 28.8 18.204 28.8 18.204 28.8 18.204 28.8 solid black
+edge L_4_3 L_4_4 4 19.704 29.3 19.704 29.3 19.704 29.3 19.704 29.3 solid black
+edge L_4_3 L_5_3 4 19.204 28.8 19.204 28.8 19.204 28.8 19.204 28.8 solid black
+edge L_4_4 L_4_5 4 20.704 29.3 20.704 29.3 20.704 29.3 20.704 29.3 solid black
+edge L_4_4 L_5_4 4 20.204 28.8 20.204 28.8 20.204 28.8 20.204 28.8 solid black
+edge L_4_5 L_4_6 4 21.704 29.3 21.704 29.3 21.704 29.3 21.704 29.3 solid black
+edge L_4_5 L_5_5 4 21.204 28.8 21.204 28.8 21.204 28.8 21.204 28.8 solid black
+edge L_4_6 L_4_7 4 22.704 29.3 22.704 29.3 22.704 29.3 22.704 29.3 solid black
+edge L_4_6 L_5_6 4 22.204 28.8 22.204 28.8 22.204 28.8 22.204 28.8 solid black
+edge L_4_7 L_4_8 4 23.704 29.3 23.704 29.3 23.704 29.3 23.704 29.3 solid black
+edge L_4_7 L_5_7 4 23.204 28.8 23.204 28.8 23.204 28.8 23.204 28.8 solid black
+edge L_4_8 L_4_9 4 24.704 29.3 24.704 29.3 24.704 29.3 24.704 29.3 solid black
+edge L_4_8 L_5_8 4 24.204 28.8 24.204 28.8 24.204 28.8 24.204 28.8 solid black
+edge L_4_9 L_4_10 4 25.704 29.3 25.704 29.3 25.704 29.3 25.704 29.3 solid black
+edge L_4_9 L_5_9 4 25.204 28.8 25.204 28.8 25.204 28.8 25.204 28.8 solid black
+edge L_4_10 L_4_11 4 26.704 29.3 26.704 29.3 26.704 29.3 26.704 29.3 solid black
+edge L_4_10 L_5_10 4 26.204 28.8 26.204 28.8 26.204 28.8 26.204 28.8 solid black
+edge L_4_11 L_5_11 4 27.204 28.8 27.204 28.8 27.204 28.8 27.204 28.8 solid black
+edge L_4_11 F_4_0 4 27.704 29.3 27.704 29.3 27.704 29.3 27.704 29.3 dashed #555555
+edge L_5_0 L_5_1 4 16.704 28.3 16.704 28.3 16.704 28.3 16.704 28.3 solid black
+edge L_5_0 L_6_0 4 16.204 27.8 16.204 27.8 16.204 27.8 16.204 27.8 solid black
+edge L_5_1 L_5_2 4 17.704 28.3 17.704 28.3 17.704 28.3 17.704 28.3 solid black
+edge L_5_1 L_6_1 4 17.204 27.8 17.204 27.8 17.204 27.8 17.204 27.8 solid black
+edge L_5_2 L_5_3 4 18.704 28.3 18.704 28.3 18.704 28.3 18.704 28.3 solid black
+edge L_5_2 L_6_2 4 18.204 27.8 18.204 27.8 18.204 27.8 18.204 27.8 solid black
+edge L_5_3 L_5_4 4 19.704 28.3 19.704 28.3 19.704 28.3 19.704 28.3 solid black
+edge L_5_3 L_6_3 4 19.204 27.8 19.204 27.8 19.204 27.8 19.204 27.8 solid black
+edge L_5_4 L_5_5 4 20.704 28.3 20.704 28.3 20.704 28.3 20.704 28.3 solid black
+edge L_5_4 L_6_4 4 20.204 27.8 20.204 27.8 20.204 27.8 20.204 27.8 solid black
+edge L_5_5 L_5_6 4 21.704 28.3 21.704 28.3 21.704 28.3 21.704 28.3 solid black
+edge L_5_5 L_6_5 4 21.204 27.8 21.204 27.8 21.204 27.8 21.204 27.8 solid black
+edge L_5_6 L_5_7 4 22.704 28.3 22.704 28.3 22.704 28.3 22.704 28.3 solid black
+edge L_5_6 L_6_6 4 22.204 27.8 22.204 27.8 22.204 27.8 22.204 27.8 solid black
+edge L_5_7 L_5_8 4 23.704 28.3 23.704 28.3 23.704 28.3 23.704 28.3 solid black
+edge L_5_7 L_6_7 4 23.204 27.8 23.204 27.8 23.204 27.8 23.204 27.8 solid black
+edge L_5_8 L_5_9 4 24.704 28.3 24.704 28.3 24.704 28.3 24.704 28.3 solid black
+edge L_5_8 L_6_8 4 24.204 27.8 24.204 27.8 24.204 27.8 24.204 27.8 solid black
+edge L_5_9 L_5_10 4 25.704 28.3 25.704 28.3 25.704 28.3 25.704 28.3 solid black
+edge L_5_9 L_6_9 4 25.204 27.8 25.204 27.8 25.204 27.8 25.204 27.8 solid black
+edge L_5_10 L_5_11 4 26.704 28.3 26.704 28.3 26.704 28.3 26.704 28.3 solid black
+edge L_5_10 L_6_10 4 26.204 27.8 26.204 27.8 26.204 27.8 26.204 27.8 solid black
+edge L_5_11 L_6_11 4 27.204 27.8 27.204 27.8 27.204 27.8 27.204 27.8 solid black
+edge L_5_11 F_5_0 4 27.704 28.3 27.704 28.3 27.704 28.3 27.704 28.3 dashed #555555
+edge L_6_0 L_6_1 4 16.704 27.3 16.704 27.3 16.704 27.3 16.704 27.3 solid black
+edge L_6_0 L_7_0 4 16.204 26.8 16.204 26.8 16.204 26.8 16.204 26.8 solid black
+edge L_6_1 L_6_2 4 17.704 27.3 17.704 27.3 17.704 27.3 17.704 27.3 solid black
+edge L_6_1 L_7_1 4 17.204 26.8 17.204 26.8 17.204 26.8 17.204 26.8 solid black
+edge L_6_2 L_6_3 4 18.704 27.3 18.704 27.3 18.704 27.3 18.704 27.3 solid black
+edge L_6_2 L_7_2 4 18.204 26.8 18.204 26.8 18.204 26.8 18.204 26.8 solid black
+edge L_6_3 L_6_4 4 19.704 27.3 19.704 27.3 19.704 27.3 19.704 27.3 solid black
+edge L_6_3 L_7_3 4 19.204 26.8 19.204 26.8 19.204 26.8 19.204 26.8 solid black
+edge L_6_4 L_6_5 4 20.704 27.3 20.704 27.3 20.704 27.3 20.704 27.3 solid black
+edge L_6_4 L_7_4 4 20.204 26.8 20.204 26.8 20.204 26.8 20.204 26.8 solid black
+edge L_6_5 L_6_6 4 21.704 27.3 21.704 27.3 21.704 27.3 21.704 27.3 solid black
+edge L_6_5 L_7_5 4 21.204 26.8 21.204 26.8 21.204 26.8 21.204 26.8 solid black
+edge L_6_6 L_6_7 4 22.704 27.3 22.704 27.3 22.704 27.3 22.704 27.3 solid black
+edge L_6_6 L_7_6 4 22.204 26.8 22.204 26.8 22.204 26.8 22.204 26.8 solid black
+edge L_6_7 L_6_8 4 23.704 27.3 23.704 27.3 23.704 27.3 23.704 27.3 solid black
+edge L_6_7 L_7_7 4 23.204 26.8 23.204 26.8 23.204 26.8 23.204 26.8 solid black
+edge L_6_8 L_6_9 4 24.704 27.3 24.704 27.3 24.704 27.3 24.704 27.3 solid black
+edge L_6_8 L_7_8 4 24.204 26.8 24.204 26.8 24.204 26.8 24.204 26.8 solid black
+edge L_6_9 L_6_10 4 25.704 27.3 25.704 27.3 25.704 27.3 25.704 27.3 solid black
+edge L_6_9 L_7_9 4 25.204 26.8 25.204 26.8 25.204 26.8 25.204 26.8 solid black
+edge L_6_10 L_6_11 4 26.704 27.3 26.704 27.3 26.704 27.3 26.704 27.3 solid black
+edge L_6_10 L_7_10 4 26.204 26.8 26.204 26.8 26.204 26.8 26.204 26.8 solid black
+edge L_6_11 L_7_11 4 27.204 26.8 27.204 26.8 27.204 26.8 27.204 26.8 solid black
+edge L_6_11 F_6_0 4 27.704 27.3 27.704 27.3 27.704 27.3 27.704 27.3 dashed #555555
+edge L_7_0 L_7_1 4 16.704 26.3 16.704 26.3 16.704 26.3 16.704 26.3 solid black
+edge L_7_0 L_8_0 4 16.204 25.8 16.204 25.8 16.204 25.8 16.204 25.8 solid black
+edge L_7_1 L_7_2 4 17.704 26.3 17.704 26.3 17.704 26.3 17.704 26.3 solid black
+edge L_7_1 L_8_1 4 17.204 25.8 17.204 25.8 17.204 25.8 17.204 25.8 solid black
+edge L_7_2 L_7_3 4 18.704 26.3 18.704 26.3 18.704 26.3 18.704 26.3 solid black
+edge L_7_2 L_8_2 4 18.204 25.8 18.204 25.8 18.204 25.8 18.204 25.8 solid black
+edge L_7_3 L_7_4 4 19.704 26.3 19.704 26.3 19.704 26.3 19.704 26.3 solid black
+edge L_7_3 L_8_3 4 19.204 25.8 19.204 25.8 19.204 25.8 19.204 25.8 solid black
+edge L_7_4 L_7_5 4 20.704 26.3 20.704 26.3 20.704 26.3 20.704 26.3 solid black
+edge L_7_4 L_8_4 4 20.204 25.8 20.204 25.8 20.204 25.8 20.204 25.8 solid black
+edge L_7_5 L_7_6 4 21.704 26.3 21.704 26.3 21.704 26.3 21.704 26.3 solid black
+edge L_7_5 L_8_5 4 21.204 25.8 21.204 25.8 21.204 25.8 21.204 25.8 solid black
+edge L_7_6 L_7_7 4 22.704 26.3 22.704 26.3 22.704 26.3 22.704 26.3 solid black
+edge L_7_6 L_8_6 4 22.204 25.8 22.204 25.8 22.204 25.8 22.204 25.8 solid black
+edge L_7_7 L_7_8 4 23.704 26.3 23.704 26.3 23.704 26.3 23.704 26.3 solid black
+edge L_7_7 L_8_7 4 23.204 25.8 23.204 25.8 23.204 25.8 23.204 25.8 solid black
+edge L_7_8 L_7_9 4 24.704 26.3 24.704 26.3 24.704 26.3 24.704 26.3 solid black
+edge L_7_8 L_8_8 4 24.204 25.8 24.204 25.8 24.204 25.8 24.204 25.8 solid black
+edge L_7_9 L_7_10 4 25.704 26.3 25.704 26.3 25.704 26.3 25.704 26.3 solid black
+edge L_7_9 L_8_9 4 25.204 25.8 25.204 25.8 25.204 25.8 25.204 25.8 solid black
+edge L_7_10 L_7_11 4 26.704 26.3 26.704 26.3 26.704 26.3 26.704 26.3 solid black
+edge L_7_10 L_8_10 4 26.204 25.8 26.204 25.8 26.204 25.8 26.204 25.8 solid black
+edge L_7_11 L_8_11 4 27.204 25.8 27.204 25.8 27.204 25.8 27.204 25.8 solid black
+edge L_7_11 F_7_0 4 27.704 26.3 27.704 26.3 27.704 26.3 27.704 26.3 dashed #555555
+edge L_8_0 L_8_1 4 16.704 25.3 16.704 25.3 16.704 25.3 16.704 25.3 solid black
+edge L_8_0 L_9_0 4 16.204 24.8 16.204 24.8 16.204 24.8 16.204 24.8 solid black
+edge L_8_1 L_8_2 4 17.704 25.3 17.704 25.3 17.704 25.3 17.704 25.3 solid black
+edge L_8_1 L_9_1 4 17.204 24.8 17.204 24.8 17.204 24.8 17.204 24.8 solid black
+edge L_8_2 L_8_3 4 18.704 25.3 18.704 25.3 18.704 25.3 18.704 25.3 solid black
+edge L_8_2 L_9_2 4 18.204 24.8 18.204 24.8 18.204 24.8 18.204 24.8 solid black
+edge L_8_3 L_8_4 4 19.704 25.3 19.704 25.3 19.704 25.3 19.704 25.3 solid black
+edge L_8_3 L_9_3 4 19.204 24.8 19.204 24.8 19.204 24.8 19.204 24.8 solid black
+edge L_8_4 L_8_5 4 20.704 25.3 20.704 25.3 20.704 25.3 20.704 25.3 solid black
+edge L_8_4 L_9_4 4 20.204 24.8 20.204 24.8 20.204 24.8 20.204 24.8 solid black
+edge L_8_5 L_8_6 4 21.704 25.3 21.704 25.3 21.704 25.3 21.704 25.3 solid black
+edge L_8_5 L_9_5 4 21.204 24.8 21.204 24.8 21.204 24.8 21.204 24.8 solid black
+edge L_8_6 L_8_7 4 22.704 25.3 22.704 25.3 22.704 25.3 22.704 25.3 solid black
+edge L_8_6 L_9_6 4 22.204 24.8 22.204 24.8 22.204 24.8 22.204 24.8 solid black
+edge L_8_7 L_8_8 4 23.704 25.3 23.704 25.3 23.704 25.3 23.704 25.3 solid black
+edge L_8_7 L_9_7 4 23.204 24.8 23.204 24.8 23.204 24.8 23.204 24.8 solid black
+edge L_8_8 L_8_9 4 24.704 25.3 24.704 25.3 24.704 25.3 24.704 25.3 solid black
+edge L_8_8 L_9_8 4 24.204 24.8 24.204 24.8 24.204 24.8 24.204 24.8 solid black
+edge L_8_9 L_8_10 4 25.704 25.3 25.704 25.3 25.704 25.3 25.704 25.3 solid black
+edge L_8_9 L_9_9 4 25.204 24.8 25.204 24.8 25.204 24.8 25.204 24.8 solid black
+edge L_8_10 L_8_11 4 26.704 25.3 26.704 25.3 26.704 25.3 26.704 25.3 solid black
+edge L_8_10 L_9_10 4 26.204 24.8 26.204 24.8 26.204 24.8 26.204 24.8 solid black
+edge L_8_11 L_9_11 4 27.204 24.8 27.204 24.8 27.204 24.8 27.204 24.8 solid black
+edge L_8_11 F_8_0 4 27.704 25.3 27.704 25.3 27.704 25.3 27.704 25.3 dashed #555555
+edge L_9_0 L_9_1 4 16.704 24.3 16.704 24.3 16.704 24.3 16.704 24.3 solid black
+edge L_9_0 L_10_0 4 16.204 23.8 16.204 23.8 16.204 23.8 16.204 23.8 solid black
+edge L_9_1 L_9_2 4 17.704 24.3 17.704 24.3 17.704 24.3 17.704 24.3 solid black
+edge L_9_1 L_10_1 4 17.204 23.8 17.204 23.8 17.204 23.8 17.204 23.8 solid black
+edge L_9_2 L_9_3 4 18.704 24.3 18.704 24.3 18.704 24.3 18.704 24.3 solid black
+edge L_9_2 L_10_2 4 18.204 23.8 18.204 23.8 18.204 23.8 18.204 23.8 solid black
+edge L_9_3 L_9_4 4 19.704 24.3 19.704 24.3 19.704 24.3 19.704 24.3 solid black
+edge L_9_3 L_10_3 4 19.204 23.8 19.204 23.8 19.204 23.8 19.204 23.8 solid black
+edge L_9_4 L_9_5 4 20.704 24.3 20.704 24.3 20.704 24.3 20.704 24.3 solid black
+edge L_9_4 L_10_4 4 20.204 23.8 20.204 23.8 20.204 23.8 20.204 23.8 solid black
+edge L_9_5 L_9_6 4 21.704 24.3 21.704 24.3 21.704 24.3 21.704 24.3 solid black
+edge L_9_5 L_10_5 4 21.204 23.8 21.204 23.8 21.204 23.8 21.204 23.8 solid black
+edge L_9_6 L_9_7 4 22.704 24.3 22.704 24.3 22.704 24.3 22.704 24.3 solid black
+edge L_9_6 L_10_6 4 22.204 23.8 22.204 23.8 22.204 23.8 22.204 23.8 solid black
+edge L_9_7 L_9_8 4 23.704 24.3 23.704 24.3 23.704 24.3 23.704 24.3 solid black
+edge L_9_7 L_10_7 4 23.204 23.8 23.204 23.8 23.204 23.8 23.204 23.8 solid black
+edge L_9_8 L_9_9 4 24.704 24.3 24.704 24.3 24.704 24.3 24.704 24.3 solid black
+edge L_9_8 L_10_8 4 24.204 23.8 24.204 23.8 24.204 23.8 24.204 23.8 solid black
+edge L_9_9 L_9_10 4 25.704 24.3 25.704 24.3 25.704 24.3 25.704 24.3 solid black
+edge L_9_9 L_10_9 4 25.204 23.8 25.204 23.8 25.204 23.8 25.204 23.8 solid black
+edge L_9_10 L_9_11 4 26.704 24.3 26.704 24.3 26.704 24.3 26.704 24.3 solid black
+edge L_9_10 L_10_10 4 26.204 23.8 26.204 23.8 26.204 23.8 26.204 23.8 solid black
+edge L_9_11 L_10_11 4 27.204 23.8 27.204 23.8 27.204 23.8 27.204 23.8 solid black
+edge L_9_11 F_9_0 4 27.704 24.3 27.704 24.3 27.704 24.3 27.704 24.3 dashed #555555
+edge L_10_0 L_10_1 4 16.704 23.3 16.704 23.3 16.704 23.3 16.704 23.3 solid black
+edge L_10_0 L_11_0 4 16.204 22.8 16.204 22.8 16.204 22.8 16.204 22.8 solid black
+edge L_10_1 L_10_2 4 17.704 23.3 17.704 23.3 17.704 23.3 17.704 23.3 solid black
+edge L_10_1 L_11_1 4 17.204 22.8 17.204 22.8 17.204 22.8 17.204 22.8 solid black
+edge L_10_2 L_10_3 4 18.704 23.3 18.704 23.3 18.704 23.3 18.704 23.3 solid black
+edge L_10_2 L_11_2 4 18.204 22.8 18.204 22.8 18.204 22.8 18.204 22.8 solid black
+edge L_10_3 L_10_4 4 19.704 23.3 19.704 23.3 19.704 23.3 19.704 23.3 solid black
+edge L_10_3 L_11_3 4 19.204 22.8 19.204 22.8 19.204 22.8 19.204 22.8 solid black
+edge L_10_4 L_10_5 4 20.704 23.3 20.704 23.3 20.704 23.3 20.704 23.3 solid black
+edge L_10_4 L_11_4 4 20.204 22.8 20.204 22.8 20.204 22.8 20.204 22.8 solid black
+edge L_10_5 L_10_6 4 21.704 23.3 21.704 23.3 21.704 23.3 21.704 23.3 solid black
+edge L_10_5 L_11_5 4 21.204 22.8 21.204 22.8 21.204 22.8 21.204 22.8 solid black
+edge L_10_6 L_10_7 4 22.704 23.3 22.704 23.3 22.704 23.3 22.704 23.3 solid black
+edge L_10_6 L_11_6 4 22.204 22.8 22.204 22.8 22.204 22.8 22.204 22.8 solid black
+edge L_10_7 L_10_8 4 23.704 23.3 23.704 23.3 23.704 23.3 23.704 23.3 solid black
+edge L_10_7 L_11_7 4 23.204 22.8 23.204 22.8 23.204 22.8 23.204 22.8 solid black
+edge L_10_8 L_10_9 4 24.704 23.3 24.704 23.3 24.704 23.3 24.704 23.3 solid black
+edge L_10_8 L_11_8 4 24.204 22.8 24.204 22.8 24.204 22.8 24.204 22.8 solid black
+edge L_10_9 L_10_10 4 25.704 23.3 25.704 23.3 25.704 23.3 25.704 23.3 solid black
+edge L_10_9 L_11_9 4 25.204 22.8 25.204 22.8 25.204 22.8 25.204 22.8 solid black
+edge L_10_10 L_10_11 4 26.704 23.3 26.704 23.3 26.704 23.3 26.704 23.3 solid black
+edge L_10_10 L_11_10 4 26.204 22.8 26.204 22.8 26.204 22.8 26.204 22.8 solid black
+edge L_10_11 L_11_11 4 27.204 22.8 27.204 22.8 27.204 22.8 27.204 22.8 solid black
+edge L_10_11 F_10_0 4 27.704 23.3 27.704 23.3 27.704 23.3 27.704 23.3 dashed #555555
+edge L_11_0 L_11_1 4 16.704 22.3 16.704 22.3 16.704 22.3 16.704 22.3 solid black
+edge L_11_1 L_11_2 4 17.704 22.3 17.704 22.3 17.704 22.3 17.704 22.3 solid black
+edge L_11_2 L_11_3 4 18.704 22.3 18.704 22.3 18.704 22.3 18.704 22.3 solid black
+edge L_11_3 L_11_4 4 19.704 22.3 19.704 22.3 19.704 22.3 19.704 22.3 solid black
+edge L_11_4 L_11_5 4 20.704 22.3 20.704 22.3 20.704 22.3 20.704 22.3 solid black
+edge L_11_5 L_11_6 4 21.704 22.3 21.704 22.3 21.704 22.3 21.704 22.3 solid black
+edge L_11_6 L_11_7 4 22.704 22.3 22.704 22.3 22.704 22.3 22.704 22.3 solid black
+edge L_11_7 L_11_8 4 23.704 22.3 23.704 22.3 23.704 22.3 23.704 22.3 solid black
+edge L_11_8 L_11_9 4 24.704 22.3 24.704 22.3 24.704 22.3 24.704 22.3 solid black
+edge L_11_9 L_11_10 4 25.704 22.3 25.704 22.3 25.704 22.3 25.704 22.3 solid black
+edge L_11_10 L_11_11 4 26.704 22.3 26.704 22.3 26.704 22.3 26.704 22.3 solid black
+edge L_11_11 F_11_0 4 27.704 22.3 27.704 22.3 27.704 22.3 27.704 22.3 dashed #555555
+edge F_0_0 F_0_1 4 28.704 33.3 28.704 33.3 28.704 33.3 28.704 33.3 solid black
+edge F_0_0 F_1_0 4 28.204 32.8 28.204 32.8 28.204 32.8 28.204 32.8 solid black
+edge F_0_1 F_0_2 4 29.704 33.3 29.704 33.3 29.704 33.3 29.704 33.3 solid black
+edge F_0_1 F_1_1 4 29.204 32.8 29.204 32.8 29.204 32.8 29.204 32.8 solid black
+edge F_1_0 F_1_1 4 28.704 32.3 28.704 32.3 28.704 32.3 28.704 32.3 solid black
+edge F_1_0 F_2_0 4 28.204 31.8 28.204 31.8 28.204 31.8 28.204 31.8 solid black
+edge F_0_2 F_0_3 4 30.704 33.3 30.704 33.3 30.704 33.3 30.704 33.3 solid black
+edge F_0_2 F_1_2 4 30.204 32.8 30.204 32.8 30.204 32.8 30.204 32.8 solid black
+edge F_1_1 F_1_2 4 29.704 32.3 29.704 32.3 29.704 32.3 29.704 32.3 solid black
+edge F_1_1 F_2_1 4 29.204 31.8 29.204 31.8 29.204 31.8 29.204 31.8 solid black
+edge F_0_3 F_0_4 4 31.704 33.3 31.704 33.3 31.704 33.3 31.704 33.3 solid black
+edge F_0_3 F_1_3 4 31.204 32.8 31.204 32.8 31.204 32.8 31.204 32.8 solid black
+edge F_1_2 F_1_3 4 30.704 32.3 30.704 32.3 30.704 32.3 30.704 32.3 solid black
+edge F_1_2 F_2_2 4 30.204 31.8 30.204 31.8 30.204 31.8 30.204 31.8 solid black
+edge F_0_4 F_0_5 4 32.704 33.3 32.704 33.3 32.704 33.3 32.704 33.3 solid black
+edge F_0_4 F_1_4 4 32.204 32.8 32.204 32.8 32.204 32.8 32.204 32.8 solid black
+edge F_1_3 F_1_4 4 31.704 32.3 31.704 32.3 31.704 32.3 31.704 32.3 solid black
+edge F_1_3 F_2_3 4 31.204 31.8 31.204 31.8 31.204 31.8 31.204 31.8 solid black
+edge F_0_5 F_0_6 4 33.704 33.3 33.704 33.3 33.704 33.3 33.704 33.3 solid black
+edge F_0_5 F_1_5 4 33.204 32.8 33.204 32.8 33.204 32.8 33.204 32.8 solid black
+edge F_1_4 F_1_5 4 32.704 32.3 32.704 32.3 32.704 32.3 32.704 32.3 solid black
+edge F_1_4 F_2_4 4 32.204 31.8 32.204 31.8 32.204 31.8 32.204 31.8 solid black
+edge F_0_6 F_0_7 4 34.704 33.3 34.704 33.3 34.704 33.3 34.704 33.3 solid black
+edge F_0_6 F_1_6 4 34.204 32.8 34.204 32.8 34.204 32.8 34.204 32.8 solid black
+edge F_1_5 F_1_6 4 33.704 32.3 33.704 32.3 33.704 32.3 33.704 32.3 solid black
+edge F_1_5 F_2_5 4 33.204 31.8 33.204 31.8 33.204 31.8 33.204 31.8 solid black
+edge F_0_7 F_0_8 4 35.704 33.3 35.704 33.3 35.704 33.3 35.704 33.3 solid black
+edge F_0_7 F_1_7 4 35.204 32.8 35.204 32.8 35.204 32.8 35.204 32.8 solid black
+edge F_1_6 F_1_7 4 34.704 32.3 34.704 32.3 34.704 32.3 34.704 32.3 solid black
+edge F_1_6 F_2_6 4 34.204 31.8 34.204 31.8 34.204 31.8 34.204 31.8 solid black
+edge F_0_8 F_0_9 4 36.704 33.3 36.704 33.3 36.704 33.3 36.704 33.3 solid black
+edge F_0_8 F_1_8 4 36.204 32.8 36.204 32.8 36.204 32.8 36.204 32.8 solid black
+edge F_1_7 F_1_8 4 35.704 32.3 35.704 32.3 35.704 32.3 35.704 32.3 solid black
+edge F_1_7 F_2_7 4 35.204 31.8 35.204 31.8 35.204 31.8 35.204 31.8 solid black
+edge F_0_9 F_0_10 4 37.704 33.3 37.704 33.3 37.704 33.3 37.704 33.3 solid black
+edge F_0_9 F_1_9 4 37.204 32.8 37.204 32.8 37.204 32.8 37.204 32.8 solid black
+edge F_1_8 F_1_9 4 36.704 32.3 36.704 32.3 36.704 32.3 36.704 32.3 solid black
+edge F_1_8 F_2_8 4 36.204 31.8 36.204 31.8 36.204 31.8 36.204 31.8 solid black
+edge F_0_10 F_0_11 4 38.704 33.3 38.704 33.3 38.704 33.3 38.704 33.3 solid black
+edge F_0_10 F_1_10 4 38.204 32.8 38.204 32.8 38.204 32.8 38.204 32.8 solid black
+edge F_1_9 F_1_10 4 37.704 32.3 37.704 32.3 37.704 32.3 37.704 32.3 solid black
+edge F_1_9 F_2_9 4 37.204 31.8 37.204 31.8 37.204 31.8 37.204 31.8 solid black
+edge F_0_11 F_1_11 4 39.204 32.8 39.204 32.8 39.204 32.8 39.204 32.8 solid black
+edge F_0_11 R_0_0 4 39.704 33.3 39.704 33.3 39.704 33.3 39.704 33.3 dashed #555555
+edge F_1_10 F_1_11 4 38.704 32.3 38.704 32.3 38.704 32.3 38.704 32.3 solid black
+edge F_1_10 F_2_10 4 38.204 31.8 38.204 31.8 38.204 31.8 38.204 31.8 solid black
+edge F_1_11 F_2_11 4 39.204 31.8 39.204 31.8 39.204 31.8 39.204 31.8 solid black
+edge F_1_11 R_1_0 4 39.704 32.3 39.704 32.3 39.704 32.3 39.704 32.3 dashed #555555
+edge F_2_0 F_2_1 4 28.704 31.3 28.704 31.3 28.704 31.3 28.704 31.3 solid black
+edge F_2_0 F_3_0 4 28.204 30.8 28.204 30.8 28.204 30.8 28.204 30.8 solid black
+edge F_2_1 F_2_2 4 29.704 31.3 29.704 31.3 29.704 31.3 29.704 31.3 solid black
+edge F_2_1 F_3_1 4 29.204 30.8 29.204 30.8 29.204 30.8 29.204 30.8 solid black
+edge F_2_2 F_2_3 4 30.704 31.3 30.704 31.3 30.704 31.3 30.704 31.3 solid black
+edge F_2_2 F_3_2 4 30.204 30.8 30.204 30.8 30.204 30.8 30.204 30.8 solid black
+edge F_2_3 F_2_4 4 31.704 31.3 31.704 31.3 31.704 31.3 31.704 31.3 solid black
+edge F_2_3 F_3_3 4 31.204 30.8 31.204 30.8 31.204 30.8 31.204 30.8 solid black
+edge F_2_4 F_2_5 4 32.704 31.3 32.704 31.3 32.704 31.3 32.704 31.3 solid black
+edge F_2_4 F_3_4 4 32.204 30.8 32.204 30.8 32.204 30.8 32.204 30.8 solid black
+edge F_2_5 F_2_6 4 33.704 31.3 33.704 31.3 33.704 31.3 33.704 31.3 solid black
+edge F_2_5 F_3_5 4 33.204 30.8 33.204 30.8 33.204 30.8 33.204 30.8 solid black
+edge F_2_6 F_2_7 4 34.704 31.3 34.704 31.3 34.704 31.3 34.704 31.3 solid black
+edge F_2_6 F_3_6 4 34.204 30.8 34.204 30.8 34.204 30.8 34.204 30.8 solid black
+edge F_2_7 F_2_8 4 35.704 31.3 35.704 31.3 35.704 31.3 35.704 31.3 solid black
+edge F_2_7 F_3_7 4 35.204 30.8 35.204 30.8 35.204 30.8 35.204 30.8 solid black
+edge F_2_8 F_2_9 4 36.704 31.3 36.704 31.3 36.704 31.3 36.704 31.3 solid black
+edge F_2_8 F_3_8 4 36.204 30.8 36.204 30.8 36.204 30.8 36.204 30.8 solid black
+edge F_2_9 F_2_10 4 37.704 31.3 37.704 31.3 37.704 31.3 37.704 31.3 solid black
+edge F_2_9 F_3_9 4 37.204 30.8 37.204 30.8 37.204 30.8 37.204 30.8 solid black
+edge F_2_10 F_2_11 4 38.704 31.3 38.704 31.3 38.704 31.3 38.704 31.3 solid black
+edge F_2_10 F_3_10 4 38.204 30.8 38.204 30.8 38.204 30.8 38.204 30.8 solid black
+edge F_2_11 F_3_11 4 39.204 30.8 39.204 30.8 39.204 30.8 39.204 30.8 solid black
+edge F_2_11 R_2_0 4 39.704 31.3 39.704 31.3 39.704 31.3 39.704 31.3 dashed #555555
+edge F_3_0 F_3_1 4 28.704 30.3 28.704 30.3 28.704 30.3 28.704 30.3 solid black
+edge F_3_0 F_4_0 4 28.204 29.8 28.204 29.8 28.204 29.8 28.204 29.8 solid black
+edge F_3_1 F_3_2 4 29.704 30.3 29.704 30.3 29.704 30.3 29.704 30.3 solid black
+edge F_3_1 F_4_1 4 29.204 29.8 29.204 29.8 29.204 29.8 29.204 29.8 solid black
+edge F_3_2 F_3_3 4 30.704 30.3 30.704 30.3 30.704 30.3 30.704 30.3 solid black
+edge F_3_2 F_4_2 4 30.204 29.8 30.204 29.8 30.204 29.8 30.204 29.8 solid black
+edge F_3_3 F_3_4 4 31.704 30.3 31.704 30.3 31.704 30.3 31.704 30.3 solid black
+edge F_3_3 F_4_3 4 31.204 29.8 31.204 29.8 31.204 29.8 31.204 29.8 solid black
+edge F_3_4 F_3_5 4 32.704 30.3 32.704 30.3 32.704 30.3 32.704 30.3 solid black
+edge F_3_4 F_4_4 4 32.204 29.8 32.204 29.8 32.204 29.8 32.204 29.8 solid black
+edge F_3_5 F_3_6 4 33.704 30.3 33.704 30.3 33.704 30.3 33.704 30.3 solid black
+edge F_3_5 F_4_5 4 33.204 29.8 33.204 29.8 33.204 29.8 33.204 29.8 solid black
+edge F_3_6 F_3_7 4 34.704 30.3 34.704 30.3 34.704 30.3 34.704 30.3 solid black
+edge F_3_6 F_4_6 4 34.204 29.8 34.204 29.8 34.204 29.8 34.204 29.8 solid black
+edge F_3_7 F_3_8 4 35.704 30.3 35.704 30.3 35.704 30.3 35.704 30.3 solid black
+edge F_3_7 F_4_7 4 35.204 29.8 35.204 29.8 35.204 29.8 35.204 29.8 solid black
+edge F_3_8 F_3_9 4 36.704 30.3 36.704 30.3 36.704 30.3 36.704 30.3 solid black
+edge F_3_8 F_4_8 4 36.204 29.8 36.204 29.8 36.204 29.8 36.204 29.8 solid black
+edge F_3_9 F_3_10 4 37.704 30.3 37.704 30.3 37.704 30.3 37.704 30.3 solid black
+edge F_3_9 F_4_9 4 37.204 29.8 37.204 29.8 37.204 29.8 37.204 29.8 solid black
+edge F_3_10 F_3_11 4 38.704 30.3 38.704 30.3 38.704 30.3 38.704 30.3 solid black
+edge F_3_10 F_4_10 4 38.204 29.8 38.204 29.8 38.204 29.8 38.204 29.8 solid black
+edge F_3_11 F_4_11 4 39.204 29.8 39.204 29.8 39.204 29.8 39.204 29.8 solid black
+edge F_3_11 R_3_0 4 39.704 30.3 39.704 30.3 39.704 30.3 39.704 30.3 dashed #555555
+edge F_4_0 F_4_1 4 28.704 29.3 28.704 29.3 28.704 29.3 28.704 29.3 solid black
+edge F_4_0 F_5_0 4 28.204 28.8 28.204 28.8 28.204 28.8 28.204 28.8 solid black
+edge F_4_1 F_4_2 4 29.704 29.3 29.704 29.3 29.704 29.3 29.704 29.3 solid black
+edge F_4_1 F_5_1 4 29.204 28.8 29.204 28.8 29.204 28.8 29.204 28.8 solid black
+edge F_4_2 F_4_3 4 30.704 29.3 30.704 29.3 30.704 29.3 30.704 29.3 solid black
+edge F_4_2 F_5_2 4 30.204 28.8 30.204 28.8 30.204 28.8 30.204 28.8 solid black
+edge F_4_3 F_4_4 4 31.704 29.3 31.704 29.3 31.704 29.3 31.704 29.3 solid black
+edge F_4_3 F_5_3 4 31.204 28.8 31.204 28.8 31.204 28.8 31.204 28.8 solid black
+edge F_4_4 F_4_5 4 32.704 29.3 32.704 29.3 32.704 29.3 32.704 29.3 solid black
+edge F_4_4 F_5_4 4 32.204 28.8 32.204 28.8 32.204 28.8 32.204 28.8 solid black
+edge F_4_5 F_4_6 4 33.704 29.3 33.704 29.3 33.704 29.3 33.704 29.3 solid black
+edge F_4_5 F_5_5 4 33.204 28.8 33.204 28.8 33.204 28.8 33.204 28.8 solid black
+edge F_4_6 F_4_7 4 34.704 29.3 34.704 29.3 34.704 29.3 34.704 29.3 solid black
+edge F_4_6 F_5_6 4 34.204 28.8 34.204 28.8 34.204 28.8 34.204 28.8 solid black
+edge F_4_7 F_4_8 4 35.704 29.3 35.704 29.3 35.704 29.3 35.704 29.3 solid black
+edge F_4_7 F_5_7 4 35.204 28.8 35.204 28.8 35.204 28.8 35.204 28.8 solid black
+edge F_4_8 F_4_9 4 36.704 29.3 36.704 29.3 36.704 29.3 36.704 29.3 solid black
+edge F_4_8 F_5_8 4 36.204 28.8 36.204 28.8 36.204 28.8 36.204 28.8 solid black
+edge F_4_9 F_4_10 4 37.704 29.3 37.704 29.3 37.704 29.3 37.704 29.3 solid black
+edge F_4_9 F_5_9 4 37.204 28.8 37.204 28.8 37.204 28.8 37.204 28.8 solid black
+edge F_4_10 F_4_11 4 38.704 29.3 38.704 29.3 38.704 29.3 38.704 29.3 solid black
+edge F_4_10 F_5_10 4 38.204 28.8 38.204 28.8 38.204 28.8 38.204 28.8 solid black
+edge F_4_11 F_5_11 4 39.204 28.8 39.204 28.8 39.204 28.8 39.204 28.8 solid black
+edge F_4_11 R_4_0 4 39.704 29.3 39.704 29.3 39.704 29.3 39.704 29.3 dashed #555555
+edge F_5_0 F_5_1 4 28.704 28.3 28.704 28.3 28.704 28.3 28.704 28.3 solid black
+edge F_5_0 F_6_0 4 28.204 27.8 28.204 27.8 28.204 27.8 28.204 27.8 solid black
+edge F_5_1 F_5_2 4 29.704 28.3 29.704 28.3 29.704 28.3 29.704 28.3 solid black
+edge F_5_1 F_6_1 4 29.204 27.8 29.204 27.8 29.204 27.8 29.204 27.8 solid black
+edge F_5_2 F_5_3 4 30.704 28.3 30.704 28.3 30.704 28.3 30.704 28.3 solid black
+edge F_5_2 F_6_2 4 30.204 27.8 30.204 27.8 30.204 27.8 30.204 27.8 solid black
+edge F_5_3 F_5_4 4 31.704 28.3 31.704 28.3 31.704 28.3 31.704 28.3 solid black
+edge F_5_3 F_6_3 4 31.204 27.8 31.204 27.8 31.204 27.8 31.204 27.8 solid black
+edge F_5_4 F_5_5 4 32.704 28.3 32.704 28.3 32.704 28.3 32.704 28.3 solid black
+edge F_5_4 F_6_4 4 32.204 27.8 32.204 27.8 32.204 27.8 32.204 27.8 solid black
+edge F_5_5 F_5_6 4 33.704 28.3 33.704 28.3 33.704 28.3 33.704 28.3 solid black
+edge F_5_5 F_6_5 4 33.204 27.8 33.204 27.8 33.204 27.8 33.204 27.8 solid black
+edge F_5_6 F_5_7 4 34.704 28.3 34.704 28.3 34.704 28.3 34.704 28.3 solid black
+edge F_5_6 F_6_6 4 34.204 27.8 34.204 27.8 34.204 27.8 34.204 27.8 solid black
+edge F_5_7 F_5_8 4 35.704 28.3 35.704 28.3 35.704 28.3 35.704 28.3 solid black
+edge F_5_7 F_6_7 4 35.204 27.8 35.204 27.8 35.204 27.8 35.204 27.8 solid black
+edge F_5_8 F_5_9 4 36.704 28.3 36.704 28.3 36.704 28.3 36.704 28.3 solid black
+edge F_5_8 F_6_8 4 36.204 27.8 36.204 27.8 36.204 27.8 36.204 27.8 solid black
+edge F_5_9 F_5_10 4 37.704 28.3 37.704 28.3 37.704 28.3 37.704 28.3 solid black
+edge F_5_9 F_6_9 4 37.204 27.8 37.204 27.8 37.204 27.8 37.204 27.8 solid black
+edge F_5_10 F_5_11 4 38.704 28.3 38.704 28.3 38.704 28.3 38.704 28.3 solid black
+edge F_5_10 F_6_10 4 38.204 27.8 38.204 27.8 38.204 27.8 38.204 27.8 solid black
+edge F_5_11 F_6_11 4 39.204 27.8 39.204 27.8 39.204 27.8 39.204 27.8 solid black
+edge F_5_11 R_5_0 4 39.704 28.3 39.704 28.3 39.704 28.3 39.704 28.3 dashed #555555
+edge F_6_0 F_6_1 4 28.704 27.3 28.704 27.3 28.704 27.3 28.704 27.3 solid black
+edge F_6_0 F_7_0 4 28.204 26.8 28.204 26.8 28.204 26.8 28.204 26.8 solid black
+edge F_6_1 F_6_2 4 29.704 27.3 29.704 27.3 29.704 27.3 29.704 27.3 solid black
+edge F_6_1 F_7_1 4 29.204 26.8 29.204 26.8 29.204 26.8 29.204 26.8 solid black
+edge F_6_2 F_6_3 4 30.704 27.3 30.704 27.3 30.704 27.3 30.704 27.3 solid black
+edge F_6_2 F_7_2 4 30.204 26.8 30.204 26.8 30.204 26.8 30.204 26.8 solid black
+edge F_6_3 F_6_4 4 31.704 27.3 31.704 27.3 31.704 27.3 31.704 27.3 solid black
+edge F_6_3 F_7_3 4 31.204 26.8 31.204 26.8 31.204 26.8 31.204 26.8 solid black
+edge F_6_4 F_6_5 4 32.704 27.3 32.704 27.3 32.704 27.3 32.704 27.3 solid black
+edge F_6_4 F_7_4 4 32.204 26.8 32.204 26.8 32.204 26.8 32.204 26.8 solid black
+edge F_6_5 F_6_6 4 33.704 27.3 33.704 27.3 33.704 27.3 33.704 27.3 solid black
+edge F_6_5 F_7_5 4 33.204 26.8 33.204 26.8 33.204 26.8 33.204 26.8 solid black
+edge F_6_6 F_6_7 4 34.704 27.3 34.704 27.3 34.704 27.3 34.704 27.3 solid black
+edge F_6_6 F_7_6 4 34.204 26.8 34.204 26.8 34.204 26.8 34.204 26.8 solid black
+edge F_6_7 F_6_8 4 35.704 27.3 35.704 27.3 35.704 27.3 35.704 27.3 solid black
+edge F_6_7 F_7_7 4 35.204 26.8 35.204 26.8 35.204 26.8 35.204 26.8 solid black
+edge F_6_8 F_6_9 4 36.704 27.3 36.704 27.3 36.704 27.3 36.704 27.3 solid black
+edge F_6_8 F_7_8 4 36.204 26.8 36.204 26.8 36.204 26.8 36.204 26.8 solid black
+edge F_6_9 F_6_10 4 37.704 27.3 37.704 27.3 37.704 27.3 37.704 27.3 solid black
+edge F_6_9 F_7_9 4 37.204 26.8 37.204 26.8 37.204 26.8 37.204 26.8 solid black
+edge F_6_10 F_6_11 4 38.704 27.3 38.704 27.3 38.704 27.3 38.704 27.3 solid black
+edge F_6_10 F_7_10 4 38.204 26.8 38.204 26.8 38.204 26.8 38.204 26.8 solid black
+edge F_6_11 F_7_11 4 39.204 26.8 39.204 26.8 39.204 26.8 39.204 26.8 solid black
+edge F_6_11 R_6_0 4 39.704 27.3 39.704 27.3 39.704 27.3 39.704 27.3 dashed #555555
+edge F_7_0 F_7_1 4 28.704 26.3 28.704 26.3 28.704 26.3 28.704 26.3 solid black
+edge F_7_0 F_8_0 4 28.204 25.8 28.204 25.8 28.204 25.8 28.204 25.8 solid black
+edge F_7_1 F_7_2 4 29.704 26.3 29.704 26.3 29.704 26.3 29.704 26.3 solid black
+edge F_7_1 F_8_1 4 29.204 25.8 29.204 25.8 29.204 25.8 29.204 25.8 solid black
+edge F_7_2 F_7_3 4 30.704 26.3 30.704 26.3 30.704 26.3 30.704 26.3 solid black
+edge F_7_2 F_8_2 4 30.204 25.8 30.204 25.8 30.204 25.8 30.204 25.8 solid black
+edge F_7_3 F_7_4 4 31.704 26.3 31.704 26.3 31.704 26.3 31.704 26.3 solid black
+edge F_7_3 F_8_3 4 31.204 25.8 31.204 25.8 31.204 25.8 31.204 25.8 solid black
+edge F_7_4 F_7_5 4 32.704 26.3 32.704 26.3 32.704 26.3 32.704 26.3 solid black
+edge F_7_4 F_8_4 4 32.204 25.8 32.204 25.8 32.204 25.8 32.204 25.8 solid black
+edge F_7_5 F_7_6 4 33.704 26.3 33.704 26.3 33.704 26.3 33.704 26.3 solid black
+edge F_7_5 F_8_5 4 33.204 25.8 33.204 25.8 33.204 25.8 33.204 25.8 solid black
+edge F_7_6 F_7_7 4 34.704 26.3 34.704 26.3 34.704 26.3 34.704 26.3 solid black
+edge F_7_6 F_8_6 4 34.204 25.8 34.204 25.8 34.204 25.8 34.204 25.8 solid black
+edge F_7_7 F_7_8 4 35.704 26.3 35.704 26.3 35.704 26.3 35.704 26.3 solid black
+edge F_7_7 F_8_7 4 35.204 25.8 35.204 25.8 35.204 25.8 35.204 25.8 solid black
+edge F_7_8 F_7_9 4 36.704 26.3 36.704 26.3 36.704 26.3 36.704 26.3 solid black
+edge F_7_8 F_8_8 4 36.204 25.8 36.204 25.8 36.204 25.8 36.204 25.8 solid black
+edge F_7_9 F_7_10 4 37.704 26.3 37.704 26.3 37.704 26.3 37.704 26.3 solid black
+edge F_7_9 F_8_9 4 37.204 25.8 37.204 25.8 37.204 25.8 37.204 25.8 solid black
+edge F_7_10 F_7_11 4 38.704 26.3 38.704 26.3 38.704 26.3 38.704 26.3 solid black
+edge F_7_10 F_8_10 4 38.204 25.8 38.204 25.8 38.204 25.8 38.204 25.8 solid black
+edge F_7_11 F_8_11 4 39.204 25.8 39.204 25.8 39.204 25.8 39.204 25.8 solid black
+edge F_7_11 R_7_0 4 39.704 26.3 39.704 26.3 39.704 26.3 39.704 26.3 dashed #555555
+edge F_8_0 F_8_1 4 28.704 25.3 28.704 25.3 28.704 25.3 28.704 25.3 solid black
+edge F_8_0 F_9_0 4 28.204 24.8 28.204 24.8 28.204 24.8 28.204 24.8 solid black
+edge F_8_1 F_8_2 4 29.704 25.3 29.704 25.3 29.704 25.3 29.704 25.3 solid black
+edge F_8_1 F_9_1 4 29.204 24.8 29.204 24.8 29.204 24.8 29.204 24.8 solid black
+edge F_8_2 F_8_3 4 30.704 25.3 30.704 25.3 30.704 25.3 30.704 25.3 solid black
+edge F_8_2 F_9_2 4 30.204 24.8 30.204 24.8 30.204 24.8 30.204 24.8 solid black
+edge F_8_3 F_8_4 4 31.704 25.3 31.704 25.3 31.704 25.3 31.704 25.3 solid black
+edge F_8_3 F_9_3 4 31.204 24.8 31.204 24.8 31.204 24.8 31.204 24.8 solid black
+edge F_8_4 F_8_5 4 32.704 25.3 32.704 25.3 32.704 25.3 32.704 25.3 solid black
+edge F_8_4 F_9_4 4 32.204 24.8 32.204 24.8 32.204 24.8 32.204 24.8 solid black
+edge F_8_5 F_8_6 4 33.704 25.3 33.704 25.3 33.704 25.3 33.704 25.3 solid black
+edge F_8_5 F_9_5 4 33.204 24.8 33.204 24.8 33.204 24.8 33.204 24.8 solid black
+edge F_8_6 F_8_7 4 34.704 25.3 34.704 25.3 34.704 25.3 34.704 25.3 solid black
+edge F_8_6 F_9_6 4 34.204 24.8 34.204 24.8 34.204 24.8 34.204 24.8 solid black
+edge F_8_7 F_8_8 4 35.704 25.3 35.704 25.3 35.704 25.3 35.704 25.3 solid black
+edge F_8_7 F_9_7 4 35.204 24.8 35.204 24.8 35.204 24.8 35.204 24.8 solid black
+edge F_8_8 F_8_9 4 36.704 25.3 36.704 25.3 36.704 25.3 36.704 25.3 solid black
+edge F_8_8 F_9_8 4 36.204 24.8 36.204 24.8 36.204 24.8 36.204 24.8 solid black
+edge F_8_9 F_8_10 4 37.704 25.3 37.704 25.3 37.704 25.3 37.704 25.3 solid black
+edge F_8_9 F_9_9 4 37.204 24.8 37.204 24.8 37.204 24.8 37.204 24.8 solid black
+edge F_8_10 F_8_11 4 38.704 25.3 38.704 25.3 38.704 25.3 38.704 25.3 solid black
+edge F_8_10 F_9_10 4 38.204 24.8 38.204 24.8 38.204 24.8 38.204 24.8 solid black
+edge F_8_11 F_9_11 4 39.204 24.8 39.204 24.8 39.204 24.8 39.204 24.8 solid black
+edge F_8_11 R_8_0 4 39.704 25.3 39.704 25.3 39.704 25.3 39.704 25.3 dashed #555555
+edge F_9_0 F_9_1 4 28.704 24.3 28.704 24.3 28.704 24.3 28.704 24.3 solid black
+edge F_9_0 F_10_0 4 28.204 23.8 28.204 23.8 28.204 23.8 28.204 23.8 solid black
+edge F_9_1 F_9_2 4 29.704 24.3 29.704 24.3 29.704 24.3 29.704 24.3 solid black
+edge F_9_1 F_10_1 4 29.204 23.8 29.204 23.8 29.204 23.8 29.204 23.8 solid black
+edge F_9_2 F_9_3 4 30.704 24.3 30.704 24.3 30.704 24.3 30.704 24.3 solid black
+edge F_9_2 F_10_2 4 30.204 23.8 30.204 23.8 30.204 23.8 30.204 23.8 solid black
+edge F_9_3 F_9_4 4 31.704 24.3 31.704 24.3 31.704 24.3 31.704 24.3 solid black
+edge F_9_3 F_10_3 4 31.204 23.8 31.204 23.8 31.204 23.8 31.204 23.8 solid black
+edge F_9_4 F_9_5 4 32.704 24.3 32.704 24.3 32.704 24.3 32.704 24.3 solid black
+edge F_9_4 F_10_4 4 32.204 23.8 32.204 23.8 32.204 23.8 32.204 23.8 solid black
+edge F_9_5 F_9_6 4 33.704 24.3 33.704 24.3 33.704 24.3 33.704 24.3 solid black
+edge F_9_5 F_10_5 4 33.204 23.8 33.204 23.8 33.204 23.8 33.204 23.8 solid black
+edge F_9_6 F_9_7 4 34.704 24.3 34.704 24.3 34.704 24.3 34.704 24.3 solid black
+edge F_9_6 F_10_6 4 34.204 23.8 34.204 23.8 34.204 23.8 34.204 23.8 solid black
+edge F_9_7 F_9_8 4 35.704 24.3 35.704 24.3 35.704 24.3 35.704 24.3 solid black
+edge F_9_7 F_10_7 4 35.204 23.8 35.204 23.8 35.204 23.8 35.204 23.8 solid black
+edge F_9_8 F_9_9 4 36.704 24.3 36.704 24.3 36.704 24.3 36.704 24.3 solid black
+edge F_9_8 F_10_8 4 36.204 23.8 36.204 23.8 36.204 23.8 36.204 23.8 solid black
+edge F_9_9 F_9_10 4 37.704 24.3 37.704 24.3 37.704 24.3 37.704 24.3 solid black
+edge F_9_9 F_10_9 4 37.204 23.8 37.204 23.8 37.204 23.8 37.204 23.8 solid black
+edge F_9_10 F_9_11 4 38.704 24.3 38.704 24.3 38.704 24.3 38.704 24.3 solid black
+edge F_9_10 F_10_10 4 38.204 23.8 38.204 23.8 38.204 23.8 38.204 23.8 solid black
+edge F_9_11 F_10_11 4 39.204 23.8 39.204 23.8 39.204 23.8 39.204 23.8 solid black
+edge F_9_11 R_9_0 4 39.704 24.3 39.704 24.3 39.704 24.3 39.704 24.3 dashed #555555
+edge F_10_0 F_10_1 4 28.704 23.3 28.704 23.3 28.704 23.3 28.704 23.3 solid black
+edge F_10_0 F_11_0 4 28.204 22.8 28.204 22.8 28.204 22.8 28.204 22.8 solid black
+edge F_10_1 F_10_2 4 29.704 23.3 29.704 23.3 29.704 23.3 29.704 23.3 solid black
+edge F_10_1 F_11_1 4 29.204 22.8 29.204 22.8 29.204 22.8 29.204 22.8 solid black
+edge F_10_2 F_10_3 4 30.704 23.3 30.704 23.3 30.704 23.3 30.704 23.3 solid black
+edge F_10_2 F_11_2 4 30.204 22.8 30.204 22.8 30.204 22.8 30.204 22.8 solid black
+edge F_10_3 F_10_4 4 31.704 23.3 31.704 23.3 31.704 23.3 31.704 23.3 solid black
+edge F_10_3 F_11_3 4 31.204 22.8 31.204 22.8 31.204 22.8 31.204 22.8 solid black
+edge F_10_4 F_10_5 4 32.704 23.3 32.704 23.3 32.704 23.3 32.704 23.3 solid black
+edge F_10_4 F_11_4 4 32.204 22.8 32.204 22.8 32.204 22.8 32.204 22.8 solid black
+edge F_10_5 F_10_6 4 33.704 23.3 33.704 23.3 33.704 23.3 33.704 23.3 solid black
+edge F_10_5 F_11_5 4 33.204 22.8 33.204 22.8 33.204 22.8 33.204 22.8 solid black
+edge F_10_6 F_10_7 4 34.704 23.3 34.704 23.3 34.704 23.3 34.704 23.3 solid black
+edge F_10_6 F_11_6 4 34.204 22.8 34.204 22.8 34.204 22.8 34.204 22.8 solid black
+edge F_10_7 F_10_8 4 35.704 23.3 35.704 23.3 35.704 23.3 35.704 23.3 solid black
+edge F_10_7 F_11_7 4 35.204 22.8 35.204 22.8 35.204 22.8 35.204 22.8 solid black
+edge F_10_8 F_10_9 4 36.704 23.3 36.704 23.3 36.704 23.3 36.704 23.3 solid black
+edge F_10_8 F_11_8 4 36.204 22.8 36.204 22.8 36.204 22.8 36.204 22.8 solid black
+edge F_10_9 F_10_10 4 37.704 23.3 37.704 23.3 37.704 23.3 37.704 23.3 solid black
+edge F_10_9 F_11_9 4 37.204 22.8 37.204 22.8 37.204 22.8 37.204 22.8 solid black
+edge F_10_10 F_10_11 4 38.704 23.3 38.704 23.3 38.704 23.3 38.704 23.3 solid black
+edge F_10_10 F_11_10 4 38.204 22.8 38.204 22.8 38.204 22.8 38.204 22.8 solid black
+edge F_10_11 F_11_11 4 39.204 22.8 39.204 22.8 39.204 22.8 39.204 22.8 solid black
+edge F_10_11 R_10_0 4 39.704 23.3 39.704 23.3 39.704 23.3 39.704 23.3 dashed #555555
+edge F_11_0 F_11_1 4 28.704 22.3 28.704 22.3 28.704 22.3 28.704 22.3 solid black
+edge F_11_0 D_0_0 4 28.204 21.8 28.204 21.8 28.204 21.8 28.204 21.8 dashed #555555
+edge F_11_1 F_11_2 4 29.704 22.3 29.704 22.3 29.704 22.3 29.704 22.3 solid black
+edge F_11_1 D_0_1 4 29.204 21.8 29.204 21.8 29.204 21.8 29.204 21.8 dashed #555555
+edge F_11_2 F_11_3 4 30.704 22.3 30.704 22.3 30.704 22.3 30.704 22.3 solid black
+edge F_11_2 D_0_2 4 30.204 21.8 30.204 21.8 30.204 21.8 30.204 21.8 dashed #555555
+edge F_11_3 F_11_4 4 31.704 22.3 31.704 22.3 31.704 22.3 31.704 22.3 solid black
+edge F_11_3 D_0_3 4 31.204 21.8 31.204 21.8 31.204 21.8 31.204 21.8 dashed #555555
+edge F_11_4 F_11_5 4 32.704 22.3 32.704 22.3 32.704 22.3 32.704 22.3 solid black
+edge F_11_4 D_0_4 4 32.204 21.8 32.204 21.8 32.204 21.8 32.204 21.8 dashed #555555
+edge F_11_5 F_11_6 4 33.704 22.3 33.704 22.3 33.704 22.3 33.704 22.3 solid black
+edge F_11_5 D_0_5 4 33.204 21.8 33.204 21.8 33.204 21.8 33.204 21.8 dashed #555555
+edge F_11_6 F_11_7 4 34.704 22.3 34.704 22.3 34.704 22.3 34.704 22.3 solid black
+edge F_11_6 D_0_6 4 34.204 21.8 34.204 21.8 34.204 21.8 34.204 21.8 dashed #555555
+edge F_11_7 F_11_8 4 35.704 22.3 35.704 22.3 35.704 22.3 35.704 22.3 solid black
+edge F_11_7 D_0_7 4 35.204 21.8 35.204 21.8 35.204 21.8 35.204 21.8 dashed #555555
+edge F_11_8 F_11_9 4 36.704 22.3 36.704 22.3 36.704 22.3 36.704 22.3 solid black
+edge F_11_8 D_0_8 4 36.204 21.8 36.204 21.8 36.204 21.8 36.204 21.8 dashed #555555
+edge F_11_9 F_11_10 4 37.704 22.3 37.704 22.3 37.704 22.3 37.704 22.3 solid black
+edge F_11_9 D_0_9 4 37.204 21.8 37.204 21.8 37.204 21.8 37.204 21.8 dashed #555555
+edge F_11_10 F_11_11 4 38.704 22.3 38.704 22.3 38.704 22.3 38.704 22.3 solid black
+edge F_11_10 D_0_10 4 38.204 21.8 38.204 21.8 38.204 21.8 38.204 21.8 dashed #555555
+edge F_11_11 R_11_0 4 39.704 22.3 39.704 22.3 39.704 22.3 39.704 22.3 dashed #555555
+edge F_11_11 D_0_11 4 39.204 21.8 39.204 21.8 39.204 21.8 39.204 21.8 dashed #555555
+edge R_0_0 R_0_1 4 40.704 33.3 40.704 33.3 40.704 33.3 40.704 33.3 solid black
+edge R_0_0 R_1_0 4 40.204 32.8 40.204 32.8 40.204 32.8 40.204 32.8 solid black
+edge R_0_1 R_0_2 4 41.704 33.3 41.704 33.3 41.704 33.3 41.704 33.3 solid black
+edge R_0_1 R_1_1 4 41.204 32.8 41.204 32.8 41.204 32.8 41.204 32.8 solid black
+edge R_1_0 R_1_1 4 40.704 32.3 40.704 32.3 40.704 32.3 40.704 32.3 solid black
+edge R_1_0 R_2_0 4 40.204 31.8 40.204 31.8 40.204 31.8 40.204 31.8 solid black
+edge R_0_2 R_0_3 4 42.704 33.3 42.704 33.3 42.704 33.3 42.704 33.3 solid black
+edge R_0_2 R_1_2 4 42.204 32.8 42.204 32.8 42.204 32.8 42.204 32.8 solid black
+edge R_1_1 R_1_2 4 41.704 32.3 41.704 32.3 41.704 32.3 41.704 32.3 solid black
+edge R_1_1 R_2_1 4 41.204 31.8 41.204 31.8 41.204 31.8 41.204 31.8 solid black
+edge R_0_3 R_0_4 4 43.704 33.3 43.704 33.3 43.704 33.3 43.704 33.3 solid black
+edge R_0_3 R_1_3 4 43.204 32.8 43.204 32.8 43.204 32.8 43.204 32.8 solid black
+edge R_1_2 R_1_3 4 42.704 32.3 42.704 32.3 42.704 32.3 42.704 32.3 solid black
+edge R_1_2 R_2_2 4 42.204 31.8 42.204 31.8 42.204 31.8 42.204 31.8 solid black
+edge R_0_4 R_0_5 4 44.704 33.3 44.704 33.3 44.704 33.3 44.704 33.3 solid black
+edge R_0_4 R_1_4 4 44.204 32.8 44.204 32.8 44.204 32.8 44.204 32.8 solid black
+edge R_1_3 R_1_4 4 43.704 32.3 43.704 32.3 43.704 32.3 43.704 32.3 solid black
+edge R_1_3 R_2_3 4 43.204 31.8 43.204 31.8 43.204 31.8 43.204 31.8 solid black
+edge R_0_5 R_0_6 4 45.704 33.3 45.704 33.3 45.704 33.3 45.704 33.3 solid black
+edge R_0_5 R_1_5 4 45.204 32.8 45.204 32.8 45.204 32.8 45.204 32.8 solid black
+edge R_1_4 R_1_5 4 44.704 32.3 44.704 32.3 44.704 32.3 44.704 32.3 solid black
+edge R_1_4 R_2_4 4 44.204 31.8 44.204 31.8 44.204 31.8 44.204 31.8 solid black
+edge R_0_6 R_0_7 4 46.704 33.3 46.704 33.3 46.704 33.3 46.704 33.3 solid black
+edge R_0_6 R_1_6 4 46.204 32.8 46.204 32.8 46.204 32.8 46.204 32.8 solid black
+edge R_1_5 R_1_6 4 45.704 32.3 45.704 32.3 45.704 32.3 45.704 32.3 solid black
+edge R_1_5 R_2_5 4 45.204 31.8 45.204 31.8 45.204 31.8 45.204 31.8 solid black
+edge R_0_7 R_0_8 4 47.704 33.3 47.704 33.3 47.704 33.3 47.704 33.3 solid black
+edge R_0_7 R_1_7 4 47.204 32.8 47.204 32.8 47.204 32.8 47.204 32.8 solid black
+edge R_1_6 R_1_7 4 46.704 32.3 46.704 32.3 46.704 32.3 46.704 32.3 solid black
+edge R_1_6 R_2_6 4 46.204 31.8 46.204 31.8 46.204 31.8 46.204 31.8 solid black
+edge R_0_8 R_0_9 4 48.704 33.3 48.704 33.3 48.704 33.3 48.704 33.3 solid black
+edge R_0_8 R_1_8 4 48.204 32.8 48.204 32.8 48.204 32.8 48.204 32.8 solid black
+edge R_1_7 R_1_8 4 47.704 32.3 47.704 32.3 47.704 32.3 47.704 32.3 solid black
+edge R_1_7 R_2_7 4 47.204 31.8 47.204 31.8 47.204 31.8 47.204 31.8 solid black
+edge R_0_9 R_0_10 4 49.704 33.3 49.704 33.3 49.704 33.3 49.704 33.3 solid black
+edge R_0_9 R_1_9 4 49.204 32.8 49.204 32.8 49.204 32.8 49.204 32.8 solid black
+edge R_1_8 R_1_9 4 48.704 32.3 48.704 32.3 48.704 32.3 48.704 32.3 solid black
+edge R_1_8 R_2_8 4 48.204 31.8 48.204 31.8 48.204 31.8 48.204 31.8 solid black
+edge R_0_10 R_0_11 4 50.704 33.3 50.704 33.3 50.704 33.3 50.704 33.3 solid black
+edge R_0_10 R_1_10 4 50.204 32.8 50.204 32.8 50.204 32.8 50.204 32.8 solid black
+edge R_1_9 R_1_10 4 49.704 32.3 49.704 32.3 49.704 32.3 49.704 32.3 solid black
+edge R_1_9 R_2_9 4 49.204 31.8 49.204 31.8 49.204 31.8 49.204 31.8 solid black
+edge R_0_11 R_1_11 4 51.204 32.8 51.204 32.8 51.204 32.8 51.204 32.8 solid black
+edge R_0_11 B_0_0 4 51.704 33.3 51.704 33.3 51.704 33.3 51.704 33.3 dashed #555555
+edge R_1_10 R_1_11 4 50.704 32.3 50.704 32.3 50.704 32.3 50.704 32.3 solid black
+edge R_1_10 R_2_10 4 50.204 31.8 50.204 31.8 50.204 31.8 50.204 31.8 solid black
+edge R_1_11 R_2_11 4 51.204 31.8 51.204 31.8 51.204 31.8 51.204 31.8 solid black
+edge R_1_11 B_1_0 4 51.704 32.3 51.704 32.3 51.704 32.3 51.704 32.3 dashed #555555
+edge R_2_0 R_2_1 4 40.704 31.3 40.704 31.3 40.704 31.3 40.704 31.3 solid black
+edge R_2_0 R_3_0 4 40.204 30.8 40.204 30.8 40.204 30.8 40.204 30.8 solid black
+edge R_2_1 R_2_2 4 41.704 31.3 41.704 31.3 41.704 31.3 41.704 31.3 solid black
+edge R_2_1 R_3_1 4 41.204 30.8 41.204 30.8 41.204 30.8 41.204 30.8 solid black
+edge R_2_2 R_2_3 4 42.704 31.3 42.704 31.3 42.704 31.3 42.704 31.3 solid black
+edge R_2_2 R_3_2 4 42.204 30.8 42.204 30.8 42.204 30.8 42.204 30.8 solid black
+edge R_2_3 R_2_4 4 43.704 31.3 43.704 31.3 43.704 31.3 43.704 31.3 solid black
+edge R_2_3 R_3_3 4 43.204 30.8 43.204 30.8 43.204 30.8 43.204 30.8 solid black
+edge R_2_4 R_2_5 4 44.704 31.3 44.704 31.3 44.704 31.3 44.704 31.3 solid black
+edge R_2_4 R_3_4 4 44.204 30.8 44.204 30.8 44.204 30.8 44.204 30.8 solid black
+edge R_2_5 R_2_6 4 45.704 31.3 45.704 31.3 45.704 31.3 45.704 31.3 solid black
+edge R_2_5 R_3_5 4 45.204 30.8 45.204 30.8 45.204 30.8 45.204 30.8 solid black
+edge R_2_6 R_2_7 4 46.704 31.3 46.704 31.3 46.704 31.3 46.704 31.3 solid black
+edge R_2_6 R_3_6 4 46.204 30.8 46.204 30.8 46.204 30.8 46.204 30.8 solid black
+edge R_2_7 R_2_8 4 47.704 31.3 47.704 31.3 47.704 31.3 47.704 31.3 solid black
+edge R_2_7 R_3_7 4 47.204 30.8 47.204 30.8 47.204 30.8 47.204 30.8 solid black
+edge R_2_8 R_2_9 4 48.704 31.3 48.704 31.3 48.704 31.3 48.704 31.3 solid black
+edge R_2_8 R_3_8 4 48.204 30.8 48.204 30.8 48.204 30.8 48.204 30.8 solid black
+edge R_2_9 R_2_10 4 49.704 31.3 49.704 31.3 49.704 31.3 49.704 31.3 solid black
+edge R_2_9 R_3_9 4 49.204 30.8 49.204 30.8 49.204 30.8 49.204 30.8 solid black
+edge R_2_10 R_2_11 4 50.704 31.3 50.704 31.3 50.704 31.3 50.704 31.3 solid black
+edge R_2_10 R_3_10 4 50.204 30.8 50.204 30.8 50.204 30.8 50.204 30.8 solid black
+edge R_2_11 R_3_11 4 51.204 30.8 51.204 30.8 51.204 30.8 51.204 30.8 solid black
+edge R_2_11 B_2_0 4 51.704 31.3 51.704 31.3 51.704 31.3 51.704 31.3 dashed #555555
+edge R_3_0 R_3_1 4 40.704 30.3 40.704 30.3 40.704 30.3 40.704 30.3 solid black
+edge R_3_0 R_4_0 4 40.204 29.8 40.204 29.8 40.204 29.8 40.204 29.8 solid black
+edge R_3_1 R_3_2 4 41.704 30.3 41.704 30.3 41.704 30.3 41.704 30.3 solid black
+edge R_3_1 R_4_1 4 41.204 29.8 41.204 29.8 41.204 29.8 41.204 29.8 solid black
+edge R_3_2 R_3_3 4 42.704 30.3 42.704 30.3 42.704 30.3 42.704 30.3 solid black
+edge R_3_2 R_4_2 4 42.204 29.8 42.204 29.8 42.204 29.8 42.204 29.8 solid black
+edge R_3_3 R_3_4 4 43.704 30.3 43.704 30.3 43.704 30.3 43.704 30.3 solid black
+edge R_3_3 R_4_3 4 43.204 29.8 43.204 29.8 43.204 29.8 43.204 29.8 solid black
+edge R_3_4 R_3_5 4 44.704 30.3 44.704 30.3 44.704 30.3 44.704 30.3 solid black
+edge R_3_4 R_4_4 4 44.204 29.8 44.204 29.8 44.204 29.8 44.204 29.8 solid black
+edge R_3_5 R_3_6 4 45.704 30.3 45.704 30.3 45.704 30.3 45.704 30.3 solid black
+edge R_3_5 R_4_5 4 45.204 29.8 45.204 29.8 45.204 29.8 45.204 29.8 solid black
+edge R_3_6 R_3_7 4 46.704 30.3 46.704 30.3 46.704 30.3 46.704 30.3 solid black
+edge R_3_6 R_4_6 4 46.204 29.8 46.204 29.8 46.204 29.8 46.204 29.8 solid black
+edge R_3_7 R_3_8 4 47.704 30.3 47.704 30.3 47.704 30.3 47.704 30.3 solid black
+edge R_3_7 R_4_7 4 47.204 29.8 47.204 29.8 47.204 29.8 47.204 29.8 solid black
+edge R_3_8 R_3_9 4 48.704 30.3 48.704 30.3 48.704 30.3 48.704 30.3 solid black
+edge R_3_8 R_4_8 4 48.204 29.8 48.204 29.8 48.204 29.8 48.204 29.8 solid black
+edge R_3_9 R_3_10 4 49.704 30.3 49.704 30.3 49.704 30.3 49.704 30.3 solid black
+edge R_3_9 R_4_9 4 49.204 29.8 49.204 29.8 49.204 29.8 49.204 29.8 solid black
+edge R_3_10 R_3_11 4 50.704 30.3 50.704 30.3 50.704 30.3 50.704 30.3 solid black
+edge R_3_10 R_4_10 4 50.204 29.8 50.204 29.8 50.204 29.8 50.204 29.8 solid black
+edge R_3_11 R_4_11 4 51.204 29.8 51.204 29.8 51.204 29.8 51.204 29.8 solid black
+edge R_3_11 B_3_0 4 51.704 30.3 51.704 30.3 51.704 30.3 51.704 30.3 dashed #555555
+edge R_4_0 R_4_1 4 40.704 29.3 40.704 29.3 40.704 29.3 40.704 29.3 solid black
+edge R_4_0 R_5_0 4 40.204 28.8 40.204 28.8 40.204 28.8 40.204 28.8 solid black
+edge R_4_1 R_4_2 4 41.704 29.3 41.704 29.3 41.704 29.3 41.704 29.3 solid black
+edge R_4_1 R_5_1 4 41.204 28.8 41.204 28.8 41.204 28.8 41.204 28.8 solid black
+edge R_4_2 R_4_3 4 42.704 29.3 42.704 29.3 42.704 29.3 42.704 29.3 solid black
+edge R_4_2 R_5_2 4 42.204 28.8 42.204 28.8 42.204 28.8 42.204 28.8 solid black
+edge R_4_3 R_4_4 4 43.704 29.3 43.704 29.3 43.704 29.3 43.704 29.3 solid black
+edge R_4_3 R_5_3 4 43.204 28.8 43.204 28.8 43.204 28.8 43.204 28.8 solid black
+edge R_4_4 R_4_5 4 44.704 29.3 44.704 29.3 44.704 29.3 44.704 29.3 solid black
+edge R_4_4 R_5_4 4 44.204 28.8 44.204 28.8 44.204 28.8 44.204 28.8 solid black
+edge R_4_5 R_4_6 4 45.704 29.3 45.704 29.3 45.704 29.3 45.704 29.3 solid black
+edge R_4_5 R_5_5 4 45.204 28.8 45.204 28.8 45.204 28.8 45.204 28.8 solid black
+edge R_4_6 R_4_7 4 46.704 29.3 46.704 29.3 46.704 29.3 46.704 29.3 solid black
+edge R_4_6 R_5_6 4 46.204 28.8 46.204 28.8 46.204 28.8 46.204 28.8 solid black
+edge R_4_7 R_4_8 4 47.704 29.3 47.704 29.3 47.704 29.3 47.704 29.3 solid black
+edge R_4_7 R_5_7 4 47.204 28.8 47.204 28.8 47.204 28.8 47.204 28.8 solid black
+edge R_4_8 R_4_9 4 48.704 29.3 48.704 29.3 48.704 29.3 48.704 29.3 solid black
+edge R_4_8 R_5_8 4 48.204 28.8 48.204 28.8 48.204 28.8 48.204 28.8 solid black
+edge R_4_9 R_4_10 4 49.704 29.3 49.704 29.3 49.704 29.3 49.704 29.3 solid black
+edge R_4_9 R_5_9 4 49.204 28.8 49.204 28.8 49.204 28.8 49.204 28.8 solid black
+edge R_4_10 R_4_11 4 50.704 29.3 50.704 29.3 50.704 29.3 50.704 29.3 solid black
+edge R_4_10 R_5_10 4 50.204 28.8 50.204 28.8 50.204 28.8 50.204 28.8 solid black
+edge R_4_11 R_5_11 4 51.204 28.8 51.204 28.8 51.204 28.8 51.204 28.8 solid black
+edge R_4_11 B_4_0 4 51.704 29.3 51.704 29.3 51.704 29.3 51.704 29.3 dashed #555555
+edge R_5_0 R_5_1 4 40.704 28.3 40.704 28.3 40.704 28.3 40.704 28.3 solid black
+edge R_5_0 R_6_0 4 40.204 27.8 40.204 27.8 40.204 27.8 40.204 27.8 solid black
+edge R_5_1 R_5_2 4 41.704 28.3 41.704 28.3 41.704 28.3 41.704 28.3 solid black
+edge R_5_1 R_6_1 4 41.204 27.8 41.204 27.8 41.204 27.8 41.204 27.8 solid black
+edge R_5_2 R_5_3 4 42.704 28.3 42.704 28.3 42.704 28.3 42.704 28.3 solid black
+edge R_5_2 R_6_2 4 42.204 27.8 42.204 27.8 42.204 27.8 42.204 27.8 solid black
+edge R_5_3 R_5_4 4 43.704 28.3 43.704 28.3 43.704 28.3 43.704 28.3 solid black
+edge R_5_3 R_6_3 4 43.204 27.8 43.204 27.8 43.204 27.8 43.204 27.8 solid black
+edge R_5_4 R_5_5 4 44.704 28.3 44.704 28.3 44.704 28.3 44.704 28.3 solid black
+edge R_5_4 R_6_4 4 44.204 27.8 44.204 27.8 44.204 27.8 44.204 27.8 solid black
+edge R_5_5 R_5_6 4 45.704 28.3 45.704 28.3 45.704 28.3 45.704 28.3 solid black
+edge R_5_5 R_6_5 4 45.204 27.8 45.204 27.8 45.204 27.8 45.204 27.8 solid black
+edge R_5_6 R_5_7 4 46.704 28.3 46.704 28.3 46.704 28.3 46.704 28.3 solid black
+edge R_5_6 R_6_6 4 46.204 27.8 46.204 27.8 46.204 27.8 46.204 27.8 solid black
+edge R_5_7 R_5_8 4 47.704 28.3 47.704 28.3 47.704 28.3 47.704 28.3 solid black
+edge R_5_7 R_6_7 4 47.204 27.8 47.204 27.8 47.204 27.8 47.204 27.8 solid black
+edge R_5_8 R_5_9 4 48.704 28.3 48.704 28.3 48.704 28.3 48.704 28.3 solid black
+edge R_5_8 R_6_8 4 48.204 27.8 48.204 27.8 48.204 27.8 48.204 27.8 solid black
+edge R_5_9 R_5_10 4 49.704 28.3 49.704 28.3 49.704 28.3 49.704 28.3 solid black
+edge R_5_9 R_6_9 4 49.204 27.8 49.204 27.8 49.204 27.8 49.204 27.8 solid black
+edge R_5_10 R_5_11 4 50.704 28.3 50.704 28.3 50.704 28.3 50.704 28.3 solid black
+edge R_5_10 R_6_10 4 50.204 27.8 50.204 27.8 50.204 27.8 50.204 27.8 solid black
+edge R_5_11 R_6_11 4 51.204 27.8 51.204 27.8 51.204 27.8 51.204 27.8 solid black
+edge R_5_11 B_5_0 4 51.704 28.3 51.704 28.3 51.704 28.3 51.704 28.3 dashed #555555
+edge R_6_0 R_6_1 4 40.704 27.3 40.704 27.3 40.704 27.3 40.704 27.3 solid black
+edge R_6_0 R_7_0 4 40.204 26.8 40.204 26.8 40.204 26.8 40.204 26.8 solid black
+edge R_6_1 R_6_2 4 41.704 27.3 41.704 27.3 41.704 27.3 41.704 27.3 solid black
+edge R_6_1 R_7_1 4 41.204 26.8 41.204 26.8 41.204 26.8 41.204 26.8 solid black
+edge R_6_2 R_6_3 4 42.704 27.3 42.704 27.3 42.704 27.3 42.704 27.3 solid black
+edge R_6_2 R_7_2 4 42.204 26.8 42.204 26.8 42.204 26.8 42.204 26.8 solid black
+edge R_6_3 R_6_4 4 43.704 27.3 43.704 27.3 43.704 27.3 43.704 27.3 solid black
+edge R_6_3 R_7_3 4 43.204 26.8 43.204 26.8 43.204 26.8 43.204 26.8 solid black
+edge R_6_4 R_6_5 4 44.704 27.3 44.704 27.3 44.704 27.3 44.704 27.3 solid black
+edge R_6_4 R_7_4 4 44.204 26.8 44.204 26.8 44.204 26.8 44.204 26.8 solid black
+edge R_6_5 R_6_6 4 45.704 27.3 45.704 27.3 45.704 27.3 45.704 27.3 solid black
+edge R_6_5 R_7_5 4 45.204 26.8 45.204 26.8 45.204 26.8 45.204 26.8 solid black
+edge R_6_6 R_6_7 4 46.704 27.3 46.704 27.3 46.704 27.3 46.704 27.3 solid black
+edge R_6_6 R_7_6 4 46.204 26.8 46.204 26.8 46.204 26.8 46.204 26.8 solid black
+edge R_6_7 R_6_8 4 47.704 27.3 47.704 27.3 47.704 27.3 47.704 27.3 solid black
+edge R_6_7 R_7_7 4 47.204 26.8 47.204 26.8 47.204 26.8 47.204 26.8 solid black
+edge R_6_8 R_6_9 4 48.704 27.3 48.704 27.3 48.704 27.3 48.704 27.3 solid black
+edge R_6_8 R_7_8 4 48.204 26.8 48.204 26.8 48.204 26.8 48.204 26.8 solid black
+edge R_6_9 R_6_10 4 49.704 27.3 49.704 27.3 49.704 27.3 49.704 27.3 solid black
+edge R_6_9 R_7_9 4 49.204 26.8 49.204 26.8 49.204 26.8 49.204 26.8 solid black
+edge R_6_10 R_6_11 4 50.704 27.3 50.704 27.3 50.704 27.3 50.704 27.3 solid black
+edge R_6_10 R_7_10 4 50.204 26.8 50.204 26.8 50.204 26.8 50.204 26.8 solid black
+edge R_6_11 R_7_11 4 51.204 26.8 51.204 26.8 51.204 26.8 51.204 26.8 solid black
+edge R_6_11 B_6_0 4 51.704 27.3 51.704 27.3 51.704 27.3 51.704 27.3 dashed #555555
+edge R_7_0 R_7_1 4 40.704 26.3 40.704 26.3 40.704 26.3 40.704 26.3 solid black
+edge R_7_0 R_8_0 4 40.204 25.8 40.204 25.8 40.204 25.8 40.204 25.8 solid black
+edge R_7_1 R_7_2 4 41.704 26.3 41.704 26.3 41.704 26.3 41.704 26.3 solid black
+edge R_7_1 R_8_1 4 41.204 25.8 41.204 25.8 41.204 25.8 41.204 25.8 solid black
+edge R_7_2 R_7_3 4 42.704 26.3 42.704 26.3 42.704 26.3 42.704 26.3 solid black
+edge R_7_2 R_8_2 4 42.204 25.8 42.204 25.8 42.204 25.8 42.204 25.8 solid black
+edge R_7_3 R_7_4 4 43.704 26.3 43.704 26.3 43.704 26.3 43.704 26.3 solid black
+edge R_7_3 R_8_3 4 43.204 25.8 43.204 25.8 43.204 25.8 43.204 25.8 solid black
+edge R_7_4 R_7_5 4 44.704 26.3 44.704 26.3 44.704 26.3 44.704 26.3 solid black
+edge R_7_4 R_8_4 4 44.204 25.8 44.204 25.8 44.204 25.8 44.204 25.8 solid black
+edge R_7_5 R_7_6 4 45.704 26.3 45.704 26.3 45.704 26.3 45.704 26.3 solid black
+edge R_7_5 R_8_5 4 45.204 25.8 45.204 25.8 45.204 25.8 45.204 25.8 solid black
+edge R_7_6 R_7_7 4 46.704 26.3 46.704 26.3 46.704 26.3 46.704 26.3 solid black
+edge R_7_6 R_8_6 4 46.204 25.8 46.204 25.8 46.204 25.8 46.204 25.8 solid black
+edge R_7_7 R_7_8 4 47.704 26.3 47.704 26.3 47.704 26.3 47.704 26.3 solid black
+edge R_7_7 R_8_7 4 47.204 25.8 47.204 25.8 47.204 25.8 47.204 25.8 solid black
+edge R_7_8 R_7_9 4 48.704 26.3 48.704 26.3 48.704 26.3 48.704 26.3 solid black
+edge R_7_8 R_8_8 4 48.204 25.8 48.204 25.8 48.204 25.8 48.204 25.8 solid black
+edge R_7_9 R_7_10 4 49.704 26.3 49.704 26.3 49.704 26.3 49.704 26.3 solid black
+edge R_7_9 R_8_9 4 49.204 25.8 49.204 25.8 49.204 25.8 49.204 25.8 solid black
+edge R_7_10 R_7_11 4 50.704 26.3 50.704 26.3 50.704 26.3 50.704 26.3 solid black
+edge R_7_10 R_8_10 4 50.204 25.8 50.204 25.8 50.204 25.8 50.204 25.8 solid black
+edge R_7_11 R_8_11 4 51.204 25.8 51.204 25.8 51.204 25.8 51.204 25.8 solid black
+edge R_7_11 B_7_0 4 51.704 26.3 51.704 26.3 51.704 26.3 51.704 26.3 dashed #555555
+edge R_8_0 R_8_1 4 40.704 25.3 40.704 25.3 40.704 25.3 40.704 25.3 solid black
+edge R_8_0 R_9_0 4 40.204 24.8 40.204 24.8 40.204 24.8 40.204 24.8 solid black
+edge R_8_1 R_8_2 4 41.704 25.3 41.704 25.3 41.704 25.3 41.704 25.3 solid black
+edge R_8_1 R_9_1 4 41.204 24.8 41.204 24.8 41.204 24.8 41.204 24.8 solid black
+edge R_8_2 R_8_3 4 42.704 25.3 42.704 25.3 42.704 25.3 42.704 25.3 solid black
+edge R_8_2 R_9_2 4 42.204 24.8 42.204 24.8 42.204 24.8 42.204 24.8 solid black
+edge R_8_3 R_8_4 4 43.704 25.3 43.704 25.3 43.704 25.3 43.704 25.3 solid black
+edge R_8_3 R_9_3 4 43.204 24.8 43.204 24.8 43.204 24.8 43.204 24.8 solid black
+edge R_8_4 R_8_5 4 44.704 25.3 44.704 25.3 44.704 25.3 44.704 25.3 solid black
+edge R_8_4 R_9_4 4 44.204 24.8 44.204 24.8 44.204 24.8 44.204 24.8 solid black
+edge R_8_5 R_8_6 4 45.704 25.3 45.704 25.3 45.704 25.3 45.704 25.3 solid black
+edge R_8_5 R_9_5 4 45.204 24.8 45.204 24.8 45.204 24.8 45.204 24.8 solid black
+edge R_8_6 R_8_7 4 46.704 25.3 46.704 25.3 46.704 25.3 46.704 25.3 solid black
+edge R_8_6 R_9_6 4 46.204 24.8 46.204 24.8 46.204 24.8 46.204 24.8 solid black
+edge R_8_7 R_8_8 4 47.704 25.3 47.704 25.3 47.704 25.3 47.704 25.3 solid black
+edge R_8_7 R_9_7 4 47.204 24.8 47.204 24.8 47.204 24.8 47.204 24.8 solid black
+edge R_8_8 R_8_9 4 48.704 25.3 48.704 25.3 48.704 25.3 48.704 25.3 solid black
+edge R_8_8 R_9_8 4 48.204 24.8 48.204 24.8 48.204 24.8 48.204 24.8 solid black
+edge R_8_9 R_8_10 4 49.704 25.3 49.704 25.3 49.704 25.3 49.704 25.3 solid black
+edge R_8_9 R_9_9 4 49.204 24.8 49.204 24.8 49.204 24.8 49.204 24.8 solid black
+edge R_8_10 R_8_11 4 50.704 25.3 50.704 25.3 50.704 25.3 50.704 25.3 solid black
+edge R_8_10 R_9_10 4 50.204 24.8 50.204 24.8 50.204 24.8 50.204 24.8 solid black
+edge R_8_11 R_9_11 4 51.204 24.8 51.204 24.8 51.204 24.8 51.204 24.8 solid black
+edge R_8_11 B_8_0 4 51.704 25.3 51.704 25.3 51.704 25.3 51.704 25.3 dashed #555555
+edge R_9_0 R_9_1 4 40.704 24.3 40.704 24.3 40.704 24.3 40.704 24.3 solid black
+edge R_9_0 R_10_0 4 40.204 23.8 40.204 23.8 40.204 23.8 40.204 23.8 solid black
+edge R_9_1 R_9_2 4 41.704 24.3 41.704 24.3 41.704 24.3 41.704 24.3 solid black
+edge R_9_1 R_10_1 4 41.204 23.8 41.204 23.8 41.204 23.8 41.204 23.8 solid black
+edge R_9_2 R_9_3 4 42.704 24.3 42.704 24.3 42.704 24.3 42.704 24.3 solid black
+edge R_9_2 R_10_2 4 42.204 23.8 42.204 23.8 42.204 23.8 42.204 23.8 solid black
+edge R_9_3 R_9_4 4 43.704 24.3 43.704 24.3 43.704 24.3 43.704 24.3 solid black
+edge R_9_3 R_10_3 4 43.204 23.8 43.204 23.8 43.204 23.8 43.204 23.8 solid black
+edge R_9_4 R_9_5 4 44.704 24.3 44.704 24.3 44.704 24.3 44.704 24.3 solid black
+edge R_9_4 R_10_4 4 44.204 23.8 44.204 23.8 44.204 23.8 44.204 23.8 solid black
+edge R_9_5 R_9_6 4 45.704 24.3 45.704 24.3 45.704 24.3 45.704 24.3 solid black
+edge R_9_5 R_10_5 4 45.204 23.8 45.204 23.8 45.204 23.8 45.204 23.8 solid black
+edge R_9_6 R_9_7 4 46.704 24.3 46.704 24.3 46.704 24.3 46.704 24.3 solid black
+edge R_9_6 R_10_6 4 46.204 23.8 46.204 23.8 46.204 23.8 46.204 23.8 solid black
+edge R_9_7 R_9_8 4 47.704 24.3 47.704 24.3 47.704 24.3 47.704 24.3 solid black
+edge R_9_7 R_10_7 4 47.204 23.8 47.204 23.8 47.204 23.8 47.204 23.8 solid black
+edge R_9_8 R_9_9 4 48.704 24.3 48.704 24.3 48.704 24.3 48.704 24.3 solid black
+edge R_9_8 R_10_8 4 48.204 23.8 48.204 23.8 48.204 23.8 48.204 23.8 solid black
+edge R_9_9 R_9_10 4 49.704 24.3 49.704 24.3 49.704 24.3 49.704 24.3 solid black
+edge R_9_9 R_10_9 4 49.204 23.8 49.204 23.8 49.204 23.8 49.204 23.8 solid black
+edge R_9_10 R_9_11 4 50.704 24.3 50.704 24.3 50.704 24.3 50.704 24.3 solid black
+edge R_9_10 R_10_10 4 50.204 23.8 50.204 23.8 50.204 23.8 50.204 23.8 solid black
+edge R_9_11 R_10_11 4 51.204 23.8 51.204 23.8 51.204 23.8 51.204 23.8 solid black
+edge R_9_11 B_9_0 4 51.704 24.3 51.704 24.3 51.704 24.3 51.704 24.3 dashed #555555
+edge R_10_0 R_10_1 4 40.704 23.3 40.704 23.3 40.704 23.3 40.704 23.3 solid black
+edge R_10_0 R_11_0 4 40.204 22.8 40.204 22.8 40.204 22.8 40.204 22.8 solid black
+edge R_10_1 R_10_2 4 41.704 23.3 41.704 23.3 41.704 23.3 41.704 23.3 solid black
+edge R_10_1 R_11_1 4 41.204 22.8 41.204 22.8 41.204 22.8 41.204 22.8 solid black
+edge R_10_2 R_10_3 4 42.704 23.3 42.704 23.3 42.704 23.3 42.704 23.3 solid black
+edge R_10_2 R_11_2 4 42.204 22.8 42.204 22.8 42.204 22.8 42.204 22.8 solid black
+edge R_10_3 R_10_4 4 43.704 23.3 43.704 23.3 43.704 23.3 43.704 23.3 solid black
+edge R_10_3 R_11_3 4 43.204 22.8 43.204 22.8 43.204 22.8 43.204 22.8 solid black
+edge R_10_4 R_10_5 4 44.704 23.3 44.704 23.3 44.704 23.3 44.704 23.3 solid black
+edge R_10_4 R_11_4 4 44.204 22.8 44.204 22.8 44.204 22.8 44.204 22.8 solid black
+edge R_10_5 R_10_6 4 45.704 23.3 45.704 23.3 45.704 23.3 45.704 23.3 solid black
+edge R_10_5 R_11_5 4 45.204 22.8 45.204 22.8 45.204 22.8 45.204 22.8 solid black
+edge R_10_6 R_10_7 4 46.704 23.3 46.704 23.3 46.704 23.3 46.704 23.3 solid black
+edge R_10_6 R_11_6 4 46.204 22.8 46.204 22.8 46.204 22.8 46.204 22.8 solid black
+edge R_10_7 R_10_8 4 47.704 23.3 47.704 23.3 47.704 23.3 47.704 23.3 solid black
+edge R_10_7 R_11_7 4 47.204 22.8 47.204 22.8 47.204 22.8 47.204 22.8 solid black
+edge R_10_8 R_10_9 4 48.704 23.3 48.704 23.3 48.704 23.3 48.704 23.3 solid black
+edge R_10_8 R_11_8 4 48.204 22.8 48.204 22.8 48.204 22.8 48.204 22.8 solid black
+edge R_10_9 R_10_10 4 49.704 23.3 49.704 23.3 49.704 23.3 49.704 23.3 solid black
+edge R_10_9 R_11_9 4 49.204 22.8 49.204 22.8 49.204 22.8 49.204 22.8 solid black
+edge R_10_10 R_10_11 4 50.704 23.3 50.704 23.3 50.704 23.3 50.704 23.3 solid black
+edge R_10_10 R_11_10 4 50.204 22.8 50.204 22.8 50.204 22.8 50.204 22.8 solid black
+edge R_10_11 R_11_11 4 51.204 22.8 51.204 22.8 51.204 22.8 51.204 22.8 solid black
+edge R_10_11 B_10_0 4 51.704 23.3 51.704 23.3 51.704 23.3 51.704 23.3 dashed #555555
+edge R_11_0 R_11_1 4 40.704 22.3 40.704 22.3 40.704 22.3 40.704 22.3 solid black
+edge R_11_1 R_11_2 4 41.704 22.3 41.704 22.3 41.704 22.3 41.704 22.3 solid black
+edge R_11_2 R_11_3 4 42.704 22.3 42.704 22.3 42.704 22.3 42.704 22.3 solid black
+edge R_11_3 R_11_4 4 43.704 22.3 43.704 22.3 43.704 22.3 43.704 22.3 solid black
+edge R_11_4 R_11_5 4 44.704 22.3 44.704 22.3 44.704 22.3 44.704 22.3 solid black
+edge R_11_5 R_11_6 4 45.704 22.3 45.704 22.3 45.704 22.3 45.704 22.3 solid black
+edge R_11_6 R_11_7 4 46.704 22.3 46.704 22.3 46.704 22.3 46.704 22.3 solid black
+edge R_11_7 R_11_8 4 47.704 22.3 47.704 22.3 47.704 22.3 47.704 22.3 solid black
+edge R_11_8 R_11_9 4 48.704 22.3 48.704 22.3 48.704 22.3 48.704 22.3 solid black
+edge R_11_9 R_11_10 4 49.704 22.3 49.704 22.3 49.704 22.3 49.704 22.3 solid black
+edge R_11_10 R_11_11 4 50.704 22.3 50.704 22.3 50.704 22.3 50.704 22.3 solid black
+edge R_11_11 B_11_0 4 51.704 22.3 51.704 22.3 51.704 22.3 51.704 22.3 dashed #555555
+edge B_0_0 B_0_1 4 52.704 33.3 52.704 33.3 52.704 33.3 52.704 33.3 solid black
+edge B_0_0 B_1_0 4 52.204 32.8 52.204 32.8 52.204 32.8 52.204 32.8 solid black
+edge B_0_1 B_0_2 4 53.704 33.3 53.704 33.3 53.704 33.3 53.704 33.3 solid black
+edge B_0_1 B_1_1 4 53.204 32.8 53.204 32.8 53.204 32.8 53.204 32.8 solid black
+edge B_1_0 B_1_1 4 52.704 32.3 52.704 32.3 52.704 32.3 52.704 32.3 solid black
+edge B_1_0 B_2_0 4 52.204 31.8 52.204 31.8 52.204 31.8 52.204 31.8 solid black
+edge B_0_2 B_0_3 4 54.704 33.3 54.704 33.3 54.704 33.3 54.704 33.3 solid black
+edge B_0_2 B_1_2 4 54.204 32.8 54.204 32.8 54.204 32.8 54.204 32.8 solid black
+edge B_1_1 B_1_2 4 53.704 32.3 53.704 32.3 53.704 32.3 53.704 32.3 solid black
+edge B_1_1 B_2_1 4 53.204 31.8 53.204 31.8 53.204 31.8 53.204 31.8 solid black
+edge B_0_3 B_0_4 4 55.704 33.3 55.704 33.3 55.704 33.3 55.704 33.3 solid black
+edge B_0_3 B_1_3 4 55.204 32.8 55.204 32.8 55.204 32.8 55.204 32.8 solid black
+edge B_1_2 B_1_3 4 54.704 32.3 54.704 32.3 54.704 32.3 54.704 32.3 solid black
+edge B_1_2 B_2_2 4 54.204 31.8 54.204 31.8 54.204 31.8 54.204 31.8 solid black
+edge B_0_4 B_0_5 4 56.704 33.3 56.704 33.3 56.704 33.3 56.704 33.3 solid black
+edge B_0_4 B_1_4 4 56.204 32.8 56.204 32.8 56.204 32.8 56.204 32.8 solid black
+edge B_1_3 B_1_4 4 55.704 32.3 55.704 32.3 55.704 32.3 55.704 32.3 solid black
+edge B_1_3 B_2_3 4 55.204 31.8 55.204 31.8 55.204 31.8 55.204 31.8 solid black
+edge B_0_5 B_0_6 4 57.704 33.3 57.704 33.3 57.704 33.3 57.704 33.3 solid black
+edge B_0_5 B_1_5 4 57.204 32.8 57.204 32.8 57.204 32.8 57.204 32.8 solid black
+edge B_1_4 B_1_5 4 56.704 32.3 56.704 32.3 56.704 32.3 56.704 32.3 solid black
+edge B_1_4 B_2_4 4 56.204 31.8 56.204 31.8 56.204 31.8 56.204 31.8 solid black
+edge B_0_6 B_0_7 4 58.704 33.3 58.704 33.3 58.704 33.3 58.704 33.3 solid black
+edge B_0_6 B_1_6 4 58.204 32.8 58.204 32.8 58.204 32.8 58.204 32.8 solid black
+edge B_1_5 B_1_6 4 57.704 32.3 57.704 32.3 57.704 32.3 57.704 32.3 solid black
+edge B_1_5 B_2_5 4 57.204 31.8 57.204 31.8 57.204 31.8 57.204 31.8 solid black
+edge B_0_7 B_0_8 4 59.704 33.3 59.704 33.3 59.704 33.3 59.704 33.3 solid black
+edge B_0_7 B_1_7 4 59.204 32.8 59.204 32.8 59.204 32.8 59.204 32.8 solid black
+edge B_1_6 B_1_7 4 58.704 32.3 58.704 32.3 58.704 32.3 58.704 32.3 solid black
+edge B_1_6 B_2_6 4 58.204 31.8 58.204 31.8 58.204 31.8 58.204 31.8 solid black
+edge B_0_8 B_0_9 4 60.704 33.3 60.704 33.3 60.704 33.3 60.704 33.3 solid black
+edge B_0_8 B_1_8 4 60.204 32.8 60.204 32.8 60.204 32.8 60.204 32.8 solid black
+edge B_1_7 B_1_8 4 59.704 32.3 59.704 32.3 59.704 32.3 59.704 32.3 solid black
+edge B_1_7 B_2_7 4 59.204 31.8 59.204 31.8 59.204 31.8 59.204 31.8 solid black
+edge B_0_9 B_0_10 4 61.704 33.3 61.704 33.3 61.704 33.3 61.704 33.3 solid black
+edge B_0_9 B_1_9 4 61.204 32.8 61.204 32.8 61.204 32.8 61.204 32.8 solid black
+edge B_1_8 B_1_9 4 60.704 32.3 60.704 32.3 60.704 32.3 60.704 32.3 solid black
+edge B_1_8 B_2_8 4 60.204 31.8 60.204 31.8 60.204 31.8 60.204 31.8 solid black
+edge B_0_10 B_0_11 4 62.704 33.3 62.704 33.3 62.704 33.3 62.704 33.3 solid black
+edge B_0_10 B_1_10 4 62.204 32.8 62.204 32.8 62.204 32.8 62.204 32.8 solid black
+edge B_1_9 B_1_10 4 61.704 32.3 61.704 32.3 61.704 32.3 61.704 32.3 solid black
+edge B_1_9 B_2_9 4 61.204 31.8 61.204 31.8 61.204 31.8 61.204 31.8 solid black
+edge B_0_11 B_1_11 4 63.204 32.8 63.204 32.8 63.204 32.8 63.204 32.8 solid black
+edge B_1_10 B_1_11 4 62.704 32.3 62.704 32.3 62.704 32.3 62.704 32.3 solid black
+edge B_1_10 B_2_10 4 62.204 31.8 62.204 31.8 62.204 31.8 62.204 31.8 solid black
+edge B_1_11 B_2_11 4 63.204 31.8 63.204 31.8 63.204 31.8 63.204 31.8 solid black
+edge B_2_0 B_2_1 4 52.704 31.3 52.704 31.3 52.704 31.3 52.704 31.3 solid black
+edge B_2_0 B_3_0 4 52.204 30.8 52.204 30.8 52.204 30.8 52.204 30.8 solid black
+edge B_2_1 B_2_2 4 53.704 31.3 53.704 31.3 53.704 31.3 53.704 31.3 solid black
+edge B_2_1 B_3_1 4 53.204 30.8 53.204 30.8 53.204 30.8 53.204 30.8 solid black
+edge B_2_2 B_2_3 4 54.704 31.3 54.704 31.3 54.704 31.3 54.704 31.3 solid black
+edge B_2_2 B_3_2 4 54.204 30.8 54.204 30.8 54.204 30.8 54.204 30.8 solid black
+edge B_2_3 B_2_4 4 55.704 31.3 55.704 31.3 55.704 31.3 55.704 31.3 solid black
+edge B_2_3 B_3_3 4 55.204 30.8 55.204 30.8 55.204 30.8 55.204 30.8 solid black
+edge B_2_4 B_2_5 4 56.704 31.3 56.704 31.3 56.704 31.3 56.704 31.3 solid black
+edge B_2_4 B_3_4 4 56.204 30.8 56.204 30.8 56.204 30.8 56.204 30.8 solid black
+edge B_2_5 B_2_6 4 57.704 31.3 57.704 31.3 57.704 31.3 57.704 31.3 solid black
+edge B_2_5 B_3_5 4 57.204 30.8 57.204 30.8 57.204 30.8 57.204 30.8 solid black
+edge B_2_6 B_2_7 4 58.704 31.3 58.704 31.3 58.704 31.3 58.704 31.3 solid black
+edge B_2_6 B_3_6 4 58.204 30.8 58.204 30.8 58.204 30.8 58.204 30.8 solid black
+edge B_2_7 B_2_8 4 59.704 31.3 59.704 31.3 59.704 31.3 59.704 31.3 solid black
+edge B_2_7 B_3_7 4 59.204 30.8 59.204 30.8 59.204 30.8 59.204 30.8 solid black
+edge B_2_8 B_2_9 4 60.704 31.3 60.704 31.3 60.704 31.3 60.704 31.3 solid black
+edge B_2_8 B_3_8 4 60.204 30.8 60.204 30.8 60.204 30.8 60.204 30.8 solid black
+edge B_2_9 B_2_10 4 61.704 31.3 61.704 31.3 61.704 31.3 61.704 31.3 solid black
+edge B_2_9 B_3_9 4 61.204 30.8 61.204 30.8 61.204 30.8 61.204 30.8 solid black
+edge B_2_10 B_2_11 4 62.704 31.3 62.704 31.3 62.704 31.3 62.704 31.3 solid black
+edge B_2_10 B_3_10 4 62.204 30.8 62.204 30.8 62.204 30.8 62.204 30.8 solid black
+edge B_2_11 B_3_11 4 63.204 30.8 63.204 30.8 63.204 30.8 63.204 30.8 solid black
+edge B_3_0 B_3_1 4 52.704 30.3 52.704 30.3 52.704 30.3 52.704 30.3 solid black
+edge B_3_0 B_4_0 4 52.204 29.8 52.204 29.8 52.204 29.8 52.204 29.8 solid black
+edge B_3_1 B_3_2 4 53.704 30.3 53.704 30.3 53.704 30.3 53.704 30.3 solid black
+edge B_3_1 B_4_1 4 53.204 29.8 53.204 29.8 53.204 29.8 53.204 29.8 solid black
+edge B_3_2 B_3_3 4 54.704 30.3 54.704 30.3 54.704 30.3 54.704 30.3 solid black
+edge B_3_2 B_4_2 4 54.204 29.8 54.204 29.8 54.204 29.8 54.204 29.8 solid black
+edge B_3_3 B_3_4 4 55.704 30.3 55.704 30.3 55.704 30.3 55.704 30.3 solid black
+edge B_3_3 B_4_3 4 55.204 29.8 55.204 29.8 55.204 29.8 55.204 29.8 solid black
+edge B_3_4 B_3_5 4 56.704 30.3 56.704 30.3 56.704 30.3 56.704 30.3 solid black
+edge B_3_4 B_4_4 4 56.204 29.8 56.204 29.8 56.204 29.8 56.204 29.8 solid black
+edge B_3_5 B_3_6 4 57.704 30.3 57.704 30.3 57.704 30.3 57.704 30.3 solid black
+edge B_3_5 B_4_5 4 57.204 29.8 57.204 29.8 57.204 29.8 57.204 29.8 solid black
+edge B_3_6 B_3_7 4 58.704 30.3 58.704 30.3 58.704 30.3 58.704 30.3 solid black
+edge B_3_6 B_4_6 4 58.204 29.8 58.204 29.8 58.204 29.8 58.204 29.8 solid black
+edge B_3_7 B_3_8 4 59.704 30.3 59.704 30.3 59.704 30.3 59.704 30.3 solid black
+edge B_3_7 B_4_7 4 59.204 29.8 59.204 29.8 59.204 29.8 59.204 29.8 solid black
+edge B_3_8 B_3_9 4 60.704 30.3 60.704 30.3 60.704 30.3 60.704 30.3 solid black
+edge B_3_8 B_4_8 4 60.204 29.8 60.204 29.8 60.204 29.8 60.204 29.8 solid black
+edge B_3_9 B_3_10 4 61.704 30.3 61.704 30.3 61.704 30.3 61.704 30.3 solid black
+edge B_3_9 B_4_9 4 61.204 29.8 61.204 29.8 61.204 29.8 61.204 29.8 solid black
+edge B_3_10 B_3_11 4 62.704 30.3 62.704 30.3 62.704 30.3 62.704 30.3 solid black
+edge B_3_10 B_4_10 4 62.204 29.8 62.204 29.8 62.204 29.8 62.204 29.8 solid black
+edge B_3_11 B_4_11 4 63.204 29.8 63.204 29.8 63.204 29.8 63.204 29.8 solid black
+edge B_4_0 B_4_1 4 52.704 29.3 52.704 29.3 52.704 29.3 52.704 29.3 solid black
+edge B_4_0 B_5_0 4 52.204 28.8 52.204 28.8 52.204 28.8 52.204 28.8 solid black
+edge B_4_1 B_4_2 4 53.704 29.3 53.704 29.3 53.704 29.3 53.704 29.3 solid black
+edge B_4_1 B_5_1 4 53.204 28.8 53.204 28.8 53.204 28.8 53.204 28.8 solid black
+edge B_4_2 B_4_3 4 54.704 29.3 54.704 29.3 54.704 29.3 54.704 29.3 solid black
+edge B_4_2 B_5_2 4 54.204 28.8 54.204 28.8 54.204 28.8 54.204 28.8 solid black
+edge B_4_3 B_4_4 4 55.704 29.3 55.704 29.3 55.704 29.3 55.704 29.3 solid black
+edge B_4_3 B_5_3 4 55.204 28.8 55.204 28.8 55.204 28.8 55.204 28.8 solid black
+edge B_4_4 B_4_5 4 56.704 29.3 56.704 29.3 56.704 29.3 56.704 29.3 solid black
+edge B_4_4 B_5_4 4 56.204 28.8 56.204 28.8 56.204 28.8 56.204 28.8 solid black
+edge B_4_5 B_4_6 4 57.704 29.3 57.704 29.3 57.704 29.3 57.704 29.3 solid black
+edge B_4_5 B_5_5 4 57.204 28.8 57.204 28.8 57.204 28.8 57.204 28.8 solid black
+edge B_4_6 B_4_7 4 58.704 29.3 58.704 29.3 58.704 29.3 58.704 29.3 solid black
+edge B_4_6 B_5_6 4 58.204 28.8 58.204 28.8 58.204 28.8 58.204 28.8 solid black
+edge B_4_7 B_4_8 4 59.704 29.3 59.704 29.3 59.704 29.3 59.704 29.3 solid black
+edge B_4_7 B_5_7 4 59.204 28.8 59.204 28.8 59.204 28.8 59.204 28.8 solid black
+edge B_4_8 B_4_9 4 60.704 29.3 60.704 29.3 60.704 29.3 60.704 29.3 solid black
+edge B_4_8 B_5_8 4 60.204 28.8 60.204 28.8 60.204 28.8 60.204 28.8 solid black
+edge B_4_9 B_4_10 4 61.704 29.3 61.704 29.3 61.704 29.3 61.704 29.3 solid black
+edge B_4_9 B_5_9 4 61.204 28.8 61.204 28.8 61.204 28.8 61.204 28.8 solid black
+edge B_4_10 B_4_11 4 62.704 29.3 62.704 29.3 62.704 29.3 62.704 29.3 solid black
+edge B_4_10 B_5_10 4 62.204 28.8 62.204 28.8 62.204 28.8 62.204 28.8 solid black
+edge B_4_11 B_5_11 4 63.204 28.8 63.204 28.8 63.204 28.8 63.204 28.8 solid black
+edge B_5_0 B_5_1 4 52.704 28.3 52.704 28.3 52.704 28.3 52.704 28.3 solid black
+edge B_5_0 B_6_0 4 52.204 27.8 52.204 27.8 52.204 27.8 52.204 27.8 solid black
+edge B_5_1 B_5_2 4 53.704 28.3 53.704 28.3 53.704 28.3 53.704 28.3 solid black
+edge B_5_1 B_6_1 4 53.204 27.8 53.204 27.8 53.204 27.8 53.204 27.8 solid black
+edge B_5_2 B_5_3 4 54.704 28.3 54.704 28.3 54.704 28.3 54.704 28.3 solid black
+edge B_5_2 B_6_2 4 54.204 27.8 54.204 27.8 54.204 27.8 54.204 27.8 solid black
+edge B_5_3 B_5_4 4 55.704 28.3 55.704 28.3 55.704 28.3 55.704 28.3 solid black
+edge B_5_3 B_6_3 4 55.204 27.8 55.204 27.8 55.204 27.8 55.204 27.8 solid black
+edge B_5_4 B_5_5 4 56.704 28.3 56.704 28.3 56.704 28.3 56.704 28.3 solid black
+edge B_5_4 B_6_4 4 56.204 27.8 56.204 27.8 56.204 27.8 56.204 27.8 solid black
+edge B_5_5 B_5_6 4 57.704 28.3 57.704 28.3 57.704 28.3 57.704 28.3 solid black
+edge B_5_5 B_6_5 4 57.204 27.8 57.204 27.8 57.204 27.8 57.204 27.8 solid black
+edge B_5_6 B_5_7 4 58.704 28.3 58.704 28.3 58.704 28.3 58.704 28.3 solid black
+edge B_5_6 B_6_6 4 58.204 27.8 58.204 27.8 58.204 27.8 58.204 27.8 solid black
+edge B_5_7 B_5_8 4 59.704 28.3 59.704 28.3 59.704 28.3 59.704 28.3 solid black
+edge B_5_7 B_6_7 4 59.204 27.8 59.204 27.8 59.204 27.8 59.204 27.8 solid black
+edge B_5_8 B_5_9 4 60.704 28.3 60.704 28.3 60.704 28.3 60.704 28.3 solid black
+edge B_5_8 B_6_8 4 60.204 27.8 60.204 27.8 60.204 27.8 60.204 27.8 solid black
+edge B_5_9 B_5_10 4 61.704 28.3 61.704 28.3 61.704 28.3 61.704 28.3 solid black
+edge B_5_9 B_6_9 4 61.204 27.8 61.204 27.8 61.204 27.8 61.204 27.8 solid black
+edge B_5_10 B_5_11 4 62.704 28.3 62.704 28.3 62.704 28.3 62.704 28.3 solid black
+edge B_5_10 B_6_10 4 62.204 27.8 62.204 27.8 62.204 27.8 62.204 27.8 solid black
+edge B_5_11 B_6_11 4 63.204 27.8 63.204 27.8 63.204 27.8 63.204 27.8 solid black
+edge B_6_0 B_6_1 4 52.704 27.3 52.704 27.3 52.704 27.3 52.704 27.3 solid black
+edge B_6_0 B_7_0 4 52.204 26.8 52.204 26.8 52.204 26.8 52.204 26.8 solid black
+edge B_6_1 B_6_2 4 53.704 27.3 53.704 27.3 53.704 27.3 53.704 27.3 solid black
+edge B_6_1 B_7_1 4 53.204 26.8 53.204 26.8 53.204 26.8 53.204 26.8 solid black
+edge B_6_2 B_6_3 4 54.704 27.3 54.704 27.3 54.704 27.3 54.704 27.3 solid black
+edge B_6_2 B_7_2 4 54.204 26.8 54.204 26.8 54.204 26.8 54.204 26.8 solid black
+edge B_6_3 B_6_4 4 55.704 27.3 55.704 27.3 55.704 27.3 55.704 27.3 solid black
+edge B_6_3 B_7_3 4 55.204 26.8 55.204 26.8 55.204 26.8 55.204 26.8 solid black
+edge B_6_4 B_6_5 4 56.704 27.3 56.704 27.3 56.704 27.3 56.704 27.3 solid black
+edge B_6_4 B_7_4 4 56.204 26.8 56.204 26.8 56.204 26.8 56.204 26.8 solid black
+edge B_6_5 B_6_6 4 57.704 27.3 57.704 27.3 57.704 27.3 57.704 27.3 solid black
+edge B_6_5 B_7_5 4 57.204 26.8 57.204 26.8 57.204 26.8 57.204 26.8 solid black
+edge B_6_6 B_6_7 4 58.704 27.3 58.704 27.3 58.704 27.3 58.704 27.3 solid black
+edge B_6_6 B_7_6 4 58.204 26.8 58.204 26.8 58.204 26.8 58.204 26.8 solid black
+edge B_6_7 B_6_8 4 59.704 27.3 59.704 27.3 59.704 27.3 59.704 27.3 solid black
+edge B_6_7 B_7_7 4 59.204 26.8 59.204 26.8 59.204 26.8 59.204 26.8 solid black
+edge B_6_8 B_6_9 4 60.704 27.3 60.704 27.3 60.704 27.3 60.704 27.3 solid black
+edge B_6_8 B_7_8 4 60.204 26.8 60.204 26.8 60.204 26.8 60.204 26.8 solid black
+edge B_6_9 B_6_10 4 61.704 27.3 61.704 27.3 61.704 27.3 61.704 27.3 solid black
+edge B_6_9 B_7_9 4 61.204 26.8 61.204 26.8 61.204 26.8 61.204 26.8 solid black
+edge B_6_10 B_6_11 4 62.704 27.3 62.704 27.3 62.704 27.3 62.704 27.3 solid black
+edge B_6_10 B_7_10 4 62.204 26.8 62.204 26.8 62.204 26.8 62.204 26.8 solid black
+edge B_6_11 B_7_11 4 63.204 26.8 63.204 26.8 63.204 26.8 63.204 26.8 solid black
+edge B_7_0 B_7_1 4 52.704 26.3 52.704 26.3 52.704 26.3 52.704 26.3 solid black
+edge B_7_0 B_8_0 4 52.204 25.8 52.204 25.8 52.204 25.8 52.204 25.8 solid black
+edge B_7_1 B_7_2 4 53.704 26.3 53.704 26.3 53.704 26.3 53.704 26.3 solid black
+edge B_7_1 B_8_1 4 53.204 25.8 53.204 25.8 53.204 25.8 53.204 25.8 solid black
+edge B_7_2 B_7_3 4 54.704 26.3 54.704 26.3 54.704 26.3 54.704 26.3 solid black
+edge B_7_2 B_8_2 4 54.204 25.8 54.204 25.8 54.204 25.8 54.204 25.8 solid black
+edge B_7_3 B_7_4 4 55.704 26.3 55.704 26.3 55.704 26.3 55.704 26.3 solid black
+edge B_7_3 B_8_3 4 55.204 25.8 55.204 25.8 55.204 25.8 55.204 25.8 solid black
+edge B_7_4 B_7_5 4 56.704 26.3 56.704 26.3 56.704 26.3 56.704 26.3 solid black
+edge B_7_4 B_8_4 4 56.204 25.8 56.204 25.8 56.204 25.8 56.204 25.8 solid black
+edge B_7_5 B_7_6 4 57.704 26.3 57.704 26.3 57.704 26.3 57.704 26.3 solid black
+edge B_7_5 B_8_5 4 57.204 25.8 57.204 25.8 57.204 25.8 57.204 25.8 solid black
+edge B_7_6 B_7_7 4 58.704 26.3 58.704 26.3 58.704 26.3 58.704 26.3 solid black
+edge B_7_6 B_8_6 4 58.204 25.8 58.204 25.8 58.204 25.8 58.204 25.8 solid black
+edge B_7_7 B_7_8 4 59.704 26.3 59.704 26.3 59.704 26.3 59.704 26.3 solid black
+edge B_7_7 B_8_7 4 59.204 25.8 59.204 25.8 59.204 25.8 59.204 25.8 solid black
+edge B_7_8 B_7_9 4 60.704 26.3 60.704 26.3 60.704 26.3 60.704 26.3 solid black
+edge B_7_8 B_8_8 4 60.204 25.8 60.204 25.8 60.204 25.8 60.204 25.8 solid black
+edge B_7_9 B_7_10 4 61.704 26.3 61.704 26.3 61.704 26.3 61.704 26.3 solid black
+edge B_7_9 B_8_9 4 61.204 25.8 61.204 25.8 61.204 25.8 61.204 25.8 solid black
+edge B_7_10 B_7_11 4 62.704 26.3 62.704 26.3 62.704 26.3 62.704 26.3 solid black
+edge B_7_10 B_8_10 4 62.204 25.8 62.204 25.8 62.204 25.8 62.204 25.8 solid black
+edge B_7_11 B_8_11 4 63.204 25.8 63.204 25.8 63.204 25.8 63.204 25.8 solid black
+edge B_8_0 B_8_1 4 52.704 25.3 52.704 25.3 52.704 25.3 52.704 25.3 solid black
+edge B_8_0 B_9_0 4 52.204 24.8 52.204 24.8 52.204 24.8 52.204 24.8 solid black
+edge B_8_1 B_8_2 4 53.704 25.3 53.704 25.3 53.704 25.3 53.704 25.3 solid black
+edge B_8_1 B_9_1 4 53.204 24.8 53.204 24.8 53.204 24.8 53.204 24.8 solid black
+edge B_8_2 B_8_3 4 54.704 25.3 54.704 25.3 54.704 25.3 54.704 25.3 solid black
+edge B_8_2 B_9_2 4 54.204 24.8 54.204 24.8 54.204 24.8 54.204 24.8 solid black
+edge B_8_3 B_8_4 4 55.704 25.3 55.704 25.3 55.704 25.3 55.704 25.3 solid black
+edge B_8_3 B_9_3 4 55.204 24.8 55.204 24.8 55.204 24.8 55.204 24.8 solid black
+edge B_8_4 B_8_5 4 56.704 25.3 56.704 25.3 56.704 25.3 56.704 25.3 solid black
+edge B_8_4 B_9_4 4 56.204 24.8 56.204 24.8 56.204 24.8 56.204 24.8 solid black
+edge B_8_5 B_8_6 4 57.704 25.3 57.704 25.3 57.704 25.3 57.704 25.3 solid black
+edge B_8_5 B_9_5 4 57.204 24.8 57.204 24.8 57.204 24.8 57.204 24.8 solid black
+edge B_8_6 B_8_7 4 58.704 25.3 58.704 25.3 58.704 25.3 58.704 25.3 solid black
+edge B_8_6 B_9_6 4 58.204 24.8 58.204 24.8 58.204 24.8 58.204 24.8 solid black
+edge B_8_7 B_8_8 4 59.704 25.3 59.704 25.3 59.704 25.3 59.704 25.3 solid black
+edge B_8_7 B_9_7 4 59.204 24.8 59.204 24.8 59.204 24.8 59.204 24.8 solid black
+edge B_8_8 B_8_9 4 60.704 25.3 60.704 25.3 60.704 25.3 60.704 25.3 solid black
+edge B_8_8 B_9_8 4 60.204 24.8 60.204 24.8 60.204 24.8 60.204 24.8 solid black
+edge B_8_9 B_8_10 4 61.704 25.3 61.704 25.3 61.704 25.3 61.704 25.3 solid black
+edge B_8_9 B_9_9 4 61.204 24.8 61.204 24.8 61.204 24.8 61.204 24.8 solid black
+edge B_8_10 B_8_11 4 62.704 25.3 62.704 25.3 62.704 25.3 62.704 25.3 solid black
+edge B_8_10 B_9_10 4 62.204 24.8 62.204 24.8 62.204 24.8 62.204 24.8 solid black
+edge B_8_11 B_9_11 4 63.204 24.8 63.204 24.8 63.204 24.8 63.204 24.8 solid black
+edge B_9_0 B_9_1 4 52.704 24.3 52.704 24.3 52.704 24.3 52.704 24.3 solid black
+edge B_9_0 B_10_0 4 52.204 23.8 52.204 23.8 52.204 23.8 52.204 23.8 solid black
+edge B_9_1 B_9_2 4 53.704 24.3 53.704 24.3 53.704 24.3 53.704 24.3 solid black
+edge B_9_1 B_10_1 4 53.204 23.8 53.204 23.8 53.204 23.8 53.204 23.8 solid black
+edge B_9_2 B_9_3 4 54.704 24.3 54.704 24.3 54.704 24.3 54.704 24.3 solid black
+edge B_9_2 B_10_2 4 54.204 23.8 54.204 23.8 54.204 23.8 54.204 23.8 solid black
+edge B_9_3 B_9_4 4 55.704 24.3 55.704 24.3 55.704 24.3 55.704 24.3 solid black
+edge B_9_3 B_10_3 4 55.204 23.8 55.204 23.8 55.204 23.8 55.204 23.8 solid black
+edge B_9_4 B_9_5 4 56.704 24.3 56.704 24.3 56.704 24.3 56.704 24.3 solid black
+edge B_9_4 B_10_4 4 56.204 23.8 56.204 23.8 56.204 23.8 56.204 23.8 solid black
+edge B_9_5 B_9_6 4 57.704 24.3 57.704 24.3 57.704 24.3 57.704 24.3 solid black
+edge B_9_5 B_10_5 4 57.204 23.8 57.204 23.8 57.204 23.8 57.204 23.8 solid black
+edge B_9_6 B_9_7 4 58.704 24.3 58.704 24.3 58.704 24.3 58.704 24.3 solid black
+edge B_9_6 B_10_6 4 58.204 23.8 58.204 23.8 58.204 23.8 58.204 23.8 solid black
+edge B_9_7 B_9_8 4 59.704 24.3 59.704 24.3 59.704 24.3 59.704 24.3 solid black
+edge B_9_7 B_10_7 4 59.204 23.8 59.204 23.8 59.204 23.8 59.204 23.8 solid black
+edge B_9_8 B_9_9 4 60.704 24.3 60.704 24.3 60.704 24.3 60.704 24.3 solid black
+edge B_9_8 B_10_8 4 60.204 23.8 60.204 23.8 60.204 23.8 60.204 23.8 solid black
+edge B_9_9 B_9_10 4 61.704 24.3 61.704 24.3 61.704 24.3 61.704 24.3 solid black
+edge B_9_9 B_10_9 4 61.204 23.8 61.204 23.8 61.204 23.8 61.204 23.8 solid black
+edge B_9_10 B_9_11 4 62.704 24.3 62.704 24.3 62.704 24.3 62.704 24.3 solid black
+edge B_9_10 B_10_10 4 62.204 23.8 62.204 23.8 62.204 23.8 62.204 23.8 solid black
+edge B_9_11 B_10_11 4 63.204 23.8 63.204 23.8 63.204 23.8 63.204 23.8 solid black
+edge B_10_0 B_10_1 4 52.704 23.3 52.704 23.3 52.704 23.3 52.704 23.3 solid black
+edge B_10_0 B_11_0 4 52.204 22.8 52.204 22.8 52.204 22.8 52.204 22.8 solid black
+edge B_10_1 B_10_2 4 53.704 23.3 53.704 23.3 53.704 23.3 53.704 23.3 solid black
+edge B_10_1 B_11_1 4 53.204 22.8 53.204 22.8 53.204 22.8 53.204 22.8 solid black
+edge B_10_2 B_10_3 4 54.704 23.3 54.704 23.3 54.704 23.3 54.704 23.3 solid black
+edge B_10_2 B_11_2 4 54.204 22.8 54.204 22.8 54.204 22.8 54.204 22.8 solid black
+edge B_10_3 B_10_4 4 55.704 23.3 55.704 23.3 55.704 23.3 55.704 23.3 solid black
+edge B_10_3 B_11_3 4 55.204 22.8 55.204 22.8 55.204 22.8 55.204 22.8 solid black
+edge B_10_4 B_10_5 4 56.704 23.3 56.704 23.3 56.704 23.3 56.704 23.3 solid black
+edge B_10_4 B_11_4 4 56.204 22.8 56.204 22.8 56.204 22.8 56.204 22.8 solid black
+edge B_10_5 B_10_6 4 57.704 23.3 57.704 23.3 57.704 23.3 57.704 23.3 solid black
+edge B_10_5 B_11_5 4 57.204 22.8 57.204 22.8 57.204 22.8 57.204 22.8 solid black
+edge B_10_6 B_10_7 4 58.704 23.3 58.704 23.3 58.704 23.3 58.704 23.3 solid black
+edge B_10_6 B_11_6 4 58.204 22.8 58.204 22.8 58.204 22.8 58.204 22.8 solid black
+edge B_10_7 B_10_8 4 59.704 23.3 59.704 23.3 59.704 23.3 59.704 23.3 solid black
+edge B_10_7 B_11_7 4 59.204 22.8 59.204 22.8 59.204 22.8 59.204 22.8 solid black
+edge B_10_8 B_10_9 4 60.704 23.3 60.704 23.3 60.704 23.3 60.704 23.3 solid black
+edge B_10_8 B_11_8 4 60.204 22.8 60.204 22.8 60.204 22.8 60.204 22.8 solid black
+edge B_10_9 B_10_10 4 61.704 23.3 61.704 23.3 61.704 23.3 61.704 23.3 solid black
+edge B_10_9 B_11_9 4 61.204 22.8 61.204 22.8 61.204 22.8 61.204 22.8 solid black
+edge B_10_10 B_10_11 4 62.704 23.3 62.704 23.3 62.704 23.3 62.704 23.3 solid black
+edge B_10_10 B_11_10 4 62.204 22.8 62.204 22.8 62.204 22.8 62.204 22.8 solid black
+edge B_10_11 B_11_11 4 63.204 22.8 63.204 22.8 63.204 22.8 63.204 22.8 solid black
+edge B_11_0 B_11_1 4 52.704 22.3 52.704 22.3 52.704 22.3 52.704 22.3 solid black
+edge B_11_1 B_11_2 4 53.704 22.3 53.704 22.3 53.704 22.3 53.704 22.3 solid black
+edge B_11_2 B_11_3 4 54.704 22.3 54.704 22.3 54.704 22.3 54.704 22.3 solid black
+edge B_11_3 B_11_4 4 55.704 22.3 55.704 22.3 55.704 22.3 55.704 22.3 solid black
+edge B_11_4 B_11_5 4 56.704 22.3 56.704 22.3 56.704 22.3 56.704 22.3 solid black
+edge B_11_5 B_11_6 4 57.704 22.3 57.704 22.3 57.704 22.3 57.704 22.3 solid black
+edge B_11_6 B_11_7 4 58.704 22.3 58.704 22.3 58.704 22.3 58.704 22.3 solid black
+edge B_11_7 B_11_8 4 59.704 22.3 59.704 22.3 59.704 22.3 59.704 22.3 solid black
+edge B_11_8 B_11_9 4 60.704 22.3 60.704 22.3 60.704 22.3 60.704 22.3 solid black
+edge B_11_9 B_11_10 4 61.704 22.3 61.704 22.3 61.704 22.3 61.704 22.3 solid black
+edge B_11_10 B_11_11 4 62.704 22.3 62.704 22.3 62.704 22.3 62.704 22.3 solid black
+edge D_0_0 D_0_1 4 28.704 21.3 28.704 21.3 28.704 21.3 28.704 21.3 solid black
+edge D_0_0 D_1_0 4 28.204 20.8 28.204 20.8 28.204 20.8 28.204 20.8 solid black
+edge D_0_1 D_0_2 4 29.704 21.3 29.704 21.3 29.704 21.3 29.704 21.3 solid black
+edge D_0_1 D_1_1 4 29.204 20.8 29.204 20.8 29.204 20.8 29.204 20.8 solid black
+edge D_1_0 D_1_1 4 28.704 20.3 28.704 20.3 28.704 20.3 28.704 20.3 solid black
+edge D_1_0 D_2_0 4 28.204 19.8 28.204 19.8 28.204 19.8 28.204 19.8 solid black
+edge D_0_2 D_0_3 4 30.704 21.3 30.704 21.3 30.704 21.3 30.704 21.3 solid black
+edge D_0_2 D_1_2 4 30.204 20.8 30.204 20.8 30.204 20.8 30.204 20.8 solid black
+edge D_1_1 D_1_2 4 29.704 20.3 29.704 20.3 29.704 20.3 29.704 20.3 solid black
+edge D_1_1 D_2_1 4 29.204 19.8 29.204 19.8 29.204 19.8 29.204 19.8 solid black
+edge D_0_3 D_0_4 4 31.704 21.3 31.704 21.3 31.704 21.3 31.704 21.3 solid black
+edge D_0_3 D_1_3 4 31.204 20.8 31.204 20.8 31.204 20.8 31.204 20.8 solid black
+edge D_1_2 D_1_3 4 30.704 20.3 30.704 20.3 30.704 20.3 30.704 20.3 solid black
+edge D_1_2 D_2_2 4 30.204 19.8 30.204 19.8 30.204 19.8 30.204 19.8 solid black
+edge D_0_4 D_0_5 4 32.704 21.3 32.704 21.3 32.704 21.3 32.704 21.3 solid black
+edge D_0_4 D_1_4 4 32.204 20.8 32.204 20.8 32.204 20.8 32.204 20.8 solid black
+edge D_1_3 D_1_4 4 31.704 20.3 31.704 20.3 31.704 20.3 31.704 20.3 solid black
+edge D_1_3 D_2_3 4 31.204 19.8 31.204 19.8 31.204 19.8 31.204 19.8 solid black
+edge D_0_5 D_0_6 4 33.704 21.3 33.704 21.3 33.704 21.3 33.704 21.3 solid black
+edge D_0_5 D_1_5 4 33.204 20.8 33.204 20.8 33.204 20.8 33.204 20.8 solid black
+edge D_1_4 D_1_5 4 32.704 20.3 32.704 20.3 32.704 20.3 32.704 20.3 solid black
+edge D_1_4 D_2_4 4 32.204 19.8 32.204 19.8 32.204 19.8 32.204 19.8 solid black
+edge D_0_6 D_0_7 4 34.704 21.3 34.704 21.3 34.704 21.3 34.704 21.3 solid black
+edge D_0_6 D_1_6 4 34.204 20.8 34.204 20.8 34.204 20.8 34.204 20.8 solid black
+edge D_1_5 D_1_6 4 33.704 20.3 33.704 20.3 33.704 20.3 33.704 20.3 solid black
+edge D_1_5 D_2_5 4 33.204 19.8 33.204 19.8 33.204 19.8 33.204 19.8 solid black
+edge D_0_7 D_0_8 4 35.704 21.3 35.704 21.3 35.704 21.3 35.704 21.3 solid black
+edge D_0_7 D_1_7 4 35.204 20.8 35.204 20.8 35.204 20.8 35.204 20.8 solid black
+edge D_1_6 D_1_7 4 34.704 20.3 34.704 20.3 34.704 20.3 34.704 20.3 solid black
+edge D_1_6 D_2_6 4 34.204 19.8 34.204 19.8 34.204 19.8 34.204 19.8 solid black
+edge D_0_8 D_0_9 4 36.704 21.3 36.704 21.3 36.704 21.3 36.704 21.3 solid black
+edge D_0_8 D_1_8 4 36.204 20.8 36.204 20.8 36.204 20.8 36.204 20.8 solid black
+edge D_1_7 D_1_8 4 35.704 20.3 35.704 20.3 35.704 20.3 35.704 20.3 solid black
+edge D_1_7 D_2_7 4 35.204 19.8 35.204 19.8 35.204 19.8 35.204 19.8 solid black
+edge D_0_9 D_0_10 4 37.704 21.3 37.704 21.3 37.704 21.3 37.704 21.3 solid black
+edge D_0_9 D_1_9 4 37.204 20.8 37.204 20.8 37.204 20.8 37.204 20.8 solid black
+edge D_1_8 D_1_9 4 36.704 20.3 36.704 20.3 36.704 20.3 36.704 20.3 solid black
+edge D_1_8 D_2_8 4 36.204 19.8 36.204 19.8 36.204 19.8 36.204 19.8 solid black
+edge D_0_10 D_0_11 4 38.704 21.3 38.704 21.3 38.704 21.3 38.704 21.3 solid black
+edge D_0_10 D_1_10 4 38.204 20.8 38.204 20.8 38.204 20.8 38.204 20.8 solid black
+edge D_1_9 D_1_10 4 37.704 20.3 37.704 20.3 37.704 20.3 37.704 20.3 solid black
+edge D_1_9 D_2_9 4 37.204 19.8 37.204 19.8 37.204 19.8 37.204 19.8 solid black
+edge D_0_11 D_1_11 4 39.204 20.8 39.204 20.8 39.204 20.8 39.204 20.8 solid black
+edge D_1_10 D_1_11 4 38.704 20.3 38.704 20.3 38.704 20.3 38.704 20.3 solid black
+edge D_1_10 D_2_10 4 38.204 19.8 38.204 19.8 38.204 19.8 38.204 19.8 solid black
+edge D_1_11 D_2_11 4 39.204 19.8 39.204 19.8 39.204 19.8 39.204 19.8 solid black
+edge D_2_0 D_2_1 4 28.704 19.3 28.704 19.3 28.704 19.3 28.704 19.3 solid black
+edge D_2_0 D_3_0 4 28.204 18.8 28.204 18.8 28.204 18.8 28.204 18.8 solid black
+edge D_2_1 D_2_2 4 29.704 19.3 29.704 19.3 29.704 19.3 29.704 19.3 solid black
+edge D_2_1 D_3_1 4 29.204 18.8 29.204 18.8 29.204 18.8 29.204 18.8 solid black
+edge D_2_2 D_2_3 4 30.704 19.3 30.704 19.3 30.704 19.3 30.704 19.3 solid black
+edge D_2_2 D_3_2 4 30.204 18.8 30.204 18.8 30.204 18.8 30.204 18.8 solid black
+edge D_2_3 D_2_4 4 31.704 19.3 31.704 19.3 31.704 19.3 31.704 19.3 solid black
+edge D_2_3 D_3_3 4 31.204 18.8 31.204 18.8 31.204 18.8 31.204 18.8 solid black
+edge D_2_4 D_2_5 4 32.704 19.3 32.704 19.3 32.704 19.3 32.704 19.3 solid black
+edge D_2_4 D_3_4 4 32.204 18.8 32.204 18.8 32.204 18.8 32.204 18.8 solid black
+edge D_2_5 D_2_6 4 33.704 19.3 33.704 19.3 33.704 19.3 33.704 19.3 solid black
+edge D_2_5 D_3_5 4 33.204 18.8 33.204 18.8 33.204 18.8 33.204 18.8 solid black
+edge D_2_6 D_2_7 4 34.704 19.3 34.704 19.3 34.704 19.3 34.704 19.3 solid black
+edge D_2_6 D_3_6 4 34.204 18.8 34.204 18.8 34.204 18.8 34.204 18.8 solid black
+edge D_2_7 D_2_8 4 35.704 19.3 35.704 19.3 35.704 19.3 35.704 19.3 solid black
+edge D_2_7 D_3_7 4 35.204 18.8 35.204 18.8 35.204 18.8 35.204 18.8 solid black
+edge D_2_8 D_2_9 4 36.704 19.3 36.704 19.3 36.704 19.3 36.704 19.3 solid black
+edge D_2_8 D_3_8 4 36.204 18.8 36.204 18.8 36.204 18.8 36.204 18.8 solid black
+edge D_2_9 D_2_10 4 37.704 19.3 37.704 19.3 37.704 19.3 37.704 19.3 solid black
+edge D_2_9 D_3_9 4 37.204 18.8 37.204 18.8 37.204 18.8 37.204 18.8 solid black
+edge D_2_10 D_2_11 4 38.704 19.3 38.704 19.3 38.704 19.3 38.704 19.3 solid black
+edge D_2_10 D_3_10 4 38.204 18.8 38.204 18.8 38.204 18.8 38.204 18.8 solid black
+edge D_2_11 D_3_11 4 39.204 18.8 39.204 18.8 39.204 18.8 39.204 18.8 solid black
+edge D_3_0 D_3_1 4 28.704 18.3 28.704 18.3 28.704 18.3 28.704 18.3 solid black
+edge D_3_0 D_4_0 4 28.204 17.8 28.204 17.8 28.204 17.8 28.204 17.8 solid black
+edge D_3_1 D_3_2 4 29.704 18.3 29.704 18.3 29.704 18.3 29.704 18.3 solid black
+edge D_3_1 D_4_1 4 29.204 17.8 29.204 17.8 29.204 17.8 29.204 17.8 solid black
+edge D_3_2 D_3_3 4 30.704 18.3 30.704 18.3 30.704 18.3 30.704 18.3 solid black
+edge D_3_2 D_4_2 4 30.204 17.8 30.204 17.8 30.204 17.8 30.204 17.8 solid black
+edge D_3_3 D_3_4 4 31.704 18.3 31.704 18.3 31.704 18.3 31.704 18.3 solid black
+edge D_3_3 D_4_3 4 31.204 17.8 31.204 17.8 31.204 17.8 31.204 17.8 solid black
+edge D_3_4 D_3_5 4 32.704 18.3 32.704 18.3 32.704 18.3 32.704 18.3 solid black
+edge D_3_4 D_4_4 4 32.204 17.8 32.204 17.8 32.204 17.8 32.204 17.8 solid black
+edge D_3_5 D_3_6 4 33.704 18.3 33.704 18.3 33.704 18.3 33.704 18.3 solid black
+edge D_3_5 D_4_5 4 33.204 17.8 33.204 17.8 33.204 17.8 33.204 17.8 solid black
+edge D_3_6 D_3_7 4 34.704 18.3 34.704 18.3 34.704 18.3 34.704 18.3 solid black
+edge D_3_6 D_4_6 4 34.204 17.8 34.204 17.8 34.204 17.8 34.204 17.8 solid black
+edge D_3_7 D_3_8 4 35.704 18.3 35.704 18.3 35.704 18.3 35.704 18.3 solid black
+edge D_3_7 D_4_7 4 35.204 17.8 35.204 17.8 35.204 17.8 35.204 17.8 solid black
+edge D_3_8 D_3_9 4 36.704 18.3 36.704 18.3 36.704 18.3 36.704 18.3 solid black
+edge D_3_8 D_4_8 4 36.204 17.8 36.204 17.8 36.204 17.8 36.204 17.8 solid black
+edge D_3_9 D_3_10 4 37.704 18.3 37.704 18.3 37.704 18.3 37.704 18.3 solid black
+edge D_3_9 D_4_9 4 37.204 17.8 37.204 17.8 37.204 17.8 37.204 17.8 solid black
+edge D_3_10 D_3_11 4 38.704 18.3 38.704 18.3 38.704 18.3 38.704 18.3 solid black
+edge D_3_10 D_4_10 4 38.204 17.8 38.204 17.8 38.204 17.8 38.204 17.8 solid black
+edge D_3_11 D_4_11 4 39.204 17.8 39.204 17.8 39.204 17.8 39.204 17.8 solid black
+edge D_4_0 D_4_1 4 28.704 17.3 28.704 17.3 28.704 17.3 28.704 17.3 solid black
+edge D_4_0 D_5_0 4 28.204 16.8 28.204 16.8 28.204 16.8 28.204 16.8 solid black
+edge D_4_1 D_4_2 4 29.704 17.3 29.704 17.3 29.704 17.3 29.704 17.3 solid black
+edge D_4_1 D_5_1 4 29.204 16.8 29.204 16.8 29.204 16.8 29.204 16.8 solid black
+edge D_4_2 D_4_3 4 30.704 17.3 30.704 17.3 30.704 17.3 30.704 17.3 solid black
+edge D_4_2 D_5_2 4 30.204 16.8 30.204 16.8 30.204 16.8 30.204 16.8 solid black
+edge D_4_3 D_4_4 4 31.704 17.3 31.704 17.3 31.704 17.3 31.704 17.3 solid black
+edge D_4_3 D_5_3 4 31.204 16.8 31.204 16.8 31.204 16.8 31.204 16.8 solid black
+edge D_4_4 D_4_5 4 32.704 17.3 32.704 17.3 32.704 17.3 32.704 17.3 solid black
+edge D_4_4 D_5_4 4 32.204 16.8 32.204 16.8 32.204 16.8 32.204 16.8 solid black
+edge D_4_5 D_4_6 4 33.704 17.3 33.704 17.3 33.704 17.3 33.704 17.3 solid black
+edge D_4_5 D_5_5 4 33.204 16.8 33.204 16.8 33.204 16.8 33.204 16.8 solid black
+edge D_4_6 D_4_7 4 34.704 17.3 34.704 17.3 34.704 17.3 34.704 17.3 solid black
+edge D_4_6 D_5_6 4 34.204 16.8 34.204 16.8 34.204 16.8 34.204 16.8 solid black
+edge D_4_7 D_4_8 4 35.704 17.3 35.704 17.3 35.704 17.3 35.704 17.3 solid black
+edge D_4_7 D_5_7 4 35.204 16.8 35.204 16.8 35.204 16.8 35.204 16.8 solid black
+edge D_4_8 D_4_9 4 36.704 17.3 36.704 17.3 36.704 17.3 36.704 17.3 solid black
+edge D_4_8 D_5_8 4 36.204 16.8 36.204 16.8 36.204 16.8 36.204 16.8 solid black
+edge D_4_9 D_4_10 4 37.704 17.3 37.704 17.3 37.704 17.3 37.704 17.3 solid black
+edge D_4_9 D_5_9 4 37.204 16.8 37.204 16.8 37.204 16.8 37.204 16.8 solid black
+edge D_4_10 D_4_11 4 38.704 17.3 38.704 17.3 38.704 17.3 38.704 17.3 solid black
+edge D_4_10 D_5_10 4 38.204 16.8 38.204 16.8 38.204 16.8 38.204 16.8 solid black
+edge D_4_11 D_5_11 4 39.204 16.8 39.204 16.8 39.204 16.8 39.204 16.8 solid black
+edge D_5_0 D_5_1 4 28.704 16.3 28.704 16.3 28.704 16.3 28.704 16.3 solid black
+edge D_5_0 D_6_0 4 28.204 15.8 28.204 15.8 28.204 15.8 28.204 15.8 solid black
+edge D_5_1 D_5_2 4 29.704 16.3 29.704 16.3 29.704 16.3 29.704 16.3 solid black
+edge D_5_1 D_6_1 4 29.204 15.8 29.204 15.8 29.204 15.8 29.204 15.8 solid black
+edge D_5_2 D_5_3 4 30.704 16.3 30.704 16.3 30.704 16.3 30.704 16.3 solid black
+edge D_5_2 D_6_2 4 30.204 15.8 30.204 15.8 30.204 15.8 30.204 15.8 solid black
+edge D_5_3 D_5_4 4 31.704 16.3 31.704 16.3 31.704 16.3 31.704 16.3 solid black
+edge D_5_3 D_6_3 4 31.204 15.8 31.204 15.8 31.204 15.8 31.204 15.8 solid black
+edge D_5_4 D_5_5 4 32.704 16.3 32.704 16.3 32.704 16.3 32.704 16.3 solid black
+edge D_5_4 D_6_4 4 32.204 15.8 32.204 15.8 32.204 15.8 32.204 15.8 solid black
+edge D_5_5 D_5_6 4 33.704 16.3 33.704 16.3 33.704 16.3 33.704 16.3 solid black
+edge D_5_5 D_6_5 4 33.204 15.8 33.204 15.8 33.204 15.8 33.204 15.8 solid black
+edge D_5_6 D_5_7 4 34.704 16.3 34.704 16.3 34.704 16.3 34.704 16.3 solid black
+edge D_5_6 D_6_6 4 34.204 15.8 34.204 15.8 34.204 15.8 34.204 15.8 solid black
+edge D_5_7 D_5_8 4 35.704 16.3 35.704 16.3 35.704 16.3 35.704 16.3 solid black
+edge D_5_7 D_6_7 4 35.204 15.8 35.204 15.8 35.204 15.8 35.204 15.8 solid black
+edge D_5_8 D_5_9 4 36.704 16.3 36.704 16.3 36.704 16.3 36.704 16.3 solid black
+edge D_5_8 D_6_8 4 36.204 15.8 36.204 15.8 36.204 15.8 36.204 15.8 solid black
+edge D_5_9 D_5_10 4 37.704 16.3 37.704 16.3 37.704 16.3 37.704 16.3 solid black
+edge D_5_9 D_6_9 4 37.204 15.8 37.204 15.8 37.204 15.8 37.204 15.8 solid black
+edge D_5_10 D_5_11 4 38.704 16.3 38.704 16.3 38.704 16.3 38.704 16.3 solid black
+edge D_5_10 D_6_10 4 38.204 15.8 38.204 15.8 38.204 15.8 38.204 15.8 solid black
+edge D_5_11 D_6_11 4 39.204 15.8 39.204 15.8 39.204 15.8 39.204 15.8 solid black
+edge D_6_0 D_6_1 4 28.704 15.3 28.704 15.3 28.704 15.3 28.704 15.3 solid black
+edge D_6_0 D_7_0 4 28.204 14.8 28.204 14.8 28.204 14.8 28.204 14.8 solid black
+edge D_6_1 D_6_2 4 29.704 15.3 29.704 15.3 29.704 15.3 29.704 15.3 solid black
+edge D_6_1 D_7_1 4 29.204 14.8 29.204 14.8 29.204 14.8 29.204 14.8 solid black
+edge D_6_2 D_6_3 4 30.704 15.3 30.704 15.3 30.704 15.3 30.704 15.3 solid black
+edge D_6_2 D_7_2 4 30.204 14.8 30.204 14.8 30.204 14.8 30.204 14.8 solid black
+edge D_6_3 D_6_4 4 31.704 15.3 31.704 15.3 31.704 15.3 31.704 15.3 solid black
+edge D_6_3 D_7_3 4 31.204 14.8 31.204 14.8 31.204 14.8 31.204 14.8 solid black
+edge D_6_4 D_6_5 4 32.704 15.3 32.704 15.3 32.704 15.3 32.704 15.3 solid black
+edge D_6_4 D_7_4 4 32.204 14.8 32.204 14.8 32.204 14.8 32.204 14.8 solid black
+edge D_6_5 D_6_6 4 33.704 15.3 33.704 15.3 33.704 15.3 33.704 15.3 solid black
+edge D_6_5 D_7_5 4 33.204 14.8 33.204 14.8 33.204 14.8 33.204 14.8 solid black
+edge D_6_6 D_6_7 4 34.704 15.3 34.704 15.3 34.704 15.3 34.704 15.3 solid black
+edge D_6_6 D_7_6 4 34.204 14.8 34.204 14.8 34.204 14.8 34.204 14.8 solid black
+edge D_6_7 D_6_8 4 35.704 15.3 35.704 15.3 35.704 15.3 35.704 15.3 solid black
+edge D_6_7 D_7_7 4 35.204 14.8 35.204 14.8 35.204 14.8 35.204 14.8 solid black
+edge D_6_8 D_6_9 4 36.704 15.3 36.704 15.3 36.704 15.3 36.704 15.3 solid black
+edge D_6_8 D_7_8 4 36.204 14.8 36.204 14.8 36.204 14.8 36.204 14.8 solid black
+edge D_6_9 D_6_10 4 37.704 15.3 37.704 15.3 37.704 15.3 37.704 15.3 solid black
+edge D_6_9 D_7_9 4 37.204 14.8 37.204 14.8 37.204 14.8 37.204 14.8 solid black
+edge D_6_10 D_6_11 4 38.704 15.3 38.704 15.3 38.704 15.3 38.704 15.3 solid black
+edge D_6_10 D_7_10 4 38.204 14.8 38.204 14.8 38.204 14.8 38.204 14.8 solid black
+edge D_6_11 D_7_11 4 39.204 14.8 39.204 14.8 39.204 14.8 39.204 14.8 solid black
+edge D_7_0 D_7_1 4 28.704 14.3 28.704 14.3 28.704 14.3 28.704 14.3 solid black
+edge D_7_0 D_8_0 4 28.204 13.8 28.204 13.8 28.204 13.8 28.204 13.8 solid black
+edge D_7_1 D_7_2 4 29.704 14.3 29.704 14.3 29.704 14.3 29.704 14.3 solid black
+edge D_7_1 D_8_1 4 29.204 13.8 29.204 13.8 29.204 13.8 29.204 13.8 solid black
+edge D_7_2 D_7_3 4 30.704 14.3 30.704 14.3 30.704 14.3 30.704 14.3 solid black
+edge D_7_2 D_8_2 4 30.204 13.8 30.204 13.8 30.204 13.8 30.204 13.8 solid black
+edge D_7_3 D_7_4 4 31.704 14.3 31.704 14.3 31.704 14.3 31.704 14.3 solid black
+edge D_7_3 D_8_3 4 31.204 13.8 31.204 13.8 31.204 13.8 31.204 13.8 solid black
+edge D_7_4 D_7_5 4 32.704 14.3 32.704 14.3 32.704 14.3 32.704 14.3 solid black
+edge D_7_4 D_8_4 4 32.204 13.8 32.204 13.8 32.204 13.8 32.204 13.8 solid black
+edge D_7_5 D_7_6 4 33.704 14.3 33.704 14.3 33.704 14.3 33.704 14.3 solid black
+edge D_7_5 D_8_5 4 33.204 13.8 33.204 13.8 33.204 13.8 33.204 13.8 solid black
+edge D_7_6 D_7_7 4 34.704 14.3 34.704 14.3 34.704 14.3 34.704 14.3 solid black
+edge D_7_6 D_8_6 4 34.204 13.8 34.204 13.8 34.204 13.8 34.204 13.8 solid black
+edge D_7_7 D_7_8 4 35.704 14.3 35.704 14.3 35.704 14.3 35.704 14.3 solid black
+edge D_7_7 D_8_7 4 35.204 13.8 35.204 13.8 35.204 13.8 35.204 13.8 solid black
+edge D_7_8 D_7_9 4 36.704 14.3 36.704 14.3 36.704 14.3 36.704 14.3 solid black
+edge D_7_8 D_8_8 4 36.204 13.8 36.204 13.8 36.204 13.8 36.204 13.8 solid black
+edge D_7_9 D_7_10 4 37.704 14.3 37.704 14.3 37.704 14.3 37.704 14.3 solid black
+edge D_7_9 D_8_9 4 37.204 13.8 37.204 13.8 37.204 13.8 37.204 13.8 solid black
+edge D_7_10 D_7_11 4 38.704 14.3 38.704 14.3 38.704 14.3 38.704 14.3 solid black
+edge D_7_10 D_8_10 4 38.204 13.8 38.204 13.8 38.204 13.8 38.204 13.8 solid black
+edge D_7_11 D_8_11 4 39.204 13.8 39.204 13.8 39.204 13.8 39.204 13.8 solid black
+edge D_8_0 D_8_1 4 28.704 13.3 28.704 13.3 28.704 13.3 28.704 13.3 solid black
+edge D_8_0 D_9_0 4 28.204 12.8 28.204 12.8 28.204 12.8 28.204 12.8 solid black
+edge D_8_1 D_8_2 4 29.704 13.3 29.704 13.3 29.704 13.3 29.704 13.3 solid black
+edge D_8_1 D_9_1 4 29.204 12.8 29.204 12.8 29.204 12.8 29.204 12.8 solid black
+edge D_8_2 D_8_3 4 30.704 13.3 30.704 13.3 30.704 13.3 30.704 13.3 solid black
+edge D_8_2 D_9_2 4 30.204 12.8 30.204 12.8 30.204 12.8 30.204 12.8 solid black
+edge D_8_3 D_8_4 4 31.704 13.3 31.704 13.3 31.704 13.3 31.704 13.3 solid black
+edge D_8_3 D_9_3 4 31.204 12.8 31.204 12.8 31.204 12.8 31.204 12.8 solid black
+edge D_8_4 D_8_5 4 32.704 13.3 32.704 13.3 32.704 13.3 32.704 13.3 solid black
+edge D_8_4 D_9_4 4 32.204 12.8 32.204 12.8 32.204 12.8 32.204 12.8 solid black
+edge D_8_5 D_8_6 4 33.704 13.3 33.704 13.3 33.704 13.3 33.704 13.3 solid black
+edge D_8_5 D_9_5 4 33.204 12.8 33.204 12.8 33.204 12.8 33.204 12.8 solid black
+edge D_8_6 D_8_7 4 34.704 13.3 34.704 13.3 34.704 13.3 34.704 13.3 solid black
+edge D_8_6 D_9_6 4 34.204 12.8 34.204 12.8 34.204 12.8 34.204 12.8 solid black
+edge D_8_7 D_8_8 4 35.704 13.3 35.704 13.3 35.704 13.3 35.704 13.3 solid black
+edge D_8_7 D_9_7 4 35.204 12.8 35.204 12.8 35.204 12.8 35.204 12.8 solid black
+edge D_8_8 D_8_9 4 36.704 13.3 36.704 13.3 36.704 13.3 36.704 13.3 solid black
+edge D_8_8 D_9_8 4 36.204 12.8 36.204 12.8 36.204 12.8 36.204 12.8 solid black
+edge D_8_9 D_8_10 4 37.704 13.3 37.704 13.3 37.704 13.3 37.704 13.3 solid black
+edge D_8_9 D_9_9 4 37.204 12.8 37.204 12.8 37.204 12.8 37.204 12.8 solid black
+edge D_8_10 D_8_11 4 38.704 13.3 38.704 13.3 38.704 13.3 38.704 13.3 solid black
+edge D_8_10 D_9_10 4 38.204 12.8 38.204 12.8 38.204 12.8 38.204 12.8 solid black
+edge D_8_11 D_9_11 4 39.204 12.8 39.204 12.8 39.204 12.8 39.204 12.8 solid black
+edge D_9_0 D_9_1 4 28.704 12.3 28.704 12.3 28.704 12.3 28.704 12.3 solid black
+edge D_9_0 D_10_0 4 28.204 11.8 28.204 11.8 28.204 11.8 28.204 11.8 solid black
+edge D_9_1 D_9_2 4 29.704 12.3 29.704 12.3 29.704 12.3 29.704 12.3 solid black
+edge D_9_1 D_10_1 4 29.204 11.8 29.204 11.8 29.204 11.8 29.204 11.8 solid black
+edge D_9_2 D_9_3 4 30.704 12.3 30.704 12.3 30.704 12.3 30.704 12.3 solid black
+edge D_9_2 D_10_2 4 30.204 11.8 30.204 11.8 30.204 11.8 30.204 11.8 solid black
+edge D_9_3 D_9_4 4 31.704 12.3 31.704 12.3 31.704 12.3 31.704 12.3 solid black
+edge D_9_3 D_10_3 4 31.204 11.8 31.204 11.8 31.204 11.8 31.204 11.8 solid black
+edge D_9_4 D_9_5 4 32.704 12.3 32.704 12.3 32.704 12.3 32.704 12.3 solid black
+edge D_9_4 D_10_4 4 32.204 11.8 32.204 11.8 32.204 11.8 32.204 11.8 solid black
+edge D_9_5 D_9_6 4 33.704 12.3 33.704 12.3 33.704 12.3 33.704 12.3 solid black
+edge D_9_5 D_10_5 4 33.204 11.8 33.204 11.8 33.204 11.8 33.204 11.8 solid black
+edge D_9_6 D_9_7 4 34.704 12.3 34.704 12.3 34.704 12.3 34.704 12.3 solid black
+edge D_9_6 D_10_6 4 34.204 11.8 34.204 11.8 34.204 11.8 34.204 11.8 solid black
+edge D_9_7 D_9_8 4 35.704 12.3 35.704 12.3 35.704 12.3 35.704 12.3 solid black
+edge D_9_7 D_10_7 4 35.204 11.8 35.204 11.8 35.204 11.8 35.204 11.8 solid black
+edge D_9_8 D_9_9 4 36.704 12.3 36.704 12.3 36.704 12.3 36.704 12.3 solid black
+edge D_9_8 D_10_8 4 36.204 11.8 36.204 11.8 36.204 11.8 36.204 11.8 solid black
+edge D_9_9 D_9_10 4 37.704 12.3 37.704 12.3 37.704 12.3 37.704 12.3 solid black
+edge D_9_9 D_10_9 4 37.204 11.8 37.204 11.8 37.204 11.8 37.204 11.8 solid black
+edge D_9_10 D_9_11 4 38.704 12.3 38.704 12.3 38.704 12.3 38.704 12.3 solid black
+edge D_9_10 D_10_10 4 38.204 11.8 38.204 11.8 38.204 11.8 38.204 11.8 solid black
+edge D_9_11 D_10_11 4 39.204 11.8 39.204 11.8 39.204 11.8 39.204 11.8 solid black
+edge D_10_0 D_10_1 4 28.704 11.3 28.704 11.3 28.704 11.3 28.704 11.3 solid black
+edge D_10_0 D_11_0 4 28.204 10.8 28.204 10.8 28.204 10.8 28.204 10.8 solid black
+edge D_10_1 D_10_2 4 29.704 11.3 29.704 11.3 29.704 11.3 29.704 11.3 solid black
+edge D_10_1 D_11_1 4 29.204 10.8 29.204 10.8 29.204 10.8 29.204 10.8 solid black
+edge D_10_2 D_10_3 4 30.704 11.3 30.704 11.3 30.704 11.3 30.704 11.3 solid black
+edge D_10_2 D_11_2 4 30.204 10.8 30.204 10.8 30.204 10.8 30.204 10.8 solid black
+edge D_10_3 D_10_4 4 31.704 11.3 31.704 11.3 31.704 11.3 31.704 11.3 solid black
+edge D_10_3 D_11_3 4 31.204 10.8 31.204 10.8 31.204 10.8 31.204 10.8 solid black
+edge D_10_4 D_10_5 4 32.704 11.3 32.704 11.3 32.704 11.3 32.704 11.3 solid black
+edge D_10_4 D_11_4 4 32.204 10.8 32.204 10.8 32.204 10.8 32.204 10.8 solid black
+edge D_10_5 D_10_6 4 33.704 11.3 33.704 11.3 33.704 11.3 33.704 11.3 solid black
+edge D_10_5 D_11_5 4 33.204 10.8 33.204 10.8 33.204 10.8 33.204 10.8 solid black
+edge D_10_6 D_10_7 4 34.704 11.3 34.704 11.3 34.704 11.3 34.704 11.3 solid black
+edge D_10_6 D_11_6 4 34.204 10.8 34.204 10.8 34.204 10.8 34.204 10.8 solid black
+edge D_10_7 D_10_8 4 35.704 11.3 35.704 11.3 35.704 11.3 35.704 11.3 solid black
+edge D_10_7 D_11_7 4 35.204 10.8 35.204 10.8 35.204 10.8 35.204 10.8 solid black
+edge D_10_8 D_10_9 4 36.704 11.3 36.704 11.3 36.704 11.3 36.704 11.3 solid black
+edge D_10_8 D_11_8 4 36.204 10.8 36.204 10.8 36.204 10.8 36.204 10.8 solid black
+edge D_10_9 D_10_10 4 37.704 11.3 37.704 11.3 37.704 11.3 37.704 11.3 solid black
+edge D_10_9 D_11_9 4 37.204 10.8 37.204 10.8 37.204 10.8 37.204 10.8 solid black
+edge D_10_10 D_10_11 4 38.704 11.3 38.704 11.3 38.704 11.3 38.704 11.3 solid black
+edge D_10_10 D_11_10 4 38.204 10.8 38.204 10.8 38.204 10.8 38.204 10.8 solid black
+edge D_10_11 D_11_11 4 39.204 10.8 39.204 10.8 39.204 10.8 39.204 10.8 solid black
+edge D_11_0 D_11_1 4 28.704 10.3 28.704 10.3 28.704 10.3 28.704 10.3 solid black
+edge D_11_1 D_11_2 4 29.704 10.3 29.704 10.3 29.704 10.3 29.704 10.3 solid black
+edge D_11_2 D_11_3 4 30.704 10.3 30.704 10.3 30.704 10.3 30.704 10.3 solid black
+edge D_11_3 D_11_4 4 31.704 10.3 31.704 10.3 31.704 10.3 31.704 10.3 solid black
+edge D_11_4 D_11_5 4 32.704 10.3 32.704 10.3 32.704 10.3 32.704 10.3 solid black
+edge D_11_5 D_11_6 4 33.704 10.3 33.704 10.3 33.704 10.3 33.704 10.3 solid black
+edge D_11_6 D_11_7 4 34.704 10.3 34.704 10.3 34.704 10.3 34.704 10.3 solid black
+edge D_11_7 D_11_8 4 35.704 10.3 35.704 10.3 35.704 10.3 35.704 10.3 solid black
+edge D_11_8 D_11_9 4 36.704 10.3 36.704 10.3 36.704 10.3 36.704 10.3 solid black
+edge D_11_9 D_11_10 4 37.704 10.3 37.704 10.3 37.704 10.3 37.704 10.3 solid black
+edge D_11_10 D_11_11 4 38.704 10.3 38.704 10.3 38.704 10.3 38.704 10.3 solid black
+stop

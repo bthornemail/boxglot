@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>AEIOU Y-CUBE — Y-Combinator Fixed-Point & Poïesis Complexity Instrument</title>
+    <title>AEIOU Y-CUBE — {0|1} Strobe, (n%4)/2 Phase Lock & Y-Combinator Instrument</title>
     <style>
         body {
             margin: 0;
@@ -18,11 +18,11 @@
             top: 12px;
             left: 12px;
             z-index: 10;
-            background: rgba(13, 17, 23, 0.93);
+            background: rgba(13, 17, 23, 0.94);
             border: 1px solid #30363d;
             border-radius: 6px;
             padding: 12px 14px;
-            max-width: 550px;
+            max-width: 575px;
             font-size: 12px;
             line-height: 1.5;
         }
@@ -40,6 +40,11 @@
 
         .ycomb {
             color: #79c0ff;
+            font-weight: bold;
+        }
+
+        .strobe {
+            color: #ff7b72;
             font-weight: bold;
         }
 
@@ -110,21 +115,53 @@
             color: #7ee787;
             margin-top: 2px;
         }
+
+        #pip-shell {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            z-index: 10;
+            width: 340px;
+            height: 260px;
+            background: rgba(13, 17, 23, 0.94);
+            border: 1px solid #ffd500;
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #pip-bar {
+            background: #161b22;
+            padding: 4px 8px;
+            font-size: 11px;
+            color: #ffd500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #30363d;
+        }
+
+        #pip-frame {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background: #0b0e14;
+        }
     </style>
 </head>
 
 <body>
     <div id="hud">
-        <h2>AEIOU Y-CUBE — Y = λf.(λx.f(x x))(λx.f(x x)) INSTRUMENT</h2>
-        <div>Y-Combinator Fixed Point: <span class="ycomb" id="ycomb-readout">Y(f) = f(Y(f)) | Depth=0 | f(((x))) ===
-                f(x)</span></div>
-        <div>Active ISO Cube: <span class="val" id="iso-readout">Series A (Inner 1.000 | Prime 23 | 100001681n)</span>
+        <h2>AEIOU Y-CUBE — {0|1} STROBE &amp; (n%4)/2 GIMBAL LOCK</h2>
+        <div>Strobe Frame: <span class="strobe" id="strobe-readout">{1}0000168100000000 → 168100000000 → 1681 →
+                11</span></div>
+        <div>Phase Gate (n%4)/2:<span class="ycomb" id="phase-readout">0 (LOW: /0-9/ @ 00001681n) | Quad=U_u(00)</span>
         </div>
-        <div>Coordinate Scale: <span class="val" id="scale-readout">Local 1681 + 0000n = 1681n | Prime
-                Delimiter=23</span></div>
+        <div>Y-Combinator Lock: <span class="val" id="ycomb-readout">f(((00,01,10,11))) === f(x) | Depth=0</span></div>
         <div>Active Glyph/Verb: <span class="val" id="verb-readout">𒁺 DU (U+1207A) + Ⲁ ALFA [700, 1220 Hz]</span></div>
-        <div>44.1kHz LRLR Sensor: <span class="val" id="sensor-readout">L=A R=0 (36=0) | Pan=0.000 | K16=0x001D</span>
-        </div>
+        <div>44.1kHz LRLR Line: <span class="val" id="sensor-readout">L=A R=0 (36=0) | 0.0° | Pan=0.000 |
+                K16=0x001D</span></div>
 
         <div class="syndrome-box">
             <div>
@@ -133,26 +170,36 @@
                 Cache: <span class="val" id="syn-memo">NEW (1)</span>
             </div>
             <div>
-                {Y | U} Gate: <span class="val" id="syn-polarity">U (Day / 0x81 Fixed Point)</span>
+                {Y | U} Gate: <span class="val" id="syn-polarity">U (Day / 0x81 Resolved Fixed Point)</span>
             </div>
             <div class="slot-grid" id="slot-grid"></div>
         </div>
 
         <div class="controls">
+            <button id="btn-strobe" onclick="fireStrobeHandshake()">⚡ Strobe {0|1} Handshake</button>
             <button id="btn-fold" class="active" onclick="setFoldMode('FOLDED')">Fold Inward (Box)</button>
             <button id="btn-unfold" onclick="setFoldMode('UNFOLDED')">Unfold Kite</button>
-            <button id="btn-yu" onclick="toggleYU()">Toggle {Y | U}: 0x81 Day</button>
-            <button onclick="runYCombinatorStep()">Apply Y(f) Fixed Point</button>
-            <button onclick="cycleISO()">Cycle Cube: A → C → B</button>
+            <button id="btn-yu" onclick="toggleYU()">Toggle {Y | U}: 0x81</button>
+            <button onclick="runYCombinatorStep()">Apply Y(f)</button>
         </div>
         <div class="controls">
-            <button onclick="stepVerb()">Vocalize Next Verb</button>
+            <button onclick="stepVerb()">Vocalize Verb</button>
+            <button onclick="cycleISO()">Cycle ISO: A → C → B</button>
             <button onclick="loadPresetSyndrome('german')">German ge-…-t</button>
             <button onclick="loadPresetSyndrome('masoretic')">Masoretic KTB</button>
-            <button onclick="stepLocalOffset(41)">Local +41n</button>
+            <button onclick="stepLocalOffset(1)">Step +1n</button>
             <button onclick="resetAll()">Reset</button>
         </div>
     </div>
+
+    <div id="pip-shell">
+        <div id="pip-bar">
+            <span id="pip-deg">PiP: circuit_cone.html | 0.0°</span>
+            <button style="padding:2px 6px;font-size:10px;" onclick="togglePipSize()">Expand/Shrink</button>
+        </div>
+        <iframe id="pip-frame" src="./circuit_cone.html" title="Modulus Indexer Cone PiP"></iframe>
+    </div>
+
 
     <script type="importmap">
 {
@@ -167,10 +214,10 @@
         import * as THREE from 'three';
         import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-        // --- 1. Pure Applicative Y-Combinator: Y = f => (x => f(v => x(x)(v)))(x => f(v => x(x)(v))) ---
+        // --- 1. Pure Applicative Y-Combinator ---
         const Y = (f) => ((x) => f((v) => x(x)(v)))((x) => f((v) => x(x)(v)));
 
-        // --- 2. AEIO{Y|U} / Y-CUBE LRLR Morphological Nonogram & Poïesis Memoizer ---
+        // --- 2. {0|1} Strobe & (n%4)/2 Phase-Locked Y-CUBE Memoizer ---
         class AeiouYCubeMemoizer {
             constructor() {
                 this.memo = new Map();
@@ -184,7 +231,32 @@
                 return (this.rotl16(p, 1) ^ this.rotl16(p, 3) ^ this.rotr16(p, 2) ^ 0x1d) & 0xffff;
             }
 
-            // Y-Combinator driven orbit reduction over K16 (period 8) + chiral projection f(((x))) = f(x)
+            // 5-tier Strobe Handshake: {0|1}0000168100000000 -> 168100000000 -> 1681 -> 11 -> f(((00,01,10,11)))=f(x)
+            runStrobeHandshake(strobeBit, stepN) {
+                const n = BigInt(stepN);
+                const prefixBit = strobeBit & 1;
+                const full17 = `${prefixBit}00001681` + (n % 100000000n).toString().padStart(8, '0');
+                const ring12 = 168100000000n + (n % 1681n) * 100000000n;
+                const mod4 = Number(n % 4n);
+                const halfGate = Math.floor(mod4 / 2);
+                const quadLabels = new Array('U_u(00)', 'U_k(01)', 'K_u(10)', 'K_k(11)');
+
+                const fCanon = (q) => (q === 1 ? 2 : q);
+                const tripleVerified = new Array(0, 1, 2, 3).every((q) => fCanon(fCanon(fCanon(q))) === fCanon(q));
+
+                return {
+                    prefixBit,
+                    full17,
+                    ring12: ring12.toString(),
+                    mod4,
+                    halfGate,
+                    quadLabel: quadLabels.at(mod4),
+                    activeRegister: halfGate === 0
+                        ? `LOW (00001681n | /0-9/ digit='${(n % 10n).toString()}')`
+                        : `HIGH (168100000000n | /A-Z/ char='${String.fromCharCode(65 + Number((n / 2n) % 26n))}')`,
+                    tripleVerified
+                };
+            }
             reduceFixedPoint(seed16, maxDepth = 8) {
                 let trace = new Array();
                 const orbitReducer = Y((self) => ({ state, step }) => {
@@ -200,8 +272,6 @@
             parseLRLR({ prefix = '', infix = '', lexeme = 'CUBE', circumfix = '', suffix = '' }, forceDayU = true) {
                 const cacheKey = `${prefix}|${infix}|${lexeme}|${circumfix}|${suffix}|${forceDayU ? 'U' : 'Y'}`;
                 const hit = this.memo.has(cacheKey);
-
-                const modeByte = forceDayU ? 0x81 : 0x80;
                 const polarity = forceDayU
                     ? 'U (Day / 0x81 Resolved Fixed Point)'
                     : 'Y (Eve / 0x80 Recursive Applicator)';
@@ -215,29 +285,21 @@
                 );
 
                 let hash16 = 0x1681;
-                for (const ch of cacheKey) {
-                    hash16 = this.K16(hash16 ^ ch.codePointAt(0));
-                }
-
+                for (const ch of cacheKey) hash16 = this.K16(hash16 ^ ch.codePointAt(0));
                 const yResult = this.reduceFixedPoint(hash16, forceDayU ? 8 : 4);
 
                 const parts = circumfix.split('…');
-                const cLeft = parts.at(0) || '';
-                const cRight = parts.at(1) || '';
-                const surfaceForm = `${prefix}${cLeft}${lexeme}${infix ? '[' + infix + ']' : ''}${cRight}${suffix}`;
+                const surfaceForm = `${prefix}${parts.at(0) || ''}${lexeme}${infix ? '[' + infix + ']' : ''}${parts.at(1) || ''}${suffix}`;
 
                 const record = {
-                    lexeme,
                     surfaceForm,
                     polarity,
-                    modeByte: '0x' + modeByte.toString(16).toUpperCase(),
                     nonceHex: '0x' + yResult.fixed.toString(16).toUpperCase().padStart(4, '0'),
                     yDepth: yResult.depth,
                     memoHit: hit,
                     memoSize: hit ? this.memo.size : this.memo.size + 1,
                     slots
                 };
-
                 if (!hit) this.memo.set(cacheKey, record);
                 return record;
             }
@@ -245,7 +307,7 @@
 
         const memoizer = new AeiouYCubeMemoizer();
 
-        // --- 3. 44.1 kHz StereoPannerNode + LRLR /[A-Z0-9]/ Base-36 Sensor ---
+        // --- 3. 44.1 kHz StereoPannerNode + Transparent /A-Z0-9/ Sensor ---
         class StereoSensorVocalizer {
             constructor() {
                 this.sampleRate = 44100;
@@ -255,12 +317,8 @@
                 this.alphabet36 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
                 this.blockB = new Array(0, 1, 3, 6, 9, 8, 6, 3);
                 this.formants = {
-                    'Ⲁ': new Array(700, 1220),
-                    'Ⲉ': new Array(530, 1840),
-                    'Ⲏ': new Array(530, 1840),
-                    'Ⲓ': new Array(270, 2290),
-                    'Ⲟ': new Array(570, 840),
-                    'Ⲩ': new Array(300, 870),
+                    'Ⲁ': new Array(700, 1220), 'Ⲉ': new Array(530, 1840), 'Ⲏ': new Array(530, 1840),
+                    'Ⲓ': new Array(270, 2290), 'Ⲟ': new Array(570, 840), 'Ⲩ': new Array(300, 870),
                     'Ⲱ': new Array(570, 840)
                 };
             }
@@ -275,27 +333,22 @@
                 }
                 if (this.ctx.state === 'suspended') this.ctx.resume();
             }
-
             senseLRLR(orbitBase = 10000168100000000n) {
                 const t = this.ctx ? this.ctx.currentTime : performance.now() / 1000;
                 const sampleIdx = BigInt(Math.floor(t * this.sampleRate));
                 const pos17 = orbitBase + sampleIdx;
-
                 const theta = ((t % 60) / 60) * Math.PI * 2;
                 const panVal = Math.sin(theta);
                 if (this.panner && this.ctx) {
                     this.panner.pan.setTargetAtTime(panVal, this.ctx.currentTime, 0.015);
                 }
-
                 const orbit = pos17 / 36n;
                 const offset = Number(pos17 % 36n);
                 const leftLetter = this.alphabet36.charAt(10 + Number(orbit % 26n));
                 const rightDigit = this.alphabet36.charAt(Number(pos17 % 10n));
                 const carrierSym = this.alphabet36.charAt(offset);
-
                 const word16 = ((leftLetter.charCodeAt(0) << 8) | rightDigit.charCodeAt(0)) & 0xffff;
                 const k16Delta = memoizer.K16(word16);
-
                 return {
                     pan: panVal.toFixed(3),
                     channelL: leftLetter,
@@ -304,13 +357,11 @@
                     k16Hex: '0x' + k16Delta.toString(16).toUpperCase().padStart(4, '0')
                 };
             }
-
             vocalizeVerb(copticVowel = 'Ⲁ', stepIdx = 0) {
                 this.init();
                 const now = this.ctx.currentTime;
                 const pair = this.formants[copticVowel] || new Array(700, 1220);
                 const weight = this.blockB.at(stepIdx % 8) || 1;
-
                 this.panner.pan.cancelScheduledValues(now);
                 this.panner.pan.setValueAtTime(-0.85, now);
                 this.panner.pan.linearRampToValueAtTime(0.85, now + 0.08);
@@ -331,7 +382,7 @@
             }
         }
         const sensor = new StereoSensorVocalizer();
-        // --- 4. Unicode 18.0 Script Tables for the 6 Faces ---
+        // --- 4. Unicode 18.0 Script Tables ---
         const VOWEL_KEYS = new Array('Ⲁ', 'Ⲉ', 'Ⲏ', 'Ⲓ', 'Ⲟ', 'Ⲩ', 'Ⲱ');
         const FACE_SCRIPTS = {
             Ff: {
@@ -384,21 +435,22 @@
             }
         };
         const ISO_TIERS = new Array(
-            { id: 'A', scale: 1.0, prime: 23, label: 'Series A (Inner 1.000 | Prime 23 | 100001681n)' },
-            { id: 'C', scale: Math.pow(2, 0.25), prime: 4567, label: 'Series C (Geom 1.189 | Prime 4567 | (168100000000n)³)' },
-            { id: 'B', scale: Math.SQRT2, prime: 89, label: 'Series B (Outer 1.414 | Prime 89 | (10000168100000000n)³)' }
+            { id: 'A', scale: 1.0, prime: 23 },
+            { id: 'C', scale: Math.pow(2, 0.25), prime: 4567 },
+            { id: 'B', scale: Math.SQRT2, prime: 89 }
         );
         let isoIdx = 0;
         let verbIdx = 2;
         let activeVowel = 'Ⲁ';
         let localOffset = 0n;
+        let strobeBit = 1; // {0|1} leading handshake bit
         let foldMode = 'FOLDED';
         let targetFold = 0;
         let isDayU = true;
         let yCycles = 0;
         let avatarPulse = 0;
         let currentMorph = { prefix: 'ver-', infix: 'ü', lexeme: 'CUBE', circumfix: 'ge-…-t', suffix: '-en' };
-        // --- 5. Three.js Scene, Celestial Sphere, Kite Cube & Inner Holographic Avatar ---
+        // --- 5. Three.js Scene, Celestial Sphere, Analemma & PiP Bus ---
         const renderer = new THREE.WebGLRenderer({ antialias: true });
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setPixelRatio(window.devicePixelRatio);
@@ -430,7 +482,40 @@
             ring.rotation.y = (m / 24) * Math.PI;
             celestialSphere.add(ring);
         }
+        // 3D Analemma Curve (0°..360°)
+        const analemmaPts = new Array();
+        for (let deg = 0; deg <= 360; deg += 3) {
+            const rad = (deg * Math.PI) / 180;
+            const lat = ((23.4 * Math.PI) / 180) * Math.sin(rad);
+            const lon = ((14.0 * Math.PI) / 180) * Math.sin(2 * rad);
+            analemmaPts.push(new THREE.Vector3(
+                SPHERE_R * Math.cos(lat) * Math.sin(lon),
+                SPHERE_R * Math.sin(lat),
+                SPHERE_R * Math.cos(lat) * Math.cos(lon)
+            ));
+        }
+        celestialSphere.add(new THREE.Line(
+            new THREE.BufferGeometry().setFromPoints(analemmaPts),
+            new THREE.LineBasicMaterial({ color: 0xff7b72 })
+        ));
         scene.add(celestialSphere);
+        // Meta-Circular MessageChannel -> circuit_cone.html PiP
+        const metaWords = new BigUint64Array(8);
+        metaWords[0] = 10000168100000000n;
+        metaWords[1] = 168100000000n;
+        metaWords[5] = 97n;
+        const pipChannel = new MessageChannel();
+        const pipFrame = document.getElementById('pip-frame');
+        pipFrame.addEventListener('load', () => {
+            pipFrame.contentWindow.postMessage({ type: 'INIT_METACIRCULAR_PORT', unit: '°' }, '*', [pipChannel.port2]);
+        });
+        let pipExpanded = false;
+        window.togglePipSize = () => {
+            pipExpanded = !pipExpanded;
+            const shell = document.getElementById('pip-shell');
+            shell.style.width = pipExpanded ? '540px' : '340px';
+            shell.style.height = pipExpanded ? '420px' : '260px';
+        };
         const masterCube = new THREE.Group();
         masterCube.rotation.set(-0.35, 0.40, 0.22);
         scene.add(masterCube);
@@ -505,10 +590,13 @@
         const faceR = createScriptFace('Rr'); faceR.position.set(HALF, 0, 0); hingeR.add(faceR); masterCube.add(hingeR);
         const hingeB = new THREE.Group(); hingeB.position.set(BASE_SIZE, 0, 0);
         const faceB = createScriptFace('Bb'); faceB.position.set(HALF, 0, 0); hingeB.add(faceB); hingeR.add(hingeB);
-        // --- 6. Syndrome Inspector, Y-Combinator Step & Interactive Handlers ---
-        function refreshSyndromeHUD() {
+        // --- 6. HUD, Strobe Handshake & Controls ---
+        function refreshHUD() {
+            const hs = memoizer.runStrobeHandshake(strobeBit, localOffset);
             const rec = memoizer.parseLRLR(currentMorph, isDayU);
-            document.getElementById('ycomb-readout').textContent = `Y(f) = f(Y(f)) | Depth=${rec.yDepth} | Applications=${yCycles} | f(((x))) === f(x)`;
+            document.getElementById('strobe-readout').textContent = `${hs.full17} → ${hs.ring12} → 1681 → 11`;
+            document.getElementById('phase-readout').textContent = `${hs.halfGate} (${hs.activeRegister}) | Quad=${hs.quadLabel}`;
+            document.getElementById('ycomb-readout').textContent = `f(((00,01, 10, 11))) === f(x)[${hs.tripleVerified ? 'OK' : 'ERR'}] | Depth=${rec.yDepth} | Y - Calls=${yCycles}`;
             document.getElementById('syn-surface').textContent = rec.surfaceForm;
             document.getElementById('syn-nonce').textContent = rec.nonceHex;
             document.getElementById('syn-memo').textContent = rec.memoHit
@@ -524,212 +612,154 @@
                 </div>`
             ).join('');
         }
-        function updateHUD() {
-            const tier = ISO_TIERS.at(isoIdx);
-            const offStr = localOffset.toString().padStart(4, '0');
-            document.getElementById('iso-readout').textContent = tier.label;
-            document.getElementById('scale-readout').textContent =
-                `Local 1681 + ${offStr} n = ${1681n + localOffset} n | Prime Delimiter = ${tier.prime}`;
-            refreshSyndromeHUD();
-        }
-        function triggerVocalAndAvatar(glyph, gloss, faceKey, stepIdx) {
-            const res = sensor.vocalizeVerb(activeVowel, stepIdx);
-            const cpHex = glyph.codePointAt(0).toString(16).toUpperCase();
-            const f1 = res.formants.at(0);
-            const f2 = res.formants.at(1);
-            if (faceKey === 'Ff') currentMorph.lexeme = `${glyph} (${gloss})`;
-            if (faceKey === 'Uu' || faceKey === 'Dd') currentMorph.infix = `${glyph} (${activeVowel})`;
-            if (faceKey === 'Ll') currentMorph.prefix = `${glyph} -`;
-            if (faceKey === 'Rr') currentMorph.suffix = `-${glyph}`;
-            if (faceKey === 'Bb') currentMorph.circumfix = `${glyph}…${glyph}`;
-            avatarPulse = 1.0;
-            avatarCore.scale.set(f1 / 500, f2 / 1200, (f1 + f2) / 1800);
-            avatarCage.rotation.y += Math.PI / 4;
-            document.getElementById('verb-readout').textContent =
-                `${glyph} ${gloss} (U + ${cpHex}, ${faceKey}) + ${activeVowel} [${f1}, ${f2} Hz]`;
-            updateHUD();
-        }
-        window.runYCombinatorStep = () => {
-            yCycles++;
-            // Apply Y-combinator fixed-point reduction across current localOffset & vocalize the resolved root
-            const reduced = memoizer.reduceFixedPoint(Number((1681n + localOffset) & 0xffffn), 8);
-            localOffset = BigInt(reduced.fixed % 10000);
-            const pair = FACE_SCRIPTS.Ff.glyphs.at(verbIdx);
-            triggerVocalAndAvatar(pair.at(0), `${pair.at(1)}·Y${yCycles}`, 'Ff', verbIdx);
-        };
-        const raycaster = new THREE.Raycaster();
-        const pointer = new THREE.Vector2();
-
-        // --- 8. 3-Stage FSK (2^8 sin, 5^8 cos, 41^2 tan) & Celestial Analemma Gimbal Lock ---
-        const analemmaGroup = new THREE.Group();
-        const ANALEMMA_PTS = 120; // 2 * 60 SEED
-        const analemmaCoords = new Array();
-
-        // Parametric 3D Analemma on Sphere Radius SPHERE_R (4.6):
-        //   Declination (lat) = 23.4 deg * sin(theta)           [Stage 1: 2^8 sin]
-        //   Eq. of Time (lon) = 14.0 deg * sin(2 * theta)       [Stage 2: 5^8 cos, 1:2 harmonic]
-        //   Crossover Node    = theta = 0, PI (tan ratio)       [Stage 3: 41^2 tan / 1681 Lexeme]
-        for (let i = 0; i <= ANALEMMA_PTS; i++) {
-            const theta = (i / ANALEMMA_PTS) * Math.PI * 2;
-            const lat = ((23.4 * Math.PI) / 180) * Math.sin(theta);
-            const lon = ((14.0 * Math.PI) / 180) * Math.sin(2 * theta);
-            const v = new THREE.Vector3(
-                SPHERE_R * Math.cos(lat) * Math.sin(lon),
-                SPHERE_R * Math.sin(lat),
-                SPHERE_R * Math.cos(lat) * Math.cos(lon)
-            );
-            analemmaCoords.push(v);
-        }
-
-        const analemmaCurve = new THREE.Line(
-            new THREE.BufferGeometry().setFromPoints(analemmaCoords),
-            new THREE.LineBasicMaterial({ color: 0xff7b72, linewidth: 2 })
-        );
-        analemmaGroup.add(analemmaCurve);
-
-        // Plot the 5 Morphological Anchors (prefix < infix < lexeme < circumfix < suffix) along the Analemma
-        const MORPH_PHASES = new Array(
-            { name: 'prefix (A/C)', theta: Math.PI * 0.50, color: 0x79c0ff }, // North Solstice
-            { name: 'infix (E/U)', theta: Math.PI * 0.25, color: 0x7ee787 }, // Upper Loop
-            { name: 'lexeme (I/B)', theta: 0.0, color: 0xffd500 }, // Figure-8 Crossover (1681!)
-            { name: 'circumfix (O/E)', theta: Math.PI * 1.25, color: 0xd2a8ff }, // Lower Loop
-            { name: 'suffix (Y|U)', theta: Math.PI * 1.50, color: 0xff7b72 }  // South Solstice
-        );
-
-        const anchorMeshes = MORPH_PHASES.map((m) => {
-            const lat = ((23.4 * Math.PI) / 180) * Math.sin(m.theta);
-            const lon = ((14.0 * Math.PI) / 180) * Math.sin(2 * m.theta);
-            const dot = new THREE.Mesh(
-                new THREE.SphereGeometry(0.11, 12, 12),
-                new THREE.MeshBasicMaterial({ color: m.color })
-            );
-            dot.position.set(
-                SPHERE_R * Math.cos(lat) * Math.sin(lon),
-                SPHERE_R * Math.sin(lat),
-                SPHERE_R * Math.cos(lat) * Math.cos(lon)
-            );
-            analemmaGroup.add(dot);
-            return { ...m, mesh: dot };
-        });
-
-        celestialSphere.add(analemmaGroup);
-
-        // Gimbal-lock the Cube's orientation directly to the active Analemma phase (sin 2^8, cos 5^8, tan 41^2)
-        let gimbalLocked = true;
-        function syncCubeToAnalemma(theta) {
-            if (!gimbalLocked) return;
-            const sinStage = Math.sin(theta);           // Stage 1: 2^8
-            const cosStage = Math.cos(theta);           // Stage 2: 5^8
-            const tanRatio = Math.atan2(sinStage, cosStage); // Stage 3: 41^2 bounded tangent
-            masterCube.rotation.set(
-                -0.38 * sinStage,
-                0.42 * cosStage + celestialSphere.rotation.y,
-                0.25 * Math.sin(2 * tanRatio)
-            );
-        }
-
-        window.addEventListener('pointerdown', (e) => {
-            if (e.target.tagName !== 'CANVAS') return;
-            pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
-            pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
-            raycaster.setFromCamera(pointer, camera);
-            const hits = raycaster.intersectObjects(clickableFacelets, false);
-            if (hits.length > 0) {
-                const { faceKey, idx, glyph, gloss } = hits.at(0).object.userData;
-                if (faceKey === 'Ff') verbIdx = idx;
-                activeVowel = sensor.formants[glyph] ? glyph : VOWEL_KEYS.at(idx % VOWEL_KEYS.length);
-                localOffset = (localOffset + BigInt(idx + 1) * 41n) % 10000n;
-                triggerVocalAndAvatar(glyph, gloss, faceKey, idx);
+            function triggerVocalAndAvatar(glyph, gloss, faceKey, stepIdx) {
+                const res = sensor.vocalizeVerb(activeVowel, stepIdx);
+                const cpHex = glyph.codePointAt(0).toString(16).toUpperCase();
+                const f1 = res.formants.at(0);
+                const f2 = res.formants.at(1);
+                if (faceKey === 'Ff') currentMorph.lexeme = `${glyph} (${gloss})`;
+                if (faceKey === 'Uu' || faceKey === 'Dd') currentMorph.infix = `${glyph} (${activeVowel})`;
+                if (faceKey === 'Ll') currentMorph.prefix = `${glyph} -`;
+                if (faceKey === 'Rr') currentMorph.suffix = `-${glyph}`;
+                if (faceKey === 'Bb') currentMorph.circumfix = `${glyph}…${glyph}`;
+                avatarPulse = 1.0;
+                avatarCore.scale.set(f1 / 500, f2 / 1200, (f1 + f2) / 1800);
+                avatarCage.rotation.y += Math.PI / 4;
+                document.getElementById('verb-readout').textContent =
+                    `${glyph} ${gloss} (U + ${cpHex}, ${faceKey}) + ${activeVowel} [${f1}, ${f2} Hz]`;
+                refreshHUD();
             }
-        });
-        window.setFoldMode = (mode) => {
-            foldMode = mode;
-            targetFold = mode === 'UNFOLDED' ? 1 : 0;
-            document.getElementById('btn-fold').classList.toggle('active', mode === 'FOLDED');
-            document.getElementById('btn-unfold').classList.toggle('active', mode === 'UNFOLDED');
-        };
-        window.toggleYU = () => {
-            isDayU = !isDayU;
-            const btn = document.getElementById('btn-yu');
-            btn.textContent = isDayU ? 'Toggle {Y | U}: 0x81 Day' : 'Toggle {Y | U}: 0x80 Eve';
-            btn.classList.toggle('active', !isDayU);
-            avatarCore.material.color.setHex(isDayU ? 0xffd500 : 0x79c0ff);
-            updateHUD();
-        };
-        window.loadPresetSyndrome = (kind) => {
-            if (kind === 'german') {
-                currentMorph = { prefix: 'ver-', infix: 'ü', lexeme: 'CUBE', circumfix: 'ge-…-t', suffix: '-en' };
-            } else {
-                currentMorph = { prefix: 'י-', infix: 'ַ ֶ', lexeme: 'כּתב(KTB)', circumfix: 'ב…ם', suffix: '-וּ' };
+            window.fireStrobeHandshake = () => {
+                strobeBit ^= 1; // Flip {0|1} leading bit -> forces fresh 5-tier handshake
+                isDayU = strobeBit === 1;
+                avatarCore.material.color.setHex(isDayU ? 0xffd500 : 0xff7b72);
+                const pair = FACE_SCRIPTS.Ff.glyphs.at(verbIdx);
+                triggerVocalAndAvatar(pair.at(0), `${pair.at(1)}·S${strobeBit}`, 'Ff', verbIdx);
+            };
+            window.runYCombinatorStep = () => {
+                yCycles++;
+                const reduced = memoizer.reduceFixedPoint(Number((1681n + localOffset) & 0xffffn), 8);
+                localOffset = BigInt(reduced.fixed % 10000);
+                const pair = FACE_SCRIPTS.Ff.glyphs.at(verbIdx);
+                triggerVocalAndAvatar(pair.at(0), `${pair.at(1)}·Y${yCycles}`, 'Ff', verbIdx);
+            };
+            const raycaster = new THREE.Raycaster();
+            const pointer = new THREE.Vector2();
+            window.addEventListener('pointerdown', (e) => {
+                if (e.target.tagName !== 'CANVAS') return;
+                pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+                pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+                raycaster.setFromCamera(pointer, camera);
+                const hits = raycaster.intersectObjects(clickableFacelets, false);
+                if (hits.length > 0) {
+                    const { faceKey, idx, glyph, gloss } = hits.at(0).object.userData;
+                    if (faceKey === 'Ff') verbIdx = idx;
+                    activeVowel = sensor.formants[glyph] ? glyph : VOWEL_KEYS.at(idx % VOWEL_KEYS.length);
+                    localOffset = (localOffset + 1n) % 10000n;
+                    triggerVocalAndAvatar(glyph, gloss, faceKey, idx);
+                }
+            });
+            window.setFoldMode = (mode) => {
+                foldMode = mode;
+                targetFold = mode === 'UNFOLDED' ? 1 : 0;
+                document.getElementById('btn-fold').classList.toggle('active', mode === 'FOLDED');
+                document.getElementById('btn-unfold').classList.toggle('active', mode === 'UNFOLDED');
+            };
+            window.toggleYU = () => {
+                isDayU = !isDayU;
+                const btn = document.getElementById('btn-yu');
+                btn.textContent = isDayU ? 'Toggle {Y | U}: 0x81' : 'Toggle {Y | U}: 0x80';
+                btn.classList.toggle('active', !isDayU);
+                avatarCore.material.color.setHex(isDayU ? 0xffd500 : 0x79c0ff);
+                refreshHUD();
+            };
+            window.loadPresetSyndrome = (kind) => {
+                if (kind === 'german') {
+                    currentMorph = { prefix: 'ver-', infix: 'ü', lexeme: 'CUBE', circumfix: 'ge-…-t', suffix: '-en' };
+                } else {
+                    currentMorph = { prefix: 'י-', infix: 'ַ ֶ', lexeme: 'כּתב(KTB)', circumfix: 'ב…ם', suffix: '-וּ' };
+                }
+                refreshHUD();
+            };
+            window.cycleISO = () => { isoIdx = (isoIdx + 1) % ISO_TIERS.length; refreshHUD(); };
+            window.stepVerb = () => {
+                verbIdx = (verbIdx + 1) % FACE_SCRIPTS.Ff.glyphs.length;
+                activeVowel = VOWEL_KEYS.at(verbIdx % VOWEL_KEYS.length);
+                const pair = FACE_SCRIPTS.Ff.glyphs.at(verbIdx);
+                triggerVocalAndAvatar(pair.at(0), pair.at(1), 'Ff', verbIdx);
+            };
+            window.stepLocalOffset = (delta) => { localOffset = (localOffset + BigInt(delta)) % 10000n; refreshHUD(); };
+            window.resetAll = () => {
+                masterCube.rotation.set(-0.35, 0.40, 0.22);
+                avatarCore.scale.set(1, 1, 1);
+                isoIdx = 0; localOffset = 0n; isDayU = true; strobeBit = 1; yCycles = 0;
+                window.setFoldMode('FOLDED');
+                refreshHUD();
+            };
+            window.addEventListener('keydown', (e) => {
+                if (e.target.tagName === 'INPUT') return;
+                if (e.code === 'Space') { e.preventDefault(); window.setFoldMode(foldMode === 'FOLDED' ? 'UNFOLDED' : 'FOLDED'); }
+                if (e.code === 'Enter') { e.preventDefault(); window.runYCombinatorStep(); }
+                if (e.code === 'Backslash') { e.preventDefault(); window.fireStrobeHandshake(); }
+                if (e.code === 'KeyY' || e.code === 'KeyU') window.toggleYU();
+                if (e.code === 'KeyW') masterCube.rotation.x -= Math.PI / 6;
+                if (e.code === 'KeyS') masterCube.rotation.x += Math.PI / 6;
+                if (e.code === 'KeyA') masterCube.rotation.y -= Math.PI / 6;
+                if (e.code === 'KeyD') masterCube.rotation.y += Math.PI / 6;
+                if (e.code === 'ArrowUp') { e.preventDefault(); faceU.rotation.z += Math.PI / 2; window.stepVerb(); }
+                if (e.code === 'ArrowDown') { e.preventDefault(); faceD.rotation.z += Math.PI / 2; window.stepVerb(); }
+                if (e.code === 'ArrowLeft') { e.preventDefault(); faceL.rotation.z += Math.PI / 2; window.stepVerb(); }
+                if (e.code === 'ArrowRight') { e.preventDefault(); faceR.rotation.z += Math.PI / 2; window.stepVerb(); }
+            });
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+            // --- 7. Main Animation Loop ---
+            let currentFold = 0;
+            let currentScale = 1.0;
+            function animate() {
+                requestAnimationFrame(animate);
+                currentFold += (targetFold - currentFold) * 0.08;
+                const targetScale = ISO_TIERS.at(isoIdx).scale;
+                currentScale += (targetScale - currentScale) * 0.08;
+                masterCube.scale.setScalar(currentScale);
+                const angle = (1 - currentFold) * (Math.PI / 2);
+                hingeU.rotation.x = -angle;
+                hingeD.rotation.x = angle;
+                hingeL.rotation.y = -angle;
+                hingeR.rotation.y = angle;
+                hingeB.rotation.y = angle;
+                celestialSphere.rotation.y += 0.0012;
+                holoMat.opacity = (1 - currentFold) * 0.65;
+                avatarPulse *= 0.94;
+                avatarCore.scale.lerp(new THREE.Vector3(1, 1, 1), 0.05);
+                avatarCore.rotation.y += 0.012 + avatarPulse * 0.05;
+                avatarCage.rotation.y -= 0.008;
+                const base17 = BigInt(strobeBit) * 10000000000000000n + 168100000000n + localOffset;
+                const s = sensor.senseLRLR(base17);
+                const deg = (((performance.now() / 1000) % 60) / 60) * 360;
+                const degTenths = Math.round(deg * 10);
+                metaWords[0] = base17;
+                metaWords[2] = BigInt(degTenths);
+                metaWords[3] = BigInt(parseInt(s.k16Hex, 16));
+                metaWords[4] = BigInt(Number(localOffset) % 210);
+                metaWords[6] = isDayU ? 0x81n : 0x80n;
+                document.getElementById('sensor-readout').textContent = `${s.channelL} R = ${s.channelR} (36 = ${s.carrier36}) | ${deg.toFixed(1)}° | Pan=${s.pan} | K16=${s.k16Hex}`;
+                document.getElementById('pip-deg').textContent =
+                    `PiP: circuit_cone.html | ${deg.toFixed(1)}° (210 - idx= ${metaWords[4]})`;
+                pipChannel.port1.postMessage({
+                    type: 'ECLIPSE_ANALEMMA_TICK',
+                    unit: '°',
+                    deg: Number(deg.toFixed(1)),
+                    frame64: metaWords
+                });
+                controls.update();
+                renderer.render(scene, camera);
             }
-            updateHUD();
-        };
-        window.cycleISO = () => { isoIdx = (isoIdx + 1) % ISO_TIERS.length; updateHUD(); };
-        window.stepVerb = () => {
-            verbIdx = (verbIdx + 1) % FACE_SCRIPTS.Ff.glyphs.length;
-            activeVowel = VOWEL_KEYS.at(verbIdx % VOWEL_KEYS.length);
-            const pair = FACE_SCRIPTS.Ff.glyphs.at(verbIdx);
-            triggerVocalAndAvatar(pair.at(0), pair.at(1), 'Ff', verbIdx);
-        };
-        window.stepLocalOffset = (delta) => { localOffset = (localOffset + BigInt(delta)) % 10000n; updateHUD(); };
-        window.resetAll = () => {
-            masterCube.rotation.set(-0.35, 0.40, 0.22);
-            avatarCore.scale.set(1, 1, 1);
-            isoIdx = 0; localOffset = 0n; isDayU = true; yCycles = 0;
-            window.setFoldMode('FOLDED');
-            updateHUD();
-        };
-        // Keyboard Controls: Space (Fold), Y/U (0x80/0x81), Enter (Y-Combinator Step), WASD, Arrows
-        window.addEventListener('keydown', (e) => {
-            if (e.target.tagName === 'INPUT') return;
-            if (e.code === 'Space') { e.preventDefault(); window.setFoldMode(foldMode === 'FOLDED' ? 'UNFOLDED' : 'FOLDED'); }
-            if (e.code === 'Enter') { e.preventDefault(); window.runYCombinatorStep(); }
-            if (e.code === 'KeyY' || e.code === 'KeyU') window.toggleYU();
-            if (e.code === 'KeyW') masterCube.rotation.x -= Math.PI / 6;
-            if (e.code === 'KeyS') masterCube.rotation.x += Math.PI / 6;
-            if (e.code === 'KeyA') masterCube.rotation.y -= Math.PI / 6;
-            if (e.code === 'KeyD') masterCube.rotation.y += Math.PI / 6;
-            if (e.code === 'ArrowUp') { e.preventDefault(); faceU.rotation.z += Math.PI / 2; window.stepVerb(); }
-            if (e.code === 'ArrowDown') { e.preventDefault(); faceD.rotation.z += Math.PI / 2; window.stepVerb(); }
-            if (e.code === 'ArrowLeft') { e.preventDefault(); faceL.rotation.z += Math.PI / 2; window.stepVerb(); }
-            if (e.code === 'ArrowRight') { e.preventDefault(); faceR.rotation.z += Math.PI / 2; window.stepVerb(); }
-        });
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        });
-        // --- 7. Main Animation Loop ---
-        let currentFold = 0;
-        let currentScale = 1.0;
-        function animate() {
-            requestAnimationFrame(animate);
-            currentFold += (targetFold - currentFold) * 0.08;
-            const targetScale = ISO_TIERS.at(isoIdx).scale;
-            currentScale += (targetScale - currentScale) * 0.08;
-            masterCube.scale.setScalar(currentScale);
-            const angle = (1 - currentFold) * (Math.PI / 2);
-            hingeU.rotation.x = -angle;
-            hingeD.rotation.x = angle;
-            hingeL.rotation.y = -angle;
-            hingeR.rotation.y = angle;
-            hingeB.rotation.y = angle;
-            celestialSphere.rotation.y += 0.0012;
-            holoMat.opacity = (1 - currentFold) * 0.65;
-            avatarPulse *= 0.94;
-            avatarCore.scale.lerp(new THREE.Vector3(1, 1, 1), 0.05);
-            avatarCore.rotation.y += 0.012 + avatarPulse * 0.05;
-            avatarCage.rotation.y -= 0.008;
-            const s = sensor.senseLRLR(10000168100000000n + localOffset);
-            document.getElementById('sensor-readout').textContent = `L = ${s.channelL} R = ${s.channelR} (36 = ${s.carrier36}) | Pan=${s.pan} | K16=${s.k16Hex}`;
-            controls.update();
-            renderer.render(scene, camera);
-        }
-        updateHUD();
-        animate();
-
-
+            refreshHUD();
+            animate();
     </script>
 </body>
-
 </html>

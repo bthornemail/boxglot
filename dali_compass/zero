@@ -1,0 +1,179 @@
+graph DaliISOCube {
+    layout=neato
+    dpi=72
+    size="12.8,9.0!"
+    page="12.8,9.0"
+    splines=true
+
+    node [
+        shape=box,
+        style=filled,
+        width=1.0,
+        height=1.0,
+        fixedsize=true,
+        fontsize=9
+    ]
+
+    "ISO_Legend" [
+        shape=note,
+        width=4.5,
+        height=1.5,
+        fillcolor="#FFFBE6",
+        pos="0,4.50!",
+        label="N=3 | ISO_4\nPrime index n=41\nP_41=179 | k=0\nField k(nP)=179 | A=CW"
+    ]
+    "NW_1" [shape=circle, width=0.55, label="NW\nCW", fillcolor="#F4F4F4", pos="-6.40,4.50!"]
+    "NW_2" [shape=circle, width=0.55, label="NW\nCCW", fillcolor="#DCDCDC", pos="-5.55,3.65!"]
+    "NW_1":se -- "NW_2":nw [penwidth=2.2, color="#222222", label="A:CW"]
+    "NE_1" [shape=circle, width=0.55, label="NE\nCW", fillcolor="#F4F4F4", pos="5.55,3.65!"]
+    "NE_2" [shape=circle, width=0.55, label="NE\nCCW", fillcolor="#DCDCDC", pos="6.40,4.50!"]
+    "NE_1":ne -- "NE_2":sw [penwidth=2.2, color="#222222", label="A:CW"]
+    "SW_1" [shape=circle, width=0.55, label="SW\nCW", fillcolor="#F4F4F4", pos="-6.40,-4.50!"]
+    "SW_2" [shape=circle, width=0.55, label="SW\nCCW", fillcolor="#DCDCDC", pos="-5.55,-3.65!"]
+    "SW_1":ne -- "SW_2":sw [penwidth=2.2, color="#222222", label="A:CW"]
+    "SE_1" [shape=circle, width=0.55, label="SE\nCW", fillcolor="#F4F4F4", pos="5.55,-3.65!"]
+    "SE_2" [shape=circle, width=0.55, label="SE\nCCW", fillcolor="#DCDCDC", pos="6.40,-4.50!"]
+    "SE_1":se -- "SE_2":nw [penwidth=2.2, color="#222222", label="A:CW"]
+    "NW_1":e -- "NE_2":w [style=dashed, color="#888888", label="C_i North"]
+    "NE_2":s -- "SE_2":n [style=dashed, color="#888888", label="C_i East"]
+    "SE_2":w -- "SW_1":e [style=dashed, color="#888888", label="C_i South"]
+    "SW_1":n -- "NW_1":s [style=dashed, color="#888888", label="C_i West"]
+
+    // Face Uu (3x3)
+    "U_0_0" [label="Uu0,0", fillcolor="#FFFFFF", pos="-2.5,4.0!"]
+    "U_0_0":e -- "U_0_1":w
+    "U_0_0":s -- "U_1_0":n
+    "U_0_1" [label="Uu0,1", fillcolor="#FFFFFF", pos="-1.5,4.0!"]
+    "U_0_1":e -- "U_0_2":w
+    "U_0_1":s -- "U_1_1":n
+    "U_0_2" [label="Uu0,2", fillcolor="#FFFFFF", pos="-0.5,4.0!"]
+    "U_0_2":s -- "U_1_2":n
+    "U_1_0" [label="Uu1,0", fillcolor="#FFFFFF", pos="-2.5,3.0!"]
+    "U_1_0":e -- "U_1_1":w
+    "U_1_0":s -- "U_2_0":n
+    "U_1_1" [label="Uu1,1", fillcolor="#FFFFFF", pos="-1.5,3.0!"]
+    "U_1_1":e -- "U_1_2":w
+    "U_1_1":s -- "U_2_1":n
+    "U_1_2" [label="Uu1,2", fillcolor="#FFFFFF", pos="-0.5,3.0!"]
+    "U_1_2":s -- "U_2_2":n
+    "U_2_0" [label="Uu2,0", fillcolor="#FFFFFF", pos="-2.5,2.0!"]
+    "U_2_0":e -- "U_2_1":w
+    "U_2_1" [label="Uu2,1", fillcolor="#FFFFFF", pos="-1.5,2.0!"]
+    "U_2_1":e -- "U_2_2":w
+    "U_2_2" [label="Uu2,2", fillcolor="#FFFFFF", pos="-0.5,2.0!"]
+
+    // Face Ll (3x3)
+    "L_0_0" [label="Ll0,0", fillcolor="#FF5800", pos="-5.5,1.0!"]
+    "L_0_0":e -- "L_0_1":w
+    "L_0_0":s -- "L_1_0":n
+    "L_0_1" [label="Ll0,1", fillcolor="#FF5800", pos="-4.5,1.0!"]
+    "L_0_1":e -- "L_0_2":w
+    "L_0_1":s -- "L_1_1":n
+    "L_0_2" [label="Ll0,2", fillcolor="#FF5800", pos="-3.5,1.0!"]
+    "L_0_2":s -- "L_1_2":n
+    "L_1_0" [label="Ll1,0", fillcolor="#FF5800", pos="-5.5,0.0!"]
+    "L_1_0":e -- "L_1_1":w
+    "L_1_0":s -- "L_2_0":n
+    "L_1_1" [label="Ll1,1", fillcolor="#FF5800", pos="-4.5,0.0!"]
+    "L_1_1":e -- "L_1_2":w
+    "L_1_1":s -- "L_2_1":n
+    "L_1_2" [label="Ll1,2", fillcolor="#FF5800", pos="-3.5,0.0!"]
+    "L_1_2":s -- "L_2_2":n
+    "L_2_0" [label="Ll2,0", fillcolor="#FF5800", pos="-5.5,-1.0!"]
+    "L_2_0":e -- "L_2_1":w
+    "L_2_1" [label="Ll2,1", fillcolor="#FF5800", pos="-4.5,-1.0!"]
+    "L_2_1":e -- "L_2_2":w
+    "L_2_2" [label="Ll2,2", fillcolor="#FF5800", pos="-3.5,-1.0!"]
+
+    // Face Ff (3x3)
+    "F_0_0" [label="Ff0,0", fillcolor="#009B48", pos="-2.5,1.0!"]
+    "F_0_0":e -- "F_0_1":w
+    "F_0_0":s -- "F_1_0":n
+    "F_0_1" [label="Ff0,1", fillcolor="#009B48", pos="-1.5,1.0!"]
+    "F_0_1":e -- "F_0_2":w
+    "F_0_1":s -- "F_1_1":n
+    "F_0_2" [label="Ff0,2", fillcolor="#009B48", pos="-0.5,1.0!"]
+    "F_0_2":s -- "F_1_2":n
+    "F_1_0" [label="Ff1,0", fillcolor="#009B48", pos="-2.5,0.0!"]
+    "F_1_0":e -- "F_1_1":w
+    "F_1_0":s -- "F_2_0":n
+    "F_1_1" [label="Ff1,1", fillcolor="#009B48", pos="-1.5,0.0!"]
+    "F_1_1":e -- "F_1_2":w
+    "F_1_1":s -- "F_2_1":n
+    "F_1_2" [label="Ff1,2", fillcolor="#009B48", pos="-0.5,0.0!"]
+    "F_1_2":s -- "F_2_2":n
+    "F_2_0" [label="Ff2,0", fillcolor="#009B48", pos="-2.5,-1.0!"]
+    "F_2_0":e -- "F_2_1":w
+    "F_2_1" [label="Ff2,1", fillcolor="#009B48", pos="-1.5,-1.0!"]
+    "F_2_1":e -- "F_2_2":w
+    "F_2_2" [label="Ff2,2", fillcolor="#009B48", pos="-0.5,-1.0!"]
+
+    // Face Rr (3x3)
+    "R_0_0" [label="Rr0,0", fillcolor="#B71234", pos="0.5,1.0!"]
+    "R_0_0":e -- "R_0_1":w
+    "R_0_0":s -- "R_1_0":n
+    "R_0_1" [label="Rr0,1", fillcolor="#B71234", pos="1.5,1.0!"]
+    "R_0_1":e -- "R_0_2":w
+    "R_0_1":s -- "R_1_1":n
+    "R_0_2" [label="Rr0,2", fillcolor="#B71234", pos="2.5,1.0!"]
+    "R_0_2":s -- "R_1_2":n
+    "R_1_0" [label="Rr1,0", fillcolor="#B71234", pos="0.5,0.0!"]
+    "R_1_0":e -- "R_1_1":w
+    "R_1_0":s -- "R_2_0":n
+    "R_1_1" [label="Rr1,1", fillcolor="#B71234", pos="1.5,0.0!"]
+    "R_1_1":e -- "R_1_2":w
+    "R_1_1":s -- "R_2_1":n
+    "R_1_2" [label="Rr1,2", fillcolor="#B71234", pos="2.5,0.0!"]
+    "R_1_2":s -- "R_2_2":n
+    "R_2_0" [label="Rr2,0", fillcolor="#B71234", pos="0.5,-1.0!"]
+    "R_2_0":e -- "R_2_1":w
+    "R_2_1" [label="Rr2,1", fillcolor="#B71234", pos="1.5,-1.0!"]
+    "R_2_1":e -- "R_2_2":w
+    "R_2_2" [label="Rr2,2", fillcolor="#B71234", pos="2.5,-1.0!"]
+
+    // Face Bb (3x3)
+    "B_0_0" [label="Bb0,0", fillcolor="#0046AD", pos="3.5,1.0!"]
+    "B_0_0":e -- "B_0_1":w
+    "B_0_0":s -- "B_1_0":n
+    "B_0_1" [label="Bb0,1", fillcolor="#0046AD", pos="4.5,1.0!"]
+    "B_0_1":e -- "B_0_2":w
+    "B_0_1":s -- "B_1_1":n
+    "B_0_2" [label="Bb0,2", fillcolor="#0046AD", pos="5.5,1.0!"]
+    "B_0_2":s -- "B_1_2":n
+    "B_1_0" [label="Bb1,0", fillcolor="#0046AD", pos="3.5,0.0!"]
+    "B_1_0":e -- "B_1_1":w
+    "B_1_0":s -- "B_2_0":n
+    "B_1_1" [label="Bb1,1", fillcolor="#0046AD", pos="4.5,0.0!"]
+    "B_1_1":e -- "B_1_2":w
+    "B_1_1":s -- "B_2_1":n
+    "B_1_2" [label="Bb1,2", fillcolor="#0046AD", pos="5.5,0.0!"]
+    "B_1_2":s -- "B_2_2":n
+    "B_2_0" [label="Bb2,0", fillcolor="#0046AD", pos="3.5,-1.0!"]
+    "B_2_0":e -- "B_2_1":w
+    "B_2_1" [label="Bb2,1", fillcolor="#0046AD", pos="4.5,-1.0!"]
+    "B_2_1":e -- "B_2_2":w
+    "B_2_2" [label="Bb2,2", fillcolor="#0046AD", pos="5.5,-1.0!"]
+
+    // Face Dd (3x3)
+    "D_0_0" [label="Dd0,0", fillcolor="#FFD500", pos="-2.5,-2.0!"]
+    "D_0_0":e -- "D_0_1":w
+    "D_0_0":s -- "D_1_0":n
+    "D_0_1" [label="Dd0,1", fillcolor="#FFD500", pos="-1.5,-2.0!"]
+    "D_0_1":e -- "D_0_2":w
+    "D_0_1":s -- "D_1_1":n
+    "D_0_2" [label="Dd0,2", fillcolor="#FFD500", pos="-0.5,-2.0!"]
+    "D_0_2":s -- "D_1_2":n
+    "D_1_0" [label="Dd1,0", fillcolor="#FFD500", pos="-2.5,-3.0!"]
+    "D_1_0":e -- "D_1_1":w
+    "D_1_0":s -- "D_2_0":n
+    "D_1_1" [label="Dd1,1", fillcolor="#FFD500", pos="-1.5,-3.0!"]
+    "D_1_1":e -- "D_1_2":w
+    "D_1_1":s -- "D_2_1":n
+    "D_1_2" [label="Dd1,2", fillcolor="#FFD500", pos="-0.5,-3.0!"]
+    "D_1_2":s -- "D_2_2":n
+    "D_2_0" [label="Dd2,0", fillcolor="#FFD500", pos="-2.5,-4.0!"]
+    "D_2_0":e -- "D_2_1":w
+    "D_2_1" [label="Dd2,1", fillcolor="#FFD500", pos="-1.5,-4.0!"]
+    "D_2_1":e -- "D_2_2":w
+    "D_2_2" [label="Dd2,2", fillcolor="#FFD500", pos="-0.5,-4.0!"]
+}

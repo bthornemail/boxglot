@@ -321,3 +321,41 @@ Proof.
   - rewrite N.mul_comm. apply N.div_mod. discriminate.
   - apply N.mod_lt. discriminate.
 Qed.
+(* -------------------------------------------------------------------------- *)
+(* 9. MIRRORED 16-BIT DELTA LAW (0x1D1D) & PERIOD-8 OBLIGATIONS               *)
+(* -------------------------------------------------------------------------- *)
+
+Definition delta_mirror_16 : N := N.lor (N.shiftl delta_carry_c 8) delta_carry_c.
+
+Definition K16_mirror (p : N) : N :=
+  let v := mask16 p in
+  mask16 (N.lxor (N.lxor (N.lxor (rotl16 v 1) (rotl16 v 3)) (rotr16 v 2)) delta_mirror_16).
+
+Theorem K16_mirror_0x1D1D_basis_period_8 :
+  delta_mirror_16 = 0x1D1D /\
+  iter_N K16_mirror 8 0 = 0 /\
+  iter_N K16_mirror 1 0 <> 0 /\
+  forallb (fun k => negb (iter_N K16 (S k) 0 =? 0)) (seq 0 7) = true /\
+  forallb (fun i =>
+    let basis := N.shiftl 1 (N.of_nat i) in
+    iter_N K16_mirror 8 basis =? basis
+  ) (seq 0 16) = true.
+Proof.
+  split; [vm_compute; reflexivity |].
+  split; [vm_compute; reflexivity |].
+  split; [vm_compute; discriminate |].
+  split; [vm_compute; reflexivity |].
+  vm_compute; reflexivity.
+Qed.
+(* -------------------------------------------------------------------------- *)
+(* 10. THREE-STAGE PRIME-POWER FACTORIZATION & TOTIENT OF 168100000000        *)
+(* -------------------------------------------------------------------------- *)
+
+Theorem stage3_factorization_and_totient :
+  (2 ^ 8) * (5 ^ 8) * (41 ^ 2) = 168100000000 /\
+  (2 ^ 7) * (4 * (5 ^ 7)) * (40 * 41) = 65600000000 /\
+  656 * 100000000 = 65600000000 /\
+  16 * 41 = 656.
+Proof.
+  repeat split; vm_compute; reflexivity.
+Qed.
