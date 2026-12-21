@@ -342,5 +342,117 @@ renderer.render(scene, camera);
 updateHUD();
 animate();
 </script>
+<script>
+    // StereoSensorVocalizer — 44.1 kHz StereoPannerNode + LRLR /[A-Z0-9]/ Base-36 Sensor
+class StereoSensorVocalizer {
+  constructor() {
+    this.sampleRate = 44100; // 735 stereo pairs per 1/60s visual tick
+    this.ctx = null;
+    this.panner = null;
+    this.masterGain = null;
+    this.alphabet36 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'; // 10 numerals + 26 uppercase = 36
+    this.blockB =[0,1,3,6,9,8,6,3]; // 1/73 period-8 block, W = 36
+
+    // Map Coptic/Adlam vowel faces (Uu / Dd) to F1/F2 vocal formant frequencies (Hz)
+        this.formants = {
+          'Ⲁ': [700, 1220], // ALFA  (/a/)
+          'Ⲉ': [530, 1840], // EIE   (/e/)
+          'Ⲏ': [530, 1840], // HATE  (/e:/)
+          'Ⲓ': [270, 2290], // IAUDA (/i/)
+          'Ⲟ': [570, 840],  // O     (/o/)
+          'Ⲩ': [300, 870],  // UA    (/u/)
+          'Ⲱ': [570, 840]   // OOU   (/o:/)
+        };
+  }
+
+  init() {
+    if (!this.ctx) {
+      this.ctx = new (window.AudioContext || window.webkitAudioContext)({
+        sampleRate: this.sampleRate,
+      });
+      this.masterGain = this.ctx.createGain();
+      this.masterGain.gain.value = 0.14;
+
+      this.panner = new StereoPannerNode(this.ctx, { pan: 0 });
+      this.masterGain.connect(this.panner).connect(this.ctx.destination);
+    }
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+  }
+
+  rotl16(x, n) {
+    return ((x << n) | (x >>> (16 - n))) & 0xffff;
+  }
+
+  K16(p) {
+    return (this.rotl16(p, 1) ^ this.rotl16(p, 3) ^ this.rotl16(p, 14) ^ 0x1d) & 0xffff;
+  }
+
+  // Read current 44.1 kHz sample as LRLR /[A-Z0-9]/ channel pair + 65536 K16 delta
+  senseLRLR(orbitBase = 10000168100000000n) {
+    const t = this.ctx ? this.ctx.currentTime : performance.now() / 1000;
+    const sampleIdx = BigInt(Math.floor(t * this.sampleRate));
+    const pos17 = orbitBase + sampleIdx;
+
+    // 360-degree phase across 60s orbit -> StereoPanner [-1.0 Left .. +1.0 Right]
+    const theta = ((t % 60) / 60) * Math.PI * 2;
+    const panVal = Math.sin(theta);
+    if (this.panner && this.ctx) {
+      this.panner.pan.setTargetAtTime(panVal, this.ctx.currentTime, 0.015);
+    }
+
+    // Split divmod(pos17, 36n) into L (uppercase A-Z channel) & R (numeral 0-9 / base-36 offset)
+    const orbit = pos17 / 36n;
+    const offset = Number(pos17 % 36n);
+    const leftLetter = this.alphabet36[10 + Number(orbit % 26n)]; // Strict A-Z channel
+    const rightDigit = this.alphabet36[Number(pos17 % 10n)];       // Strict 0-9 channel
+    const carrierSym = this.alphabet36[offset];                    // Combined /[A-Z0-9]/
+
+    // Pack L and R ASCII bytes into 16-bit (65536) K16 zipper state
+    const word16 = ((leftLetter.charCodeAt(0) << 8) | rightDigit.charCodeAt(0)) & 0xffff;
+    const k16Delta = this.K16(word16);
+
+    return {
+      sampleIdx,
+      pan: panVal.toFixed(3),
+      channelL: leftLetter,
+      channelR: rightDigit,
+      carrier36: carrierSym,
+      k16Hex: '0x' + k16Delta.toString(16).toUpperCase().padStart(4, '0'),
+      k16Dec: k16Delta, // 0 .. 65535
+    };
+  }
+
+  // Vocalize a Cuneiform verb + Coptic vowel pair through the 44.1 kHz StereoPanner
+  vocalizeVerb(copticVowel = 'Ⲁ', stepIdx = 0) {
+    this.init();
+    const now = this.ctx.currentTime;
+    const [f1, f2] = this.formants[copticVowel] || [0, 0];
+    const weight = this.blockB[stepIdx % 8] || 1;
+
+    // Sweep pan L -> R -> L -> R (LRLR) during the 240ms syllable envelope
+    this.panner.pan.cancelScheduledValues(now);
+    this.panner.pan.setValueAtTime(-0.85, now);
+    this.panner.pan.linearRampToValueAtTime(0.85, now + 0.08);
+    this.panner.pan.linearRampToValueAtTime(-0.85, now + 0.16);
+    this.panner.pan.linearRampToValueAtTime(0.85, now + 0.24);
+
+    // Two-formant oscillator pair (F1 + F2) modulated by 1/73 weight
+    [f1, f2].forEach((freq, idx) => {
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = idx === 0 ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(freq + weight * 7.3, now);
+      g.gain.setValueAtTime(idx === 0 ? 0.6 : 0.35, now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+      osc.connect(g).connect(this.masterGain);
+      osc.start(now);
+      osc.stop(now + 0.26);
+    });
+
+    return this.senseLRLR();
+  }
+}
+
+</script>
 </body>
 </html>

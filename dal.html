@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>3D Dali-Cross — Unicode 18.0, 44.1kHz Stereo Sensor & Inner Verb Avatar</title>
+  <style>
+    body {
+      margin: 0;
+      background: #0b0e14;
+      color: #e6edf3;
+      font-family: monospace;
+      overflow: hidden;
+    }
+
+    #hud {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 10;
+      background: rgba(13, 17, 23, 0.92);
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 12px 14px;
+      max-width: 500px;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    h2 {
+      margin: 0 0 6px 0;
+      font-size: 14px;
+      color: #ffd500;
+    }
+
+    .val {
+      color: #7ee787;
+      font-weight: bold;
+    }
+
+    .controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    button {
+      background: #21262d;
+      color: #fff;
+      border: 1px solid #444c56;
+      padding: 5px 9px;
+      font-family: monospace;
+      font-size: 11px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    button:hover {
+      border-color: #ffd500;
+      background: #30363d;
+    }
+
+    button.active {
+      background: #ffd500;
+      color: #111;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="hud">
+    <h2>3D DALI-CROSS — UNICODE 18.0 × 44.1kHz STEREO × AVATAR</h2>
+    <div>Active ISO Cube: <span class="val" id="iso-readout">Series A (Inner 1.000 | Prime 23 | 100001681n)</span></div>
+    <div>Coordinate Scale: <span class="val" id="scale-readout">Local 1681 + 0000n = 1681n | Prime Delimiter=23</span>
+    </div>
+    <div>Active Glyph/Verb: <span class="val" id="verb-readout">𒁺 DU (U+1207A) + Ⲁ ALFA [700, 1220 Hz]</span></div>
+    <div>44.1kHz LRLR Sensor:<span class="val" id="sensor-readout">L=A R=0 (36=0) | Pan=0.000 | K16=0x001D</span></div>
+
+    <div class="controls">
+      <button id="btn-fold" class="active" onclick="setFoldMode('FOLDED')">Fold Inward (Box)</button>
+      <button id="btn-unfold" onclick="setFoldMode('UNFOLDED')">Unfold 2D Cross</button>
+      <button onclick="cycleISO()">Cycle Cube: A → C → B</button>
+      <button onclick="stepVerb()">Vocalize Next Verb</button>
+    </div>
+    <div class="controls">
+      <button onclick="stepLocalOffset(1)">Local +1n</button>
+      <button onclick="stepLocalOffset(41)">Local +41n</button>
+      <button onclick="rotateCube('y')">Rotate Y</button>
+      <button onclick="rotateCube('x')">Rotate X</button>
+      <button onclick="resetAll()">Reset</button>
+    </div>
+    <div style="margin-top:6px; color:#8b949e; font-size:11px;">
+      Tip: Click any facelet on the 3D cube to vocalize its glyph &amp; extrude the inner avatar.
+    </div>
+  </div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@v0.149.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@v0.149.0/examples/jsm/"
+  }
+}
+</script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // --- 1. 44.1 kHz StereoPannerNode + LRLR /[A-Z0-9]/ Base-36 Sensor ---
+    class StereoSensorVocalizer {
+      constructor() {
+        this.sampleRate = 44100; // 735 stereo pairs per 1/60s visual tick
+        this.ctx = null;
+        this.panner = null;
+        this.masterGain = null;
+        this.alphabet36 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'; // 10 numerals + 26 uppercase = 36
+        this.blockB = [0,1,3,6,9,8,6,3]; // 1/73 period-8 block, W = 36
+
+        // Map Coptic/Adlam vowel faces (Uu / Dd) to F1/F2 vocal formant frequencies (Hz)
+        this.formants = {
+          'Ⲁ': [700, 1220], // ALFA  (/a/)
+          'Ⲉ': [530, 1840], // EIE   (/e/)
+          'Ⲏ': [530, 1840], // HATE  (/e:/)
+          'Ⲓ': [270, 2290], // IAUDA (/i/)
+          'Ⲟ': [570, 840],  // O     (/o/)
+          'Ⲩ': [300, 870],  // UA    (/u/)
+          'Ⲱ': [570, 840]   // OOU   (/o:/)
+        };
+      }
+
+      init() {
+        if (!this.ctx) {
+          this.ctx = new (window.AudioContext || window.webkitAudioContext)({
+            sampleRate: this.sampleRate,
+          });
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = 0.14;
+
+          this.panner = new StereoPannerNode(this.ctx, { pan: 0 });
+          this.masterGain.connect(this.panner).connect(this.ctx.destination);
+        }
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+      }
+
+      rotl16(x, n) {
+        return ((x << n) | (x >>> (16 - n))) & 0xffff;
+      }
+
+      K16(p) {
+        return (this.rotl16(p, 1) ^ this.rotl16(p, 3) ^ this.rotl16(p, 14) ^ 0x1d) & 0xffff;
+      }
+
+      senseLRLR(orbitBase = 10000168100000000n) {
+        const t = this.ctx ? this.ctx.currentTime : performance.now() / 1000;
+        const sampleIdx = BigInt(Math.floor(t * this.sampleRate));
+        const pos17 = orbitBase + sampleIdx;
+
+        const theta = ((t % 60) / 60) * Math.PI * 2;
+        const panVal = Math.sin(theta);
+        if (this.panner && this.ctx) {
+          this.panner.pan.setTargetAtTime(panVal, this.ctx.currentTime, 0.015);
+        }
+
+        const orbit = pos17 / 36n;
+        const offset = Number(pos17 % 36n);
+        const leftLetter = this.alphabet36[10 + Number(orbit % 26n)]; // Strict A-Z channel
+        const rightDigit = this.alphabet36[Number(pos17 % 10n)];       // Strict 0-9 channel
+        const carrierSym = this.alphabet36[offset];                    // Combined /[A-Z0-9]/
+
+        const word16 = ((leftLetter.charCodeAt(0) << 8) | rightDigit.charCodeAt(0)) & 0xffff;
+        const k16Delta = this.K16(word16);
+
+        return {
+          sampleIdx,
+          pan: panVal.toFixed(3),
+          channelL: leftLetter,
+          channelR: rightDigit,
+          carrier36: carrierSym,
+          k16Hex: '0x' + k16Delta.toString(16).toUpperCase().padStart(4, '0'),
+          k16Dec: k16Delta,
+        };
+      }
+
+      vocalizeVerb(copticVowel = 'Ⲁ', stepIdx = 0) {
+        this.init();
+        const now = this.ctx.currentTime;
+        const pair = this.formants[copticVowel] || [0, 0];
+        const weight = this.blockB[stepIdx % 8] || 1;
+
+        // Sweep pan L -> R -> L -> R (LRLR) during the 240ms syllable envelope
+        this.panner.pan.cancelScheduledValues(now);
+        this.panner.pan.setValueAtTime(-0.85, now);
+        this.panner.pan.linearRampToValueAtTime(0.85, now + 0.08);
+        this.panner.pan.linearRampToValueAtTime(-0.85, now + 0.16);
+        this.panner.pan.linearRampToValueAtTime(0.85, now + 0.24);
+
+        pair.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = idx === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq + weight * 7.3, now);
+          g.gain.setValueAtTime(idx === 0 ? 0.6 : 0.35, now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+          osc.connect(g).connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        });
+
+        return { ...this.senseLRLR(), formants: pair };
+      }
+    }
+
+    const sensor = new StereoSensorVocalizer();
+
+    // --- 2. Unicode 18.0 Script Tables for the 6 Faces (Outside Walls -> Inner Avatar) ---
+    const VOWEL_KEYS = ['Ⲁ', 'Ⲉ', 'Ⲏ', 'Ⲓ', 'Ⲟ', 'Ⲩ', 'Ⲱ'];
+
+    const FACE_SCRIPTS = {
+      Ff: {
+        name: 'Cuneiform (U+12000)',
+        bg: '#009B48', fg: '#ffffff',
+        glyphs: [
+          ['𒀀', 'A'], ['𒁀', 'BA'], ['𒁺', 'DU'],
+          ['𒃲', 'GAL'], ['𒄀', 'GI'], ['𒄩', 'HA'],
+          ['𒅗', 'KA'], ['𒈬', 'MU'], ['𒌓', 'UD']
+        ]
+      },
+      Uu: {
+        name: 'Coptic (U+2C80)',
+        bg: '#FFFFFF', fg: '#111111',
+        glyphs: [
+          ['Ⲁ', 'ALFA'], ['Ⲉ', 'EIE'], ['Ⲏ', 'HATE'],
+          ['Ⲓ', 'IAUD'], ['Ⲟ', 'O'], ['Ⲩ', 'UA'],
+          ['Ⲱ', 'OOU'], ['ⳤ', 'KAI'], ['⳨', 'TAUR']
+        ]
+      },
+      Dd: {
+        name: 'Adlam (U+1E900)',
+        bg: '#FFD500', fg: '#111111',
+        glyphs: [
+          ['𞤀', 'ALIF'], ['𞤁', 'DAAL'], ['𞤂', 'LAAM'],
+          ['𞤃', 'MIIM'], ['𞤄', 'BA'], ['𞤅', 'SA'],
+          ['𞤉', 'E'], ['𞤋', 'I'], ['𞤌', 'O']
+        ]
+      },
+      Ll: {
+        name: 'Aramaic (U+10840)',
+        bg: '#FF5800', fg: '#111111',
+        glyphs: [
+          ['𐡀', 'ALEF'], ['𐡁', 'BETH'], ['𐡂', 'GIML'],
+          ['𐡃', 'DALT'], ['𐡄', 'HE'], ['𐡅', 'WAW'],
+          ['𐡊', 'KAPH'], ['𐡌', 'MEM'], ['𐡕', 'TAW']
+        ]
+      },
+      Rr: {
+        name: 'Phoenician (U+10900)',
+        bg: '#B71234', fg: '#ffffff',
+        glyphs: [
+          ['𐤀', 'ALF'], ['𐤁', 'BET'], ['𐤂', 'GAML'],
+          ['𐤃', 'DELT'], ['𐤄', 'HE'], ['𐤅', 'WAU'],
+          ['𐤊', 'KAF'], ['𐤌', 'MEM'], ['𐤕', 'TAU']
+        ]
+      },
+      Bb: {
+        name: 'Osmanya/Sidetic (U+10480/10940)',
+        bg: '#0046AD', fg: '#ffffff',
+        glyphs: [
+          ['𐒀', 'ALEF'], ['𐒁', 'BA'], ['𐒂', 'TA'],
+          ['𐒆', 'DEEL'], ['𐒖', 'A'], ['  ', 'N01'],
+          ['  ', 'N02'], ['  ', 'N03'], ['  ', 'N05']
+        ]
+      }
+    };
+
+    const ISO_TIERS = [
+      { id: 'A', scale: 1.0, prime: 23, label: 'Series A (Inner 1.000 | Prime 23 | 100001681n)' },
+      { id: 'C', scale: Math.pow(2, 0.25), prime: 4567, label: 'Series C (Geom 1.189 | Prime 4567 | (168100000000n)³)' },
+      { id: 'B', scale: Math.SQRT2, prime: 89, label: 'Series B (Outer 1.414 | Prime 89 | (10000168100000000n)³)' }
+    ];
+
+    let isoIdx = 0;
+    let verbIdx = 2; // 𒁺 DU
+    let activeVowel = 'Ⲁ';
+    let localOffset = 0n;
+    let foldMode = 'FOLDED';
+    let targetFold = 0;
+    let avatarPulse = 0;
+
+    // --- 3. Three.js Scene, Camera & Raycaster ---
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b0e14);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(5.2, 4.4, 7.2);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.65);
+    dirLight.position.set(6, 10, 8);
+    scene.add(dirLight);
+    const masterCube = new THREE.Group();
+    scene.add(masterCube);
+    // --- 4. Inner Verb Avatar (Extrudes & morphs from formant F1/F2 & K16 energy) ---
+    const avatarGroup = new THREE.Group();
+    const avatarCore = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.60, 0),
+      new THREE.MeshStandardMaterial({
+        color: 0xffd500,
+        roughness: 0.25,
+        metalness: 0.4,
+        transparent: true,
+        opacity: 0.94
+      })
+    );
+    const avatarCage = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(0.84, 0)),
+      new THREE.LineBasicMaterial({ color: 0x7ee787 })
+    );
+    avatarGroup.add(avatarCore, avatarCage);
+    masterCube.add(avatarGroup);
+    // --- 5. Build the 6 Hinged Dali-Cross Faces ---
+    function makeGlyphTexture(bg, fg, glyph, gloss, faceTag) {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const g = c.getContext('2d');
+      g.fillStyle = bg;
+      g.fillRect(0, 0, 256, 256);
+      g.strokeStyle = '#111111';
+      g.lineWidth = 10;
+      g.strokeRect(5, 5, 246, 246);
+      g.fillStyle = fg;
+      g.font = 'bold 116px serif';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(glyph, 128, 122);
+      g.font = 'bold 26px monospace';
+      g.fillText(`${ faceTag }: ${ gloss }`, 128, 218);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+    const BASE_SIZE = 2.4;
+    const HALF = BASE_SIZE / 2;
+    const N = 3;
+    const CELL = (BASE_SIZE / N) * 0.94;
+    const clickableFacelets = [];
+    function createScriptFace(faceKey) {
+      const spec = FACE_SCRIPTS[faceKey];
+      const group = new THREE.Group();
+      const geo = new THREE.PlaneGeometry(CELL, CELL);
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          const idx = r * N + c;
+          const [glyph, gloss] = spec.glyphs[idx];
+          const tex = makeGlyphTexture(spec.bg, spec.fg, glyph, gloss, faceKey);
+          const mat = new THREE.MeshStandardMaterial({
+            map: tex,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: 0.88
+          });
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.set((c - 1) * (BASE_SIZE / N), (1 - r) * (BASE_SIZE / N), 0);
+          mesh.userData = { faceKey, idx, glyph, gloss };
+          group.add(mesh);
+          clickableFacelets.push(mesh);
+        }
+      }
+      return group;
+    }
+    const faceF = createScriptFace('Ff');
+    faceF.position.set(0, 0, HALF);
+    masterCube.add(faceF);
+    const hingeU = new THREE.Group();
+    hingeU.position.set(0, HALF, HALF);
+    const faceU = createScriptFace('Uu');
+    faceU.position.set(0, HALF, 0);
+    hingeU.add(faceU);
+    masterCube.add(hingeU);
+    const hingeD = new THREE.Group();
+    hingeD.position.set(0, -HALF, HALF);
+    const faceD = createScriptFace('Dd');
+    faceD.position.set(0, -HALF, 0);
+    hingeD.add(faceD);
+    masterCube.add(hingeD);
+    const hingeL = new THREE.Group();
+    hingeL.position.set(-HALF, 0, HALF);
+    const faceL = createScriptFace('Ll');
+    faceL.position.set(-HALF, 0, 0);
+    hingeL.add(faceL);
+    masterCube.add(hingeL);
+    const hingeR = new THREE.Group();
+    hingeR.position.set(HALF, 0, HALF);
+    const faceR = createScriptFace('Rr');
+    faceR.position.set(HALF, 0, 0);
+    hingeR.add(faceR);
+    masterCube.add(hingeR);
+    const hingeB = new THREE.Group();
+    hingeB.position.set(BASE_SIZE, 0, 0);
+    const faceB = createScriptFace('Bb');
+    faceB.position.set(HALF, 0, 0);
+    hingeB.add(faceB);
+    hingeR.add(hingeB);
+    // --- 6. Raycaster Click Handler (Click any glyph on any face to vocalize & extrude) ---
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    window.addEventListener('pointerdown', (e) => {
+      if (e.target.tagName !== 'CANVAS') return;
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(clickableFacelets, false);
+      if (hits.length > 0) {
+        const { faceKey, idx, glyph, gloss } = hits[0].object.userData;
+        if (faceKey === 'Ff') verbIdx = idx;
+        if (sensor.formants[glyph]) activeVowel = glyph;
+        else activeVowel = VOWEL_KEYS[idx % VOWEL_KEYS.length];
+        localOffset = (localOffset + BigInt(idx + 1) * 41n) % 10000n;
+        triggerVocalAndAvatar(glyph, gloss, faceKey, idx);
+      }
+    });
+    function triggerVocalAndAvatar(glyph, gloss, faceKey, stepIdx) {
+      const res = sensor.vocalizeVerb(activeVowel, stepIdx);
+      const cpHex = glyph.codePointAt(0).toString(16).toUpperCase();
+      const [f1, f2] = res.formants;
+      // Extrude inner avatar scale asymmetrically along F1/F2 formant ratios
+      avatarPulse = 1.0;
+      avatarCore.scale.set(f1 / 500, f2 / 1200, (f1 + f2) / 1800);
+      avatarCage.rotation.y += Math.PI / 4;
+      document.getElementById('verb-readout').textContent ="${ glyph } ${ gloss } (U + ${ cpHex }, ${ faceKey }) + ${ activeVowel } [${ f1 }, ${ f2 } Hz]";
+      updateHUD();
+    }
+    function updateHUD() {
+      const tier = ISO_TIERS[isoIdx];
+      const offStr = localOffset.toString().padStart(4, '0');
+      document.getElementById('iso-readout').textContent = tier.label;
+      document.getElementById('scale-readout').textContent = "Local 1681 + ${ offStr } n = ${ 1681n + localOffset } n | Prime Delimiter = ${ tier.prime }";
+    }
+    window.setFoldMode = (mode) => {
+      foldMode = mode;
+      targetFold = mode === 'UNFOLDED' ? 1 : 0;
+      document.getElementById('btn-fold').classList.toggle('active', mode === 'FOLDED');
+      document.getElementById('btn-unfold').classList.toggle('active', mode === 'UNFOLDED');
+    };
+    window.cycleISO = () => {
+      isoIdx = (isoIdx + 1) % ISO_TIERS.length;
+      updateHUD();
+    };
+    window.stepVerb = () => {
+      verbIdx = (verbIdx + 1) % FACE_SCRIPTS.Ff.glyphs.length;
+      activeVowel = VOWEL_KEYS[verbIdx % VOWEL_KEYS.length];
+      const [glyph, gloss] = FACE_SCRIPTS.Ff.glyphs[verbIdx];
+      triggerVocalAndAvatar(glyph, gloss, 'Ff', verbIdx);
+    };
+    window.stepLocalOffset = (delta) => {
+      localOffset = (localOffset + BigInt(delta)) % 10000n;
+      updateHUD();
+    };
+    window.rotateCube = (axis) => {
+      masterCube.rotation[axis] += Math.PI / 2;
+    };
+    window.resetAll = () => {
+      masterCube.rotation.set(0, 0, 0);
+      avatarCore.scale.set(1, 1, 1);
+      isoIdx = 0;
+      localOffset = 0n;
+      window.setFoldMode('FOLDED');
+      updateHUD();
+    };
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+    // --- 7. Main Render Loop (Inward Hinges + Live 44.1kHz LRLR Sensor Readout) ---
+    let currentFold = 0;
+    let currentScale = 1.0;
+    function animate() {
+      requestAnimationFrame(animate);
+      currentFold += (targetFold - currentFold) * 0.08;
+      const targetScale = ISO_TIERS[isoIdx].scale;
+      currentScale += (targetScale - currentScale) * 0.08;
+      masterCube.scale.setScalar(currentScale);
+      // Inward fold directions: Uu (-angle) and Dd (+angle) fold inward toward -Z
+      const angle = (1 - currentFold) * (Math.PI / 2);
+      hingeU.rotation.x = -angle;
+      hingeD.rotation.x = angle;
+      hingeL.rotation.y = -angle;
+      hingeR.rotation.y = angle;
+      hingeB.rotation.y = angle;
+      // Relax avatar extrusion smoothly while rotating
+      avatarPulse *= 0.94;
+      avatarCore.scale.lerp(new THREE.Vector3(1, 1, 1), 0.05);
+      avatarCore.rotation.y += 0.012 + avatarPulse * 0.05;
+      avatarCage.rotation.y -= 0.008;
+      avatarCage.rotation.z += 0.005;
+      // Update live 44.1kHz LRLR /[A-Z0-9]/ sensor readout
+      const s = sensor.senseLRLR(10000168100000000n + localOffset);
+      document.getElementById('sensor-readout').textContent = "L = ${ s.channelL } R = ${ s.channelR } (36 = ${ s.carrier36 }) | Pan=${ s.pan } | K16=${ s.k16Hex }";
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    updateHUD();
+    animate();
+
+  </script>
+</body>
+
+</html>
